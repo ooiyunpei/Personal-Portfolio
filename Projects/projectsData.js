@@ -29,19 +29,19 @@ window.projectsList = [
     link: "https://presmat.com",
     displayLink: "presmat.com",
     status: "Live",
-    tags: ["Client Work", "UI/UX", "Modern"]
+    tags: ["Client Work", "UI/UX", "Website"]
   },
   {
     pillarNum: "03",
     type: "college",
     category: "College Project",
     title: "Food Ordering System",
-    description: "Full-stack web application designed for interactive dining workflows, menu browsing, and real-time checkout.",
+    description: "Static Web pages designed for interactive dining workflows, menu browsing, and real-time checkout.",
     bgImage: "images/Projects/cards_bg/Burger1.png",
     link: null,
     displayLink: "Deploying Soon",
     status: "Pending",
-    tags: ["Academic", "Full-Stack", "Web App"]
+    tags: ["Academic", "Front-end", "Static Web"]
   },
   {
     pillarNum: "04",
@@ -54,5 +54,17 @@ window.projectsList = [
     displayLink: "yunpeiooi.my",
     status: "Live",
     tags: ["React", "Tailwind", "Branding"]
+  },
+  {
+    pillarNum: "05",
+    type: "college",
+    category: "College Project",
+    title: "Healthcare System",
+    description: "Healthcare provider system.",
+    bgImage: "images/Projects/cards_bg/StepCare.png",
+    link: "https://github.com/Sxmen07/StepCare",
+    displayLink: "StepCare (GitHub)",
+    status: "Live",
+    tags: ["HTML", "Tailwind", "Javascript", "PHP"]
   }
 ];
