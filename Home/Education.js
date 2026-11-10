@@ -49,7 +49,7 @@ function Education({ educationRef, eduVisible }) {
             />
             <div className="h-5 sm:h-6 w-px bg-white/20" />
             <img
-              src="images/Home/CU_Logo.png"
+              src="images/Home/CU_LOGO.png"
               alt="Coventry University"
               className="h-6 sm:h-8 md:h-10 max-w-[120px] sm:max-w-none w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
               onError={(e) => { e.target.style.display = 'none'; }}
