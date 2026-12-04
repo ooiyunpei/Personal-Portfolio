@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Reusable Floating Navbar Component (components/navbar.css)
+   Shared across all pages — pixel-aligned baselines + hover micro-interactions
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: clamp(1rem, 2.2vh, 1.6rem);
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.nav-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  gap: clamp(1.1rem, 2.6vw, 2.15rem);
+  padding: 6px 6px 6px clamp(1.25rem, 2.2vw, 1.75rem);
+  background: rgba(114, 113, 111, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-header.is-scrolled .nav-bar {
+  background: rgba(88, 87, 85, 0.92);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+body.is-dark-section .nav-bar {
+  background: rgba(42, 42, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.nav-links {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  gap: clamp(1.1rem, 2.5vw, 2.1rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+}
+
+/* Exact vertical alignment + 3D slot-roll & indicator dot hover effect */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding-inline: 2px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link__mask {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+}
+
+.nav-link__track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link__text {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15;
+}
+
+.nav-link__text--clone {
+  color: #FFFFFF;
+}
+
+/* Subtle orange underline pill on hover/active */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #FF9143;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: #FFFFFF;
+}
+
+.nav-link:hover .nav-link__track {
+  transform: translateY(-50%);
+}
+
+.nav-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.nav-link.is-active::after {
+  transform: translateX(-50%) scaleX(0.45);
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.nav-link.is-active:hover::after {
+  transform: translateX(-50%) scaleX(1);
+  background-color: #FF9143;
+}
+
+/* Orange "Let's Connect ↗" CTA inside navbar */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  gap: 0.38rem;
+  padding: 0 1.2rem;
+  background: #FF9143;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  border-radius: 7px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-cta:hover {
+  background: #F27D2B;
+}
+
+.nav-cta__arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-cta:hover .nav-cta__arrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+/* Mobile Toggle & Drawer */
+.nav-mobile-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border-radius: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .nav-bar {
+    width: 100%;
+    max-width: 420px;
+    justify-content: space-between;
+    padding: 6px 6px 6px 10px;
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .nav-mobile-drawer {
+    position: fixed;
+    top: 4.75rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 199;
+    background: rgba(24, 24, 24, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 10px;
+    padding: 0.85rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .nav-mobile-drawer.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-mobile-drawer a {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.98rem;
+    font-weight: 600;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+  }
+
+  .nav-mobile-drawer a:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link__track,
+  .nav-link::after,
+  .nav-cta__arrow {
+    transition: none !important;
+  }
+}
