@@ -1,0 +1,730 @@
+/* ==========================================================================
+   Ooi Yun Pei — Projects Page Styles (assets/css/projects.css)
+   Dual-Axis Editorial Layout (Inset Header + Wide Lines/Grid)
+   ========================================================================== */
+
+:root {
+  --color-bg: #F3F1ED;
+  --color-row-hover: #E7E3DC;
+  --color-placeholder-sq: #E6E3DC;
+  --color-ink: #0B0B0B;
+  --color-ink-soft: #262626;
+  --color-ink-label: #7A7770;
+  --color-line: rgba(11, 11, 11, 0.18);
+  --color-btn-border: rgba(11, 11, 11, 0.28);
+  --color-btn-active-border: #1A1A1A;
+  --color-accent: #FF9143;
+  --color-accent-hover: #F27D2B;
+
+  --theme-bg: #F3F1ED;
+  --theme-fg: #0B0B0B;
+
+  --font-sans: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Dual-axis spacing system matching the reference layout:
+     - Outer gutter: used by Grid cards & List horizontal divider lines
+     - Inner offset: pushes Title, Filter buttons, Toggle buttons, and Table text inward */
+  --container-max: 1800px;
+  --outer-gutter: clamp(1.25rem, 5.2vw, 5rem);
+  --inner-offset: clamp(0rem, 7.2vw, 8.25rem);
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.24s var(--ease-out);
+  --transition-base: 0.38s var(--ease-out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Wide outer container (Grid cards & List horizontal rules) */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--outer-gutter);
+}
+
+/* Inset container (Hero title + Filter/View toolbar — aligns directly with Column 1 of List) */
+.container--inset {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: calc(var(--outer-gutter) + var(--inner-offset));
+}
+
+/* Custom Semi-Transparent Black Dot Cursor */
+.custom-cursor {
+  --cx: -100px;
+  --cy: -100px;
+  --c-scale: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: rgba(11, 11, 11, 0.45);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(var(--cx), var(--cy), 0) translate(-50%, -50%) scale(var(--c-scale));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    opacity 0.25s ease;
+  will-change: transform;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-hover {
+  --c-scale: 2.95;
+  background-color: rgba(11, 11, 11, 0.28);
+}
+
+.custom-cursor.is-pressed {
+  --c-scale: 2.35;
+}
+
+body.is-card-orb-active .custom-cursor {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Home-Hero Style Entrance Keyframes
+   ========================================================================== */
+@keyframes heroSlideUp {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    transform: translateY(22px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Projects First-Screen Hero & Toolbar (Inset & Unbold)
+   ========================================================================== */
+.projects-hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: clamp(7.5rem, 15vh, 11rem);
+  padding-bottom: clamp(3rem, 6vh, 4.75rem);
+}
+
+.projects-page-title {
+  font-size: clamp(2.6rem, 5.5vw, 5.35rem);
+  font-weight: 400; /* Unbold regular weight matching reference */
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+}
+
+.projects-title__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.projects-title__reveal {
+  display: inline-block;
+  animation: heroSlideUp 0.95s var(--ease-out) var(--delay, 0s) both;
+}
+
+.projects-toolbar {
+  margin-top: clamp(2.5rem, 5.2vh, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.projects-filters {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1vw, 0.95rem);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  min-width: clamp(136px, 11.5vw, 178px);
+  height: clamp(50px, 5.8vh, 58px);
+  padding: 0 1.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-btn-border);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-size: clamp(0.88rem, 0.96vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
+  animation: heroFadeUp 0.8s var(--ease-out) calc(0.28s + var(--item-idx, 0) * 0.06s) both;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.filter-btn.is-active,
+.filter-btn[aria-selected="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-btn-active-border);
+  font-weight: 600;
+}
+
+.view-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.view-btn {
+  width: clamp(50px, 5.8vh, 58px);
+  height: clamp(50px, 5.8vh, 58px);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-btn-border);
+  background-color: transparent;
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
+  animation: heroFadeUp 0.8s var(--ease-out) calc(0.54s + var(--item-idx, 0) * 0.06s) both;
+}
+
+.view-btn:hover {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.view-btn.is-active,
+.view-btn[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-btn-active-border);
+}
+
+/* ==========================================================================
+   Projects Showcase Section (List View & Grid View)
+   ========================================================================== */
+.projects-showcase {
+  padding-top: 0.5rem;
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.is-view-hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. LIST VIEW (Wide Divider Lines + Inset Aligned Columns matching reference)
+   -------------------------------------------------------------------------- */
+.projects-list-view {
+  width: 100%;
+  animation: heroFadeUp 0.85s var(--ease-out) 0.58s both;
+}
+
+.list-header {
+  display: grid;
+  grid-template-columns: 1.55fr 1.25fr 0.55fr 0.95fr;
+  align-items: center;
+  padding-inline: var(--inner-offset);
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-label);
+  text-align: left;
+}
+
+.list-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.55fr 1.25fr 0.55fr 0.95fr;
+  align-items: center;
+  min-height: clamp(132px, 15.5vh, 168px);
+  padding-block: 1.25rem;
+  padding-inline: var(--inner-offset);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  background-color: transparent;
+  transition: background-color var(--transition-fast);
+  animation: heroFadeUp 0.7s var(--ease-out) calc(var(--row-idx, 0) * 0.06s) both;
+}
+
+.list-row:hover,
+.list-row:focus-within {
+  background-color: var(--color-row-hover);
+}
+
+.list-row--undeployed {
+  cursor: default;
+}
+
+.list-cell {
+  padding-right: 1.25rem;
+  font-size: clamp(1rem, 1.15vw, 1.16rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-ink);
+  transition: transform 0.34s var(--ease-out), opacity 0.34s var(--ease-out);
+}
+
+/* Primary Project Title Column — Larger architectural scale like "TWICE" in reference */
+.list-cell--project {
+  font-size: clamp(1.45rem, 2.35vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.list-row:hover .list-cell--project {
+  transform: translateX(-8px);
+}
+
+.list-row:hover .list-cell--meta {
+  opacity: 0.72;
+}
+
+.list-cell--preview {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0;
+}
+
+.list-preview-box {
+  position: relative;
+  width: clamp(190px, 16vw, 260px);
+  height: clamp(92px, 10.8vh, 120px);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--color-placeholder-sq);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.list-row:hover .list-preview-box,
+.list-row:focus-within .list-preview-box {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.list-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.list-preview-box--coming-soon {
+  background-color: #DFDCD4;
+  padding: 0.65rem;
+}
+
+.list-preview-box--coming-soon img {
+  width: auto;
+  height: 100%;
+  max-width: 82%;
+  object-fit: contain;
+}
+
+/* Floating cursor orb shared by List View rows */
+.list-floating-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 106px;
+  height: 106px;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.18;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  transform: translate3d(var(--lx, -200px), var(--ly, -200px), 0) translate(-50%, -50%) scale(0.68);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+  transition: opacity 0.24s var(--ease-out),
+    transform 0.26s var(--ease-out),
+    background-color 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.list-floating-orb.is-visible {
+  opacity: 1;
+  transform: translate3d(var(--lx, -200px), var(--ly, -200px), 0) translate(-50%, -50%) scale(1);
+}
+
+.list-floating-orb.is-soon-flipped {
+  background-color: #FFFFFF;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   2. GRID VIEW (Wide Outer 2-Column 1:1 Square Cards matching reference)
+   -------------------------------------------------------------------------- */
+.projects-grid-view {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: clamp(1.75rem, 3.2vw, 3.25rem);
+  row-gap: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+.grid-card {
+  display: flex;
+  flex-direction: column;
+  animation: heroFadeUp 0.75s var(--ease-out) calc(var(--card-idx, 0) * 0.08s) both;
+}
+
+.grid-card__link {
+  display: block;
+  position: relative;
+}
+
+.grid-card__link--undeployed {
+  cursor: default;
+}
+
+/* 1:1 Square Card Media */
+.grid-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-placeholder-sq);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.grid-card:hover .grid-card__img {
+  transform: scale(1.03);
+}
+
+/* Coming Soon image centered inside the square */
+.grid-card__media--coming-soon {
+  background-color: #E6E3DC;
+  border: 1px solid rgba(11, 11, 11, 0.08);
+  padding: 16%;
+}
+
+.grid-card__img--coming-soon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hover Circular Action Badge ("View" -> White-BG Orange-Text "Deploying soon") */
+.card-hover-Orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 126px;
+  height: 126px;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.26s var(--ease-out),
+    transform 0.3s var(--ease-out),
+    background-color 0.26s ease,
+    color 0.26s ease,
+    border-color 0.26s ease;
+}
+
+.grid-card__media:hover .card-hover-Orb,
+.grid-card__link:focus-visible .card-hover-Orb {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.card-hover-Orb.is-soon-flipped {
+  background-color: #FFFFFF;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.grid-card__title {
+  margin-top: 1.4rem;
+  font-size: clamp(1.35rem, 1.9vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  color: var(--color-ink);
+}
+
+.grid-card__divider {
+  margin-block: 0.9rem;
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-line);
+}
+
+.grid-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.9rem, 1.05vw, 1.04rem);
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}
+
+/* ==========================================================================
+   Closing CTA ("Great Things Begin Together.")
+   ========================================================================== */
+.cta-section {
+  padding-block: clamp(5.5rem, 10vw, 8.5rem);
+}
+
+.cta-inner {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta-heading {
+  font-size: clamp(2.35rem, 5.4vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.cta-subtitle {
+  margin-top: 1.35rem;
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+.cta-action {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn--orange-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.84rem 2.35rem;
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: 1.25px solid var(--color-btn-active-border);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn--orange-pill:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 145, 67, 0.28);
+}
+
+.btn__diag-arrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.btn--orange-pill:hover .btn__diag-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1180px) {
+  :root {
+    --inner-offset: clamp(0rem, 3.5vw, 3.5rem);
+  }
+}
+
+/* Mobile / Small Tablet: Hide List/Grid switcher & always show Grid View directly */
+@media (max-width: 768px) {
+  :root {
+    --inner-offset: 0rem;
+  }
+
+  .projects-hero {
+    min-height: auto;
+    padding-top: 6.75rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .view-toggles {
+    display: none !important;
+  }
+
+  .projects-list-view {
+    display: none !important;
+  }
+
+  .projects-grid-view {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    row-gap: 2.75rem;
+  }
+
+  .list-floating-orb {
+    display: none !important;
+  }
+
+  .filter-btn {
+    min-width: calc(50% - 0.45rem);
+    height: 46px;
+    padding: 0 0.85rem;
+    font-size: 0.86rem;
+    flex: 1 1 calc(50% - 0.45rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

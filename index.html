@@ -35,6 +35,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="components/navbar.css" />
+  <link rel="stylesheet" href="components/footer.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
 
   <!-- Structured Data (JSON-LD for MWA SEO) -->
@@ -268,81 +269,12 @@
     </section>
   </main>
 
-  <!-- ================================================================
-       Section 6: Full-Width Editorial Footer
-       ================================================================ -->
-  <footer class="site-footer" id="footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-quote-wrap">
-          <p class="footer-quote">
-            Creative Mindset.<br />
-            Digital Skillset.<br />
-            Marketing Vision.
-          </p>
-        </div>
-
-        <nav class="footer-col" aria-label="Footer navigation">
-          <p class="footer-col__heading">/Navigate to</p>
-          <ul class="footer-col__list">
-            <li><a class="footer-col__link" href="#hero">Home</a></li>
-            <li><a class="footer-col__link" href="projects.html">Projects</a></li>
-            <li><a class="footer-col__link" href="#about">About Me</a></li>
-            <li><a class="footer-col__link" href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="footer-col">
-          <p class="footer-col__heading">Stalk Me :)</p>
-          <ul class="footer-col__list">
-            <li>
-              <a
-                class="footer-col__link"
-                href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                class="footer-col__link"
-                href="https://github.com/ooiyunpei"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-brand" id="footerBrand">
-        <p class="footer-wordmark" id="footerWordmark" aria-hidden="true">OOI YUN PEI</p>
-        <div class="footer-avatar">
-          <img
-            src="images/Home/vector_HCY_RED.jpeg"
-            alt="Yun Pei illustrated avatar"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>Ooi Yun Pei 2026 &copy;</p>
-        <button type="button" class="footer-credit" id="backToTop">
-          <span class="footer-credit__text">Design and Built with Beloved by ME</span>
-          <span class="footer-heart" aria-label="love">&#10084;</span>
-        </button>
-      </div>
-    </div>
-  </footer>
+  <!-- Shared Full-Width Editorial Footer (components/footer.js) -->
+  <div id="site-footer"></div>
 
   <!-- Modular Scripts -->
   <script src="components/navbar.js" defer></script>
+  <script src="components/footer.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/home.js" defer></script>
 </body>

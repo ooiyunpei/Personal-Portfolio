@@ -1,6 +1,6 @@
 /* ==========================================================================
    Reusable Floating Navbar Component (components/navbar.css)
-   Shared across all pages — pixel-aligned baselines + hover micro-interactions
+   Per-character wave roll hover + full-length orange active/hover bar
    ========================================================================== */
 
 .site-header {
@@ -20,8 +20,8 @@
   display: inline-flex;
   align-items: center;
   height: 50px;
-  gap: clamp(1.1rem, 2.6vw, 2.15rem);
-  padding: 6px 6px 6px clamp(1.25rem, 2.2vw, 1.75rem);
+  gap: clamp(1.2rem, 2.6vw, 2.25rem);
+  padding: 6px 6px 6px clamp(1.3rem, 2.2vw, 1.8rem);
   background: rgba(114, 113, 111, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -47,7 +47,7 @@ body.is-dark-section .nav-bar {
   display: inline-flex;
   align-items: center;
   height: 38px;
-  gap: clamp(1.1rem, 2.5vw, 2.1rem);
+  gap: clamp(1.25rem, 2.6vw, 2.2rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -59,7 +59,7 @@ body.is-dark-section .nav-bar {
   height: 38px;
 }
 
-/* Exact vertical alignment + 3D slot-roll & indicator dot hover effect */
+/* Exact vertical alignment + per-character staggered wave + full orange bar */
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -67,53 +67,66 @@ body.is-dark-section .nav-bar {
   justify-content: center;
   height: 38px;
   padding-inline: 2px;
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   font-weight: 500;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.78);
-  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.005em;
   white-space: nowrap;
   text-decoration: none;
-  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.nav-link__mask {
+.nav-link__word {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-char {
   position: relative;
-  display: block;
+  display: inline-block;
   overflow: hidden;
-  height: 1.15em;
-  line-height: 1.15;
+  height: 1.2em;
+  line-height: 1.2;
 }
 
-.nav-link__track {
+.nav-char__track {
   display: flex;
   flex-direction: column;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.46s cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: calc(var(--char-idx, 0) * 24ms);
 }
 
-.nav-link__text {
+.nav-char__glyph {
   display: block;
-  height: 1.15em;
-  line-height: 1.15;
+  height: 1.2em;
+  line-height: 1.2;
 }
 
-.nav-link__text--clone {
+.nav-char__glyph--clone {
   color: #FFFFFF;
 }
 
-/* Subtle orange underline pill on hover/active */
+.nav-link:hover .nav-char__track,
+.nav-link:focus-visible .nav-char__track {
+  transform: translate3d(0, -50%, 0);
+}
+
+/* Orange underline shorter than the page name for Hover & Current states */
 .nav-link::after {
   content: "";
   position: absolute;
-  bottom: 5px;
-  left: 50%;
-  width: 14px;
-  height: 2px;
+  bottom: 4px;
+  left: 18%;
+  right: 18%;
+  height: 2.2px;
   border-radius: 999px;
   background-color: #FF9143;
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: center;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover,
@@ -121,21 +134,14 @@ body.is-dark-section .nav-bar {
   color: #FFFFFF;
 }
 
-.nav-link:hover .nav-link__track {
-  transform: translateY(-50%);
-}
-
-.nav-link:hover::after {
-  transform: translateX(-50%) scaleX(1);
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 
 .nav-link.is-active::after {
-  transform: translateX(-50%) scaleX(0.45);
-  background-color: rgba(255, 255, 255, 0.85);
-}
-
-.nav-link.is-active:hover::after {
-  transform: translateX(-50%) scaleX(1);
+  transform: scaleX(1);
   background-color: #FF9143;
 }
 
@@ -175,7 +181,7 @@ body.is-dark-section .nav-bar {
   transform: translate(2.5px, -2.5px);
 }
 
-/* Mobile Toggle & Drawer */
+/* Mobile Toggle, Brand Name & Drawer */
 .nav-mobile-toggle {
   display: none;
   width: 38px;
@@ -187,6 +193,17 @@ body.is-dark-section .nav-bar {
   background: none;
   border: none;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-mobile-brand {
+  display: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
 .nav-mobile-drawer {
@@ -195,6 +212,7 @@ body.is-dark-section .nav-bar {
 
 @media (max-width: 560px) {
   .nav-bar {
+    position: relative;
     width: 100%;
     max-width: 420px;
     justify-content: space-between;
@@ -208,6 +226,12 @@ body.is-dark-section .nav-bar {
 
   .nav-mobile-toggle {
     display: inline-flex;
+  }
+
+  .nav-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .nav-mobile-drawer {
@@ -245,13 +269,17 @@ body.is-dark-section .nav-bar {
     text-decoration: none;
   }
 
+  .nav-mobile-drawer a.is-active {
+    color: #FF9143;
+  }
+
   .nav-mobile-drawer a:last-child {
     border-bottom: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-link__track,
+  .nav-char__track,
   .nav-link::after,
   .nav-cta__arrow {
     transition: none !important;

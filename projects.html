@@ -1,151 +1,156 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects | Ooi Yun Pei</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😉</text></svg>" type="image/svg+xml">
+  <title>Projects — Ooi Yun Pei | Digital Products &amp; Web Development</title>
+  <meta name="description"
+    content="Selected web development, website revamp, and software engineering projects by Ooi Yun Pei — StepCare, UniTrack, Presgrave &amp; Matthews, and Genesis Tech Solutions." />
+  <meta name="author" content="Ooi Yun Pei" />
+  <meta name="theme-color" content="#F3F1ED" />
+  <link rel="canonical" href="https://yunpeiooi.my/projects.html" />
 
-  <!-- Devicon 图标库 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yunpeiooi.my/projects.html" />
+  <meta property="og:title" content="Projects — Ooi Yun Pei | Creating Next Level Digital Products" />
+  <meta property="og:description"
+    content="Explore commercial websites and software engineering projects crafted by Ooi Yun Pei." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/Projects/cards_bg/StepCare.png" />
+
+  <!-- Initial Static Favicon (animated in real-time by assets/js/site.js) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='14' fill='%230B0B0B' stroke='%23FF9143' stroke-width='3'/><text x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FF9143'>YP</text></svg>" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            anton: ["Anton", "sans-serif"],
-            jomhuria: ["Jomhuria", "cursive"],
-            teachers: ["Teachers", "sans-serif"],
-            sans: ["Plus Jakarta Sans", "sans-serif"],
-          },
-          colors: {
-            portfolio: {
-              bg: "#e3e3df",
-              sage: "#95A493",
-              dark: "#0b0c0b",
-              card: "#161816",
-              inactive: "#7C837A",
-              darkBrown: "#4A3525",
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- React 18 & Babel CDN -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <style>
-    /* 标题动效 */
-    .wipe-mask {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 0.08em;
-    }
-    .wipe-title {
-      display: inline-block;
-      transform: translateY(105%);
-      opacity: 0;
-      animation: wipeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
-    }
-    @keyframes wipeUp {
-      0% { transform: translateY(105%); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    .fade-float-in {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: floatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
-    }
-    @keyframes floatIn {
-      0% { transform: translateY(16px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    /* 三行跑马灯无缝动画 */
-    @keyframes scrollLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes scrollRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
-
-    .animate-marquee-left {
-      display: flex;
-      width: max-content;
-      animation: scrollLeft 32s linear infinite;
-    }
-    .animate-marquee-right {
-      display: flex;
-      width: max-content;
-      animation: scrollRight 32s linear infinite;
-    }
-    .animate-marquee-left-fast {
-      display: flex;
-      width: max-content;
-      animation: scrollLeft 28s linear infinite;
-    }
-
-    .animate-marquee-left:hover,
-    .animate-marquee-right:hover,
-    .animate-marquee-left-fast:hover {
-      animation-play-state: paused;
-    }
-
-    /* 边缘遮罩 */
-    .mask-gradient-full {
-      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-    }
-
-    /* 卡片立柱工程网格图案 */
-    .pillar-card-pattern {
-      background-color: #deded9;
-      background-image: 
-        radial-gradient(rgba(11, 12, 11, 0.22) 0.8px, transparent 0.8px), 
-        linear-gradient(to right, rgba(11, 12, 11, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(11, 12, 11, 0.04) 1px, transparent 1px);
-      background-size: 16px 16px, 32px 32px, 32px 32px;
-    }
-
-    .pillar-card {
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .pillar-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(11, 12, 11, 0.55);
-      box-shadow: 0 20px 35px -10px rgba(11, 12, 11, 0.12);
-    }
-  </style>
+  <!-- Shared & Page Stylesheets -->
+  <link rel="stylesheet" href="components/navbar.css" />
+  <link rel="stylesheet" href="components/footer.css" />
+  <link rel="stylesheet" href="assets/css/projects.css" />
 </head>
 
-<body class="min-h-full bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
-  <div id="root" class="min-h-full"></div>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- 按顺序引入拆分出的数据和组件 -->
-  <script src="Projects/projectsData.js"></script>
-  <script src="Projects/toolsData.js"></script>
-  <script type="text/babel" src="Projects/ProjectsApp.js"></script>
+  <!-- Shared Top Navbar (components/navbar.js) -->
+  <div id="site-navbar"></div>
 
-  <!-- 执行挂载 -->
-  <script type="text/babel">
-    ReactDOM.createRoot(document.getElementById('root')).render(<window.ProjectsPage />);
-  </script>
+  <main id="main-content">
+    <!-- Page Title & Filter / View Controls (Inset Axis) -->
+    <section class="projects-hero" aria-labelledby="projects-page-heading">
+      <div class="container--inset">
+        <h1 class="projects-page-title" id="projects-page-heading">
+          <span class="projects-title__line">
+            <span class="projects-title__reveal" style="--delay: 0.05s">Creating next level</span>
+          </span>
+          <span class="projects-title__line">
+            <span class="projects-title__reveal" style="--delay: 0.16s">digital products</span>
+          </span>
+        </h1>
+
+        <div class="projects-toolbar">
+          <div class="projects-filters" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" tabindex="0"
+              data-filter="all" style="--item-idx: 0">
+              All Works
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-filter="client"
+              style="--item-idx: 1">
+              Client Projects
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-filter="college" style="--item-idx: 2">
+              College Projects
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1"
+              data-filter="personal" style="--item-idx: 3">
+              Personal Projects
+            </button>
+          </div>
+
+          <div class="view-toggles" role="group" aria-label="Switch project layout view">
+            <button type="button" class="view-btn is-active" data-view="list" aria-pressed="true" aria-label="List view"
+              title="List view" style="--item-idx: 0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
+            <button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="Grid view"
+              title="Grid view" style="--item-idx: 1">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.2"></rect>
+                <rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.2"></rect>
+                <rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.2"></rect>
+                <rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.2"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase: List View & Grid View -->
+    <section class="projects-showcase" aria-label="Project list">
+      <div class="container">
+        <!-- 1. List View -->
+        <div class="projects-list-view" id="projectsListView">
+          <div class="list-header" aria-hidden="true">
+            <span>Project</span>
+            <span>Client</span>
+            <span>Year</span>
+            <span></span>
+          </div>
+          <div class="list-body" id="projectsListBody"></div>
+        </div>
+
+        <!-- 2. Grid View (2-Column 1:1 Squares) -->
+        <div class="projects-grid-view is-view-hidden" id="projectsGridView"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta-section" id="connect" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-inner">
+          <h2 class="cta-heading" id="cta-heading">
+            Great Things<br />Begin Together.
+          </h2>
+          <p class="cta-subtitle">
+            From Creative Collaborations to New Opportunities,<br />
+            Let&rsquo;s make something meaningful happen.
+          </p>
+          <div class="cta-action">
+            <a class="btn--orange-pill" href="contact.html">
+              <span>Let&rsquo;s connect</span>
+              <svg class="btn__diag-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="12" x2="12" y2="4"></line>
+                <polyline points="5.5 4 12 4 12 10.5"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Full-Width Footer (components/footer.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Modular Scripts -->
+  <script src="components/navbar.js" defer></script>
+  <script src="components/footer.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/projects.js" defer></script>
 </body>
+
 </html>

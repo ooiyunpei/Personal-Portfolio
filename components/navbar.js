@@ -1,8 +1,7 @@
 /**
  * Reusable Site Navbar Component (components/navbar.js)
- * Drop `<div id="site-navbar"></div>` + `<script src="components/navbar.js" defer></script>`
- * into ANY page (`index.html`, `projects.html`, `experiences.html`, `contact.html`)
- * and it renders & wires the entire top navigation from one single source of truth.
+ * Single source of truth for the top navigation bar across all pages.
+ * Renders per-letter staggered wave animation + orange active/hover indicator.
  */
 
 (function () {
@@ -29,6 +28,15 @@
     { label: "About", href: aboutHref, active: isAbout }
   ];
 
+  /* Split each word into staggered character tracks so letters jump up one by one */
+  const buildWaveLetters = (text) =>
+    Array.from(text)
+      .map((ch, idx) => {
+        const safeChar = ch === " " ? "&nbsp;" : ch;
+        return `<span class="nav-char" style="--char-idx: ${idx}"><span class="nav-char__track"><span class="nav-char__glyph">${safeChar}</span><span class="nav-char__glyph nav-char__glyph--clone">${safeChar}</span></span></span>`;
+      })
+      .join("");
+
   const linksHtml = navItems
     .map(
       (item) => `
@@ -36,16 +44,19 @@
           <a
             class="nav-link${item.active ? " is-active" : ""}"
             href="${item.href}"
+            aria-label="${item.label}"
             ${item.active ? 'aria-current="page"' : ""}
           >
-            <span class="nav-link__mask">
-              <span class="nav-link__track">
-                <span class="nav-link__text">${item.label}</span>
-                <span class="nav-link__text nav-link__text--clone" aria-hidden="true">${item.label}</span>
-              </span>
-            </span>
+            <span class="nav-link__word" aria-hidden="true">${buildWaveLetters(item.label)}</span>
           </a>
         </li>`
+    )
+    .join("");
+
+  const drawerLinksHtml = navItems
+    .map(
+      (item) =>
+        `<a href="${item.href}" class="${item.active ? "is-active" : ""}">${item.label}</a>`
     )
     .join("");
 
@@ -67,6 +78,8 @@
           </svg>
         </button>
 
+        <a class="nav-mobile-brand" href="${homeHref}">Ooi Yun Pei</a>
+
         <ul class="nav-links">
           ${linksHtml}
         </ul>
@@ -82,9 +95,7 @@
     </header>
 
     <nav class="nav-mobile-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation" aria-hidden="true">
-      <a href="${homeHref}">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="${aboutHref}">About</a>
+      ${drawerLinksHtml}
       <a href="contact.html">Let&rsquo;s Connect &#8599;</a>
     </nav>
   `;
