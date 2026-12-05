@@ -22,25 +22,18 @@
   height: 50px;
   gap: clamp(1.2rem, 2.6vw, 2.25rem);
   padding: 6px 6px 6px clamp(1.3rem, 2.2vw, 1.8rem);
-  background: rgba(114, 113, 111, 0.88);
+  background: rgba(78, 77, 75, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-radius: 10px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
-  transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.site-header.is-scrolled .nav-bar {
-  background: rgba(88, 87, 85, 0.92);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 body.is-dark-section .nav-bar {
-  background: rgba(42, 42, 42, 0.88);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(78, 77, 75, 0.92);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .nav-links {

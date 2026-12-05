@@ -1,396 +1,147 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | Ooi Yun Pei</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😉</text></svg>" type="image/svg+xml">
+  <title>Contact — Ooi Yun Pei | Let&rsquo;s Connect</title>
+  <meta name="description" content="Get in touch with Ooi Yun Pei for software engineering internships, web development, and creative collaborations in Penang, Malaysia." />
+  <meta name="author" content="Ooi Yun Pei" />
+  <meta name="theme-color" content="#F3F1ED" />
+  <link rel="canonical" href="https://yunpeiooi.my/contact.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yunpeiooi.my/contact.html" />
+  <meta property="og:title" content="Contact — Ooi Yun Pei | Great Things Begin Together" />
+  <meta property="og:description" content="From Creative Collaborations to New Opportunities — send an email or connect on LinkedIn &amp; GitHub." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/Contact/Yunpei_Contact_web.jpg" />
+
+  <!-- Initial Static Favicon (animated in real-time by assets/js/site.js) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='14' fill='%230B0B0B' stroke='%23FF9143' stroke-width='3'/><text x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FF9143'>YP</text></svg>" />
+
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="images/Contact/Yunpei_Contact_web.jpg" fetchpriority="high" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            anton: ["Anton", "sans-serif"],
-            jomhuria: ["Jomhuria", "cursive"],
-            teachers: ["Teachers", "sans-serif"],
-            sans: ["Plus Jakarta Sans", "sans-serif"],
-          },
-          colors: {
-            portfolio: {
-              bg: "#e3e3df",
-              sage: "#95A493",
-              dark: "#0b0c0b",
-              card: "#161816",
-              inactive: "#7C837A",
-              darkBrown: "#4A3525",
-              darkBrownHover: "#362417",
-              lightBg: "#e3e3df",
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- React 18 & Babel CDN -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <style>
-    /* 标题 Wipe-up 动效 */
-    .wipe-mask {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 0.08em;
-    }
-    .wipe-title {
-      display: inline-block;
-      transform: translateY(105%);
-      opacity: 0;
-      animation: wipeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
-    }
-    @keyframes wipeUp {
-      0% { transform: translateY(105%); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    /* 浮现入场动效 */
-    .fade-float-in {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-      will-change: transform, opacity;
-    }
-    @keyframes floatIn {
-      0% { transform: translateY(18px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    /* Anxiety 呼吸浮动 */
-    @keyframes subtleHover {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(0.8deg); }
-    }
-    .anxiety-float {
-      animation: subtleHover 4.5s ease-in-out infinite;
-    }
-
-    /* 桌面端 Email Me 悬浮上下翻转文字动效 */
-    .roll-text-container {
-      position: relative;
-      display: inline-block;
-      overflow: hidden;
-      height: 1.25rem;
-      vertical-align: middle;
-    }
-    .roll-text-inner {
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
-    }
-    .email-btn:hover .roll-text-inner {
-      transform: translateY(-50%);
-    }
-  </style>
+  <!-- Shared & Page Stylesheets -->
+  <link rel="stylesheet" href="components/navbar.css" />
+  <link rel="stylesheet" href="components/footer.css" />
+  <link rel="stylesheet" href="assets/css/contact.css" />
 </head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<body class="h-full bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-hidden">
-  <div id="root" class="h-full"></div>
+  <!-- Shared Top Navbar (components/navbar.js) -->
+  <div id="site-navbar"></div>
 
-  <script type="text/babel">
-    const { useState } = React;
+  <main id="main-content">
+    <section class="contact-hero-wrap" aria-labelledby="contact-heading">
+      <div class="contact-card" id="contactCard">
+        <img
+          src="images/Contact/Yunpei_Contact_web.jpg"
+          alt="Ooi Yun Pei standing in front of heritage stone colonnade in Penang"
+          width="1920"
+          height="1280"
+          fetchpriority="high"
+          decoding="async"
+          class="contact-card__bg"
+          id="contactCardBg"
+        />
+        <div class="contact-card__scrim" aria-hidden="true"></div>
 
-    function ContactPage() {
-      const [menuOpen, setMenuOpen] = useState(false);
+        <div class="contact-card__content">
+          <h1 class="contact-heading" id="contact-heading">
+            <span class="contact-heading__line">
+              <span class="contact-heading__reveal" style="--delay: 0.06s">Great Things</span>
+            </span>
+            <span class="contact-heading__line">
+              <span class="contact-heading__reveal" style="--delay: 0.17s">Begin Together.</span>
+            </span>
+          </h1>
 
-      const topNavItems = [
-        { name: "Volunteering", url: "volunteering.html" },
-        { name: "Projects", url: "projects.html" },
-        { name: "Home", url: "index.html" },
-        { name: "Experiences", url: "experiences.html" },
-        { name: "Contact", url: "contact.html" }
-      ];
+          <p class="contact-subtitle">
+            From Creative Collaborations to New Opportunities,<br />
+            Let&rsquo;s make something meaningful happen.
+          </p>
 
-      return (
-        <div className="relative w-full h-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-hidden">
-          
-          {/* 1. 移动端正圆汉堡按钮 */}
-          <div className="fixed top-5 right-5 z-[9999] md:hidden">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className={`w-12 h-12 flex items-center justify-center transition-all duration-300 ${
-                menuOpen
-                  ? "bg-transparent border-transparent shadow-none"
-                  : "bg-[#e3e3df]/90 backdrop-blur-sm border-[1.8px] border-[#0b0c0b] rounded-full shadow-sm active:bg-portfolio-dark group"
-              }`}
-              aria-label="Toggle Menu"
+          <div class="contact-actions">
+            <a
+              class="contact-email-btn"
+              href="mailto:yunpeiooi@gmail.com"
+              aria-label="Send an email to yunpeiooi@gmail.com"
             >
-              <div className="w-5 h-3.5 relative flex flex-col justify-between items-center">
-                <span
-                  style={{ height: "2px" }}
-                  className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                    menuOpen ? "absolute left-0 top-1/2 rotate-45 -translate-y-1/2 bg-white" : "relative bg-[#0b0c0b]"
-                  }`}
-                />
-                <span
-                  style={{ height: "2px" }}
-                  className={`w-full rounded-full transition-all duration-200 ease-in-out ${
-                    menuOpen ? "opacity-0 scale-x-0" : "relative bg-[#0b0c0b]"
-                  }`}
-                />
-                <span
-                  style={{ height: "2px" }}
-                  className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                    menuOpen ? "absolute left-0 top-1/2 -rotate-45 -translate-y-1/2 bg-white" : "relative bg-[#0b0c0b]"
-                  }`}
-                />
-              </div>
-            </button>
+              <span class="email-roll-mask" aria-hidden="true">
+                <span class="email-roll-track">
+                  <span class="email-roll-text">Send me an Email</span>
+                  <span class="email-roll-text email-roll-text--addr">yunpeiooi@gmail.com</span>
+                </span>
+              </span>
+              <svg
+                class="contact-email-btn__arrow"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="4" y1="12" x2="12" y2="4"></line>
+                <polyline points="5.5 4 12 4 12 10.5"></polyline>
+              </svg>
+            </a>
+
+            <a
+              class="social-badge social-badge--github"
+              href="https://github.com/ooiyunpei"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Ooi Yun Pei on GitHub"
+              style="--badge-idx: 0"
+            >
+              <svg class="social-icon social-icon--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              <svg class="social-icon social-icon--solid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+              </svg>
+            </a>
+
+            <a
+              class="social-badge social-badge--linkedin"
+              href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Connect with Ooi Yun Pei on LinkedIn"
+              style="--badge-idx: 1"
+            >
+              <svg class="social-icon social-icon--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <svg class="social-icon social-icon--solid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.06a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.4c0-3.32-1.77-4.87-4.14-4.87-1.91 0-2.76 1.05-3.24 1.79V8.5H9.68c.04.96 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.68.13-.93.27-.68.89-1.39 1.93-1.39 1.36 0 1.91 1.04 1.91 2.56V20h3.41v-6.6z"></path>
+              </svg>
+            </a>
           </div>
-
-          {/* 移动端全屏黑底抽屉菜单 */}
-          <div
-            className={`fixed inset-0 z-[9998] bg-[#121412]/95 backdrop-blur-md transition-all duration-500 flex flex-col justify-between p-8 md:hidden ${
-              menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            <div className="w-full"></div>
-            <div className="flex flex-col items-end gap-6 my-auto pr-6 text-right">
-              {topNavItems.map((item, idx) => (
-                <a
-                  key={item.name}
-                  href={item.url}
-                  style={{
-                    transitionDelay: menuOpen ? `${idx * 60}ms` : "0ms",
-                    transform: menuOpen ? "translateX(0)" : "translateX(40px)",
-                    opacity: menuOpen ? 1 : 0
-                  }}
-                  className={`font-jomhuria text-6xl tracking-wider transition-all duration-300 uppercase leading-none ${
-                    item.name === "Contact" ? "text-portfolio-sage font-bold" : "text-white/95 hover:text-portfolio-sage"
-                  }`}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-            <div className="border-t border-white/10 pt-4 text-center font-anton text-xs text-white/40 tracking-wider">
-              2026 © Ooi Yun Pei
-            </div>
-          </div>
-
-          {/* 2. 桌面端顶部导航栏 */}
-          <header className="relative w-full pt-4 md:pt-6 pb-2 z-30 shrink-0 hidden md:block">
-            <nav className="flex justify-center items-center gap-8 lg:gap-14 pt-2 px-6">
-              {topNavItems.map((item) => {
-                const isActive = item.name === "Contact";
-                return (
-                  <a
-                    key={item.name}
-                    href={item.url}
-                    className={`font-jomhuria text-2xl sm:text-3xl md:text-[34px] leading-none tracking-wider uppercase transition-all duration-200 ${
-                      isActive
-                        ? "text-[#0b0c0b] scale-105 font-bold"
-                        : "text-[#7C837A] hover:text-[#0b0c0b] font-normal"
-                    }`}
-                  >
-                    {item.name}
-                  </a>
-                );
-              })}
-            </nav>
-          </header>
-
-          {/* 3. 主页面容器 */}
-          <main className="w-full flex-1 flex flex-col justify-between md:justify-center px-6 sm:px-12 md:px-16 lg:px-20 max-w-6xl mx-auto overflow-hidden relative">
-            
-            {/* 移动端专用布局 */}
-            <div className="flex md:hidden flex-col h-full w-full justify-between relative">
-              <div className="flex flex-col space-y-4 pt-[7vh] px-1 z-20 shrink-0">
-                <div className="wipe-mask">
-                  <h1 className="wipe-title font-anton text-[12.8vw] tracking-tight uppercase leading-none text-[#0b0c0b]">
-                    LET'S CONNECT
-                  </h1>
-                </div>
-
-                <p className="fade-float-in font-teachers text-[14px] leading-relaxed text-[#0b0c0b]/85 font-medium w-full max-w-[88vw] pr-2">
-                  I am actively seeking software engineering internship opportunities and open to exciting collaborations. Feel free to send me a message or connect through social channels!
-                </p>
-
-                <div className="fade-float-in pt-0.5">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#7C837A] block mb-1">
-                    LOCATION
-                  </span>
-                  <p className="text-[16px] font-bold text-[#0b0c0b] tracking-tight">
-                    Penang, Malaysia
-                  </p>
-                </div>
-
-                <div className="fade-float-in pt-0.5">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#7C837A] block mb-2">
-                    SOCIALS
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href="mailto:ooiyunpei@gmail.com"
-                      className="h-9 px-5 rounded-full border-[1.8px] border-[#0b0c0b] flex items-center justify-center text-xs font-bold text-[#0b0c0b] active:bg-[#0b0c0b] active:text-[#e3e3df] transition-all shadow-sm"
-                    >
-                      Email
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-9 h-9 rounded-full border-[1.8px] border-[#0b0c0b] flex items-center justify-center text-[#0b0c0b] active:bg-[#0b0c0b] active:text-[#e3e3df] transition-all shadow-sm"
-                      aria-label="LinkedIn"
-                    >
-                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                      </svg>
-                    </a>
-                    <a
-                      href="https://github.com/ooiyunpei"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-9 h-9 rounded-full border-[1.8px] border-[#0b0c0b] flex items-center justify-center text-[#0b0c0b] active:bg-[#0b0c0b] active:text-[#e3e3df] transition-all shadow-sm"
-                      aria-label="GitHub"
-                    >
-                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 移动端图片路径对齐 images/Contact/ */}
-              <div className="absolute inset-x-0 bottom-0 h-[48vh] flex items-start justify-center overflow-hidden pointer-events-none z-10">
-                <div className="relative w-[85vw] max-w-[340px] h-[65vh] flex items-start justify-center anxiety-float translate-y-[26%]">
-                  <img
-                    src="images/Contact/Anxiety_ISO.png"
-                    alt="Anxiety Character"
-                    className="w-full h-full object-contain object-top drop-shadow-2xl"
-                    onError={(e) => {
-                      if (!e.target.dataset.triedFallback) {
-                        e.target.dataset.triedFallback = "true";
-                        e.target.src = "images/Home/Anxiety_ISO.png";
-                      }
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* 桌面端布局 */}
-            <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <div className="md:col-span-7 flex flex-col justify-center max-w-xl">
-                <div className="wipe-mask mb-4">
-                  <h1 className="wipe-title font-anton text-6xl lg:text-7xl xl:text-8xl tracking-tight uppercase leading-none text-[#0b0c0b]">
-                    LET'S CONNECT
-                  </h1>
-                </div>
-
-                <p className="fade-float-in font-teachers text-base lg:text-lg text-[#0b0c0b]/85 font-medium leading-relaxed mb-8">
-                  I am actively seeking software engineering internship opportunities and open to exciting collaborations. Feel free to send me a message or connect through social channels!
-                </p>
-
-                <div className="fade-float-in mb-8">
-                  <span className="text-xs uppercase font-bold tracking-wider text-[#7C837A] block mb-1">
-                    Location
-                  </span>
-                  <p className="text-lg lg:text-xl font-bold text-[#0b0c0b] tracking-tight">
-                    Penang, Malaysia
-                  </p>
-                </div>
-
-                <div className="fade-float-in">
-                  <span className="text-xs uppercase font-bold tracking-wider text-[#7C837A] block mb-3">
-                    Socials
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href="mailto:ooiyunpei@gmail.com"
-                      className="email-btn h-11 px-4 rounded-xl border border-[#0b0c0b]/50 bg-transparent inline-flex items-center gap-2.5 text-sm font-bold text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-300 shadow-sm group shrink-0"
-                    >
-                      <div className="roll-text-container leading-5">
-                        <div className="roll-text-inner">
-                          <span className="h-5 flex items-center">Email Me</span>
-                          <span className="h-5 flex items-center text-xs tracking-tight text-white/95">ooiyunpei@gmail.com</span>
-                        </div>
-                      </div>
-                      <svg className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </a>
-
-                    <a
-                      href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="h-11 px-4 rounded-xl border border-[#0b0c0b]/50 bg-transparent inline-flex items-center gap-2.5 text-sm font-bold text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200 shadow-sm shrink-0"
-                    >
-                      <span>LinkedIn</span>
-                      <svg className="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                      </svg>
-                    </a>
-
-                    <a
-                      href="https://github.com/ooiyunpei"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="h-11 px-4 rounded-xl border border-[#0b0c0b]/50 bg-transparent inline-flex items-center gap-2.5 text-sm font-bold text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200 shadow-sm shrink-0"
-                    >
-                      <span>GitHub</span>
-                      <svg className="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
-                        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 桌面端图片路径对齐 images/Contact/ */}
-              <div className="md:col-span-5 flex items-center justify-center fade-float-in">
-                <div className="relative w-full max-w-[320px] lg:max-w-[380px] h-[52vh] flex items-center justify-center">
-                  <img
-                    src="images/Contact/Anxiety_ISO.png"
-                    alt="Anxiety Character"
-                    className="w-full h-full object-contain object-center drop-shadow-2xl anxiety-float"
-                    onError={(e) => {
-                      if (!e.target.dataset.triedFallback) {
-                        e.target.dataset.triedFallback = "true";
-                        e.target.src = "images/Home/Anxiety_ISO.png";
-                      }
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-          </main>
-
-          {/* 4. 底部版权栏 */}
-          <footer className="w-full px-6 sm:px-12 md:px-16 py-3 border-t border-[#0b0c0b]/10 hidden md:flex justify-between items-center text-xs font-sans font-medium text-[#0b0c0b]/50 shrink-0">
-            <span>2026 © Ooi Yun Pei</span>
-            <span>Say Hello!</span>
-          </footer>
-
         </div>
-      );
-    }
+      </div>
+    </section>
+  </main>
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<ContactPage />);
-  </script>
+  <!-- Shared Full-Width Editorial Footer (components/footer.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Modular Scripts -->
+  <script src="components/navbar.js" defer></script>
+  <script src="components/footer.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Ooi Yun Pei — Contact Page Styles (assets/css/contact.css)
+   Full-Bleed Thin-Framed Portrait Card + Interactive Roll Email & Hollow Icons
+   ========================================================================== */
+
+:root {
+  --color-bg: #F3F1ED;
+  --color-ink: #0B0B0B;
+  --color-ink-soft: #262626;
+  --color-accent: #FF9143;
+  --color-accent-hover: #FF9C55;
+  --color-linkedin: #0A66C2;
+
+  --theme-bg: #F3F1ED;
+  --theme-fg: #0B0B0B;
+
+  --font-sans: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Sleek thin outer cream border like the Awwwards reference so navbar sits cleanly inside the photo */
+  --card-frame-pad: clamp(0.4rem, 0.65vw, 0.65rem);
+  --radius-card: 14px;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.26s var(--ease-out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Give the floating navbar breathing room below the top edge of the photo card */
+.site-header {
+  top: clamp(1.45rem, 3vh, 2.15rem);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Custom Semi-Transparent Cursor */
+.custom-cursor {
+  --cx: -100px;
+  --cy: -100px;
+  --c-scale: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: rgba(11, 11, 11, 0.45);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(var(--cx), var(--cy), 0) translate(-50%, -50%) scale(var(--c-scale));
+  transition: transform 0.28s var(--ease-expo),
+    background-color 0.28s ease,
+    opacity 0.25s ease;
+  will-change: transform;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-hover {
+  --c-scale: 2.95;
+  background-color: rgba(11, 11, 11, 0.28);
+}
+
+.custom-cursor.is-pressed {
+  --c-scale: 2.35;
+}
+
+body.is-dark-section .custom-cursor {
+  background-color: rgba(255, 255, 255, 0.44);
+}
+
+body.is-dark-section .custom-cursor.is-hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   Entrance Keyframes
+   ========================================================================== */
+@keyframes heroSlideUp {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    transform: translateY(22px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes photoZoomSettle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.018);
+  }
+}
+
+/* ==========================================================================
+   Expanded Full-Viewport Framed Contact Hero Card
+   ========================================================================== */
+.contact-hero-wrap {
+  padding: var(--card-frame-pad) var(--card-frame-pad) 0;
+}
+
+.contact-card {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - (var(--card-frame-pad) * 2));
+  min-height: 640px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: #24211E;
+  display: flex;
+  align-items: center;
+}
+
+.contact-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 36%;
+  will-change: transform;
+  transform: scale(1.018);
+  animation: photoZoomSettle 1.4s var(--ease-out) both;
+  transition: transform 0.45s ease-out;
+}
+
+.contact-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(10, 10, 10, 0.46) 0%,
+    rgba(10, 10, 10, 0.22) 45%,
+    rgba(10, 10, 10, 0.05) 76%,
+    rgba(10, 10, 10, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.contact-card__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1760px;
+  margin-inline: auto;
+  padding-inline: clamp(1.75rem, 10.5vw, 11.5rem);
+  padding-top: clamp(3rem, 6vh, 4.75rem);
+  color: #FFFFFF;
+}
+
+.contact-heading {
+  font-size: clamp(2.6rem, 5.2vw, 4.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+}
+
+.contact-heading__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+}
+
+.contact-heading__reveal {
+  display: inline-block;
+  animation: heroSlideUp 0.95s var(--ease-out) var(--delay, 0s) both;
+}
+
+.contact-subtitle {
+  margin-top: clamp(1.05rem, 2.2vh, 1.45rem);
+  font-size: clamp(0.98rem, 1.3vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.24);
+  animation: heroFadeUp 0.85s var(--ease-out) 0.26s both;
+}
+
+/* ==========================================================================
+   Action Row: Roll-Reveal Email Pill + Hollow-to-Filled Social Badges
+   ========================================================================== */
+.contact-actions {
+  margin-top: clamp(1.75rem, 3.4vh, 2.4rem);
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+}
+
+/* 1. Interactive Email Button ("Send me an Email" -> rolls to "yunpeiooi@gmail.com" + ↗ arrow) */
+.contact-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  height: 54px;
+  padding: 0 1.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  border: 1.4px solid #1A1A1A;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  transition: background-color var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  animation: heroFadeUp 0.8s var(--ease-out) 0.36s both;
+}
+
+.contact-email-btn:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(255, 145, 67, 0.36);
+}
+
+.email-roll-mask {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.35em;
+  line-height: 1.35;
+}
+
+.email-roll-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.42s var(--ease-expo);
+}
+
+.email-roll-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.35em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.email-roll-text--addr {
+  font-size: 0.9rem;
+  letter-spacing: -0.015em;
+}
+
+.contact-email-btn:hover .email-roll-track,
+.contact-email-btn:focus-visible .email-roll-track {
+  transform: translate3d(0, -50%, 0);
+}
+
+.contact-email-btn__arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.32s var(--ease-expo);
+}
+
+.contact-email-btn:hover .contact-email-btn__arrow,
+.contact-email-btn:focus-visible .contact-email-btn__arrow {
+  transform: translate(3px, -3px);
+}
+
+/* 2. Hollow Glass Outline Social Badges -> Liquid Color Fill on Hover */
+.social-badge {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.6px solid rgba(255, 255, 255, 0.78);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  transition: transform 0.32s var(--ease-expo),
+    border-color 0.32s ease,
+    color 0.32s ease,
+    box-shadow 0.32s ease;
+  animation: heroFadeUp 0.8s var(--ease-out) calc(0.42s + var(--badge-idx, 0) * 0.06s) both;
+}
+
+/* Rising liquid fill circle */
+.social-badge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  transform: translate3d(0, 104%, 0);
+  transition: transform 0.38s var(--ease-expo);
+  z-index: 0;
+}
+
+.social-badge svg {
+  position: absolute;
+  z-index: 1;
+  transition: transform 0.34s var(--ease-expo), opacity 0.25s ease, color 0.28s ease;
+}
+
+.social-icon--outline {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.social-icon--solid {
+  opacity: 0;
+  transform: scale(0.82);
+}
+
+.social-badge:hover,
+.social-badge:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+}
+
+.social-badge:hover::before,
+.social-badge:focus-visible::before {
+  transform: translate3d(0, 0, 0);
+}
+
+.social-badge:hover .social-icon--outline,
+.social-badge:focus-visible .social-icon--outline {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.social-badge:hover .social-icon--solid,
+.social-badge:focus-visible .social-icon--solid {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* GitHub: Hollow White -> Fills Crisp White with Deep Black Mark */
+.social-badge--github svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social-badge--github::before {
+  background-color: #FFFFFF;
+}
+
+.social-badge--github:hover,
+.social-badge--github:focus-visible {
+  border-color: #FFFFFF;
+  color: #0B0B0B;
+}
+
+/* LinkedIn: Hollow White -> Fills Signature LinkedIn Blue (#0A66C2) with White Mark */
+.social-badge--linkedin svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-badge--linkedin::before {
+  background-color: var(--color-linkedin);
+}
+
+.social-badge--linkedin:hover,
+.social-badge--linkedin:focus-visible {
+  border-color: var(--color-linkedin);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 900px) {
+  .contact-card__content {
+    padding-inline: clamp(1.5rem, 6vw, 3.5rem);
+  }
+
+  .contact-card__bg {
+    object-position: 56% 32%;
+  }
+}
+
+@media (max-width: 680px) {
+  .contact-card {
+    height: calc(100vh - (var(--card-frame-pad) * 2));
+    min-height: 580px;
+    align-items: flex-end;
+  }
+
+  .contact-card__bg {
+    object-position: 57% 24%;
+  }
+
+  .contact-card__scrim {
+    background: linear-gradient(
+      to top,
+      rgba(10, 10, 10, 0.84) 0%,
+      rgba(10, 10, 10, 0.44) 45%,
+      rgba(10, 10, 10, 0.08) 80%
+    );
+  }
+
+  .contact-card__content {
+    padding: 0 1.35rem 2.25rem;
+  }
+
+  .contact-heading {
+    font-size: clamp(2.15rem, 9.4vw, 2.95rem);
+  }
+
+  .contact-subtitle br {
+    display: none;
+  }
+
+  .contact-email-btn {
+    height: 50px;
+    padding: 0 1.4rem;
+    font-size: 0.88rem;
+  }
+
+  .email-roll-text--addr {
+    font-size: 0.84rem;
+  }
+
+  .social-badge {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -18,6 +18,7 @@
     path === "";
   const isProjects = path.includes("project");
   const isAbout = path.includes("about") || path.includes("experience");
+  const isContact = path.includes("contact");
 
   const homeHref = isHome ? "#hero" : "index.html";
   const aboutHref = isHome ? "#about" : "experiences.html";
@@ -84,7 +85,7 @@
           ${linksHtml}
         </ul>
 
-        <a class="nav-cta" href="contact.html">
+        <a class="nav-cta" href="contact.html" ${isContact ? 'aria-current="page"' : ""}>
           <span>Let&rsquo;s Connect</span>
           <svg class="nav-cta__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="12" x2="12" y2="4"></line>
@@ -99,16 +100,6 @@
       <a href="contact.html">Let&rsquo;s Connect &#8599;</a>
     </nav>
   `;
-
-  /* Sticky scroll elevation */
-  const header = document.getElementById("siteHeader");
-  if (header) {
-    const onScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
 
   /* Mobile menu drawer */
   const mobileToggle = document.getElementById("mobileNavToggle");
