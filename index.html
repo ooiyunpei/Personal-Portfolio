@@ -3,59 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ooi Yun Pei — Software Engineering Student &amp; Creative Web Designer</title>
-  <meta name="description" content="Portfolio of Ooi Yun Pei — Creative Mindset, Digital Skillset, Marketing Vision. Software Engineering undergraduate at INTI International College Penang." />
+  <title>Ooi Yun Pei — Creative Software Engineer &amp; Designer</title>
+  <meta name="description" content="Portfolio of Ooi Yun Pei — Software Engineering student crafting visually refined websites, digital products, and interactive experiences." />
   <meta name="author" content="Ooi Yun Pei" />
-  <meta name="theme-color" content="#F3F1ED" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="canonical" href="https://yunpeiooi.my/" />
 
-  <!-- Open Graph / Social Sharing -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yunpeiooi.my/" />
-  <meta property="og:title" content="Ooi Yun Pei — Software Engineering &amp; Creative Design" />
-  <meta property="og:description" content="I build something creative. Explore web development, UI/UX design, and creative projects by Ooi Yun Pei." />
-  <meta property="og:image" content="https://yunpeiooi.my/images/Home/Yunpei_Hero_web.png" />
+  <meta property="og:title" content="Ooi Yun Pei — Portfolio" />
+  <meta property="og:description" content="I studied software engineering, and I build creative stuff with my knowledge." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/Contact/Yunpei_Contact_web.jpg" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ooi Yun Pei — Software Engineering &amp; Creative Design" />
-  <meta name="twitter:description" content="Creative Mindset. Digital Skillset. Marketing Vision." />
-  <meta name="twitter:image" content="https://yunpeiooi.my/images/Home/Yunpei_Hero_web.png" />
+  <!-- Custom V3 Circular Avatar Favicon -->
+  <link rel="icon" type="image/png" href="Portfolio%20V3/Favicon%20V3.png" />
 
-  <!-- Initial Static Favicon (animated in real-time by assets/js/site.js) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='14' fill='%230B0B0B' stroke='%23FF9143' stroke-width='3'/><text x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FF9143'>YP</text></svg>" />
+  <!-- Preload Slide 1 LCP Assets -->
+  <link rel="preload" as="image" href="Portfolio V3/Yunpei_Transparent.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/Contact/Yunpei_Contact_web.jpg" fetchpriority="high" />
 
-  <!-- Preload Hero LCP Image -->
-  <link rel="preload" as="image" href="images/Home/Yunpei_Hero_web.png" fetchpriority="high" />
-
-  <!-- Typography: Google Sans Flex (local if present) + Plus Jakarta Sans -->
+  <!-- Google Fonts: Great Vibes ("Yunpei" Side Menu) + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="components/navbar.css" />
-  <link rel="stylesheet" href="components/footer.css" />
-  <link rel="stylesheet" href="assets/css/home.css" />
+  <!-- V3 Stylesheet -->
+  <link rel="stylesheet" href="assets/v3/v3.css" />
 
-  <!-- Structured Data (JSON-LD for MWA SEO) -->
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ooi Yun Pei",
     "url": "https://yunpeiooi.my",
-    "image": "https://yunpeiooi.my/images/Home/Yunpei_Hero_web.png",
+    "email": "mailto:yunpeiooi@gmail.com",
     "jobTitle": "Software Engineering Student & Creative Web Developer",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "INTI International College Penang"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Penang",
-      "addressCountry": "MY"
-    },
     "sameAs": [
       "https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/",
       "https://github.com/ooiyunpei"
@@ -64,218 +51,551 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#v3Track">Skip to content</a>
 
-  <!-- Shared Navbar Mount (rendered from components/navbar.js) -->
-  <div id="site-navbar"></div>
+  <!-- Custom Geometric Rounded Arrowhead Cursor -->
+  <div class="v3-cursor" id="v3Cursor" aria-hidden="true">
+    <svg viewBox="0 0 28 28" fill="none">
+      <path
+        class="v3-cursor__path"
+        d="M4.2 3.4C3.5 2.9 2.6 3.5 2.8 4.4L7.2 22.4C7.4 23.3 8.6 23.6 9.2 22.8L13.6 16.9L21.1 15.6C22 15.4 22.3 14.2 21.5 13.7L4.2 3.4Z"
+      />
+    </svg>
+  </div>
 
-  <main id="main-content">
-    <!-- ================================================================
-         Section 1: Hero (Redrawn Asymmetric Layout)
-         ================================================================ -->
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="hero-inner">
-        <div class="hero-left">
-          <h1 class="hero-title" id="hero-heading">
-            <span class="hero-title__line">
-              <span class="hero-title__reveal" style="--delay: 0.05s">Hello I&rsquo;m</span>
-            </span>
-            <span class="hero-title__line">
-              <span class="hero-title__reveal" style="--delay: 0.16s">Yun Pei</span>
-            </span>
-          </h1>
+  <!-- Floating Project Name Pill (Slide 3 Hover) -->
+  <div class="v3-project-pill" id="v3ProjectPill" aria-hidden="true">StepCare</div>
 
-          <p class="hero-subtitle">I build something creative</p>
+  <!-- Fixed Right Side Navigation Rail (ONLY 4 Section Dots + CONTACT as 5th Section) -->
+  <aside class="v3-side-rail" aria-label="Section navigation">
+    <button type="button" class="side-brand-btn" data-goto="0" aria-label="Back to About Me">
+      Yunpei
+    </button>
 
-          <div class="hero-tags" aria-label="Roles and Specialties">
-            <div class="hero-tags__row">
-              <span class="role-pill" data-cursor="grow" style="--pill-idx: 0">Web Developer</span>
-              <span class="role-pill" data-cursor="grow" style="--pill-idx: 1">Creative Worker</span>
-              <span class="role-pill" data-cursor="grow" style="--pill-idx: 2">Active Rover Scout</span>
-            </div>
-            <div class="hero-tags__row">
-              <span class="role-pill" data-cursor="grow" style="--pill-idx: 3">Roblox Developer</span>
-              <span class="role-pill" data-cursor="grow" style="--pill-idx: 4">UIUX Design</span>
-            </div>
-          </div>
-        </div>
+    <nav class="side-dots-wrap" aria-label="Slide pagination">
+      <ul class="side-dots-list">
+        <li>
+          <button type="button" class="side-dot-btn" data-slide="0" aria-label="About me" aria-current="step">
+            <span class="side-dot-btn__circle"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="side-dot-btn" data-slide="1" aria-label="Experiences">
+            <span class="side-dot-btn__circle"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="side-dot-btn" data-slide="2" aria-label="Projects">
+            <span class="side-dot-btn__circle"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="side-dot-btn" data-slide="3" aria-label="Volunteering">
+            <span class="side-dot-btn__circle"></span>
+          </button>
+        </li>
+      </ul>
 
-        <div class="hero-right">
-          <img
-            src="images/Home/Yunpei_Hero_web.png"
-            alt="Portrait of Ooi Yun Pei"
-            width="717"
-            height="1100"
-            fetchpriority="high"
-            decoding="async"
-            class="hero-portrait"
-            id="heroPortrait"
-          />
-        </div>
+      <!-- Moving active dot + code + 1px line extending flush to screen right edge -->
+      <div class="side-active-runner" id="sideActiveRunner" aria-hidden="true">
+        <span class="side-active-runner__dot"></span>
+        <span class="side-active-runner__code" id="sideActiveCode">ABT</span>
+        <span class="side-active-runner__edge-line"></span>
       </div>
-    </section>
+    </nav>
 
-    <!-- ================================================================
-         Section 2: Introduction (Pinned Scroll-Scrubbed Text Fill)
-         ================================================================ -->
-    <section class="about-section" id="about" aria-label="Introduction">
-      <div class="about-scroll-track" id="aboutTrack">
-        <div class="about-sticky-stage">
-          <div class="container">
-            <div class="about-content">
-              <p class="about-statement" id="aboutStatement">
-                A student currently enrolled in Bachelor of Science with Honours in Software Engineering at INTI International College Penang. Beyond studies, I am also an active individual participating in volunteering work, which has strengthened my soft skills such as leadership from Scouting. I am now looking for internship opportunities&mdash;feel free to contact me for an interview!
-              </p>
+    <div class="side-contact-wrap">
+      <button type="button" class="side-contact-btn" id="sideContactBtn" data-goto="4">
+        CONTACT
+      </button>
+      <span class="side-contact-edge-line" aria-hidden="true"></span>
+    </div>
+  </aside>
 
-              <div class="about-action" id="aboutAction">
-                <a class="btn btn--orange-rect" href="experiences.html">
-                  <span>More About Me</span>
-                  <span class="arrow-icon" aria-hidden="true">&rarr;</span>
-                </a>
+  <!-- Full-Screen Spring Viewport -->
+  <main class="v3-viewport">
+    <div class="v3-track" id="v3Track">
+
+      <!-- ==============================================================
+           SLIDE 1: ABOUT ME (#FFFFFF)
+           ============================================================== -->
+      <section class="v3-slide v3-slide--white" id="section-about" aria-labelledby="title-about">
+        <h1 class="v3-slide-title" id="title-about">
+          <span class="mask-line">
+            <span class="mask-line__inner">About me.</span>
+          </span>
+        </h1>
+
+        <div class="v3-center-stage">
+          <div class="v3-artboard">
+            <!-- Piece 1: Stone Colonnade Backdrop (x=487, y=365, w=512, h=342) -->
+            <div class="abt-slot-backdrop">
+              <div class="fly-up" style="--fly-delay: 0.14s; width: 100%; height: 100%;">
+                <img
+                  src="images/Contact/Yunpei_Contact_web.jpg"
+                  alt="Heritage stone colonnade backdrop"
+                  class="abt-stone-img"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <!-- Piece 1b: Cutout Portrait Pop-Out (x=643, y=277, w=280, h=430) -->
+            <div class="abt-slot-person">
+              <div class="fly-up" style="--fly-delay: 0.18s; width: 100%; height: 100%;">
+                <div class="collage-piece" style="--wobble-rot: 1.5deg; --hover-scale: 1.025; --hover-y: -3px;">
+                  <img
+                    src="Portfolio V3/Yunpei_Transparent.png"
+                    alt="Ooi Yun Pei"
+                    class="abt-person-img"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Caption "Yunpei" (center x=946, y=731) -->
+            <div class="abt-slot-caption fly-up" style="--fly-delay: 0.22s">Yunpei</div>
+
+            <!-- Piece 2: Top-Left Mala Bowl (rotate 18.94deg) -->
+            <div class="abt-slot-mala">
+              <div class="v3-inertia" data-inertia="1.45">
+                <div class="fly-up" style="--fly-delay: 0.32s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: 18.94deg; --wobble-rot: -5deg;">
+                    <img src="assets/v3/MALA_web.png" alt="Mala dry pot bowl" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 3: Real Figma MacBook Frame + Projects Screen -->
+            <div class="abt-slot-macbook">
+              <div class="v3-inertia" data-inertia="1.75">
+                <div class="fly-up" style="--fly-delay: 0.48s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--wobble-rot: -2.2deg;">
+                    <img src="assets/v3/macbook_frame.png" alt="MacBook Pro mockup" class="abt-macbook-frame" decoding="async" />
+                    <img src="assets/v3/macbook_screen.png" alt="Projects preview on MacBook" class="abt-macbook-screen" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 4: Mars Concert Red Emblem (rotate -8.04deg) -->
+            <div class="abt-slot-emblem">
+              <div class="v3-inertia" data-inertia="1.3">
+                <div class="fly-up" style="--fly-delay: 0.64s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: -8.04deg; --wobble-rot: 6deg; --hover-scale: 1.08;">
+                    <img src="Portfolio V3/images.png" alt="Mars Concert geometric emblem" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 5: Bottom-Right iPhone 17 Pro (rotate 8.56deg) -->
+            <div class="abt-slot-iphone">
+              <div class="v3-inertia" data-inertia="1.85">
+                <div class="fly-up" style="--fly-delay: 0.80s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: 8.56deg; --wobble-rot: -4.5deg;">
+                    <img src="Portfolio V3/iP17P.webp" alt="iPhone 17 Pro" decoding="async" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ================================================================
-         Section 3: HOW CAN I HELP YOU?
-         Messy Pile -> Neat Grid + Heading Rises From Behind -> Tidier Chaos on Exit
-         ================================================================ -->
-    <section class="services-section" id="services" aria-labelledby="services-heading">
-      <div class="services-scroll-track" id="servicesTrack">
-        <div class="services-sticky-stage">
-          <div class="container services-stage-inner">
-            <div class="services-heading-wrap">
-              <h2 class="section-heading section-heading--upper services-heading" id="services-heading">
-                HOW CAN I HELP YOU?
-              </h2>
+        <div class="v3-about-footer">
+          <ul class="v3-tech-icons fly-up" style="--fly-delay: 0.84s" aria-label="Skills and tools">
+            <li class="v3-tech-icon" title="HTML5">
+              <svg viewBox="0 0 32 32" aria-label="HTML5">
+                <path fill="#E44D26" d="M5.9 27.2L3.7 2h24.6l-2.2 25.2L16 30l-10.1-2.8z"/>
+                <path fill="#F16529" d="M16 27.8l8.2-2.3 1.9-21.4H16v23.7z"/>
+                <path fill="#EBEBEB" d="M16 13.4h-4.1l-.3-3.2H16V7.1H8.2l.9 9.4H16v-3.1zm0 8.1l-3.5-.9-.2-2.5H9.2l.4 4.9 6.4 1.8v-3.3z"/>
+                <path fill="#FFFFFF" d="M16 13.4v3.1h3.8l-.4 4-3.4.9v3.3l6.4-1.8.8-9.5H16zm0-6.3v3.1h7.5l.3-3.1H16z"/>
+              </svg>
+            </li>
+            <li class="v3-tech-icon" title="CSS3">
+              <svg viewBox="0 0 32 32" aria-label="CSS3">
+                <path fill="#1572B6" d="M5.9 27.2L3.7 2h24.6l-2.2 25.2L16 30l-10.1-2.8z"/>
+                <path fill="#33A9DC" d="M16 27.8l8.2-2.3 1.9-21.4H16v23.7z"/>
+                <path fill="#FFFFFF" d="M16 13.3h4.1l.3-3.1H16V7.1h7.8l-.8 9.3H16v-3.1zm0 8.2v3.2l6.4-1.8.6-6.6h-3.2l-.3 3.4-3.5.9z"/>
+                <path fill="#EBEBEB" d="M16 13.3v3.1H9.4l-.3-3.1H16zm-3.5 4.8H9.4l.4 4.9 6.2 1.7v-3.2l-3.3-.9-.2-2.5zM16 7.1v3.1H8.5l-.3-3.1H16z"/>
+              </svg>
+            </li>
+            <li class="v3-tech-icon" title="JavaScript">
+              <svg viewBox="0 0 32 32" aria-label="JavaScript">
+                <rect x="3" y="3" width="26" height="26" rx="4.5" fill="#F7DF1E"/>
+                <path fill="#000000" d="M17.3 23.1c.5.9 1.2 1.5 2.4 1.5 1 0 1.7-.5 1.7-1.2 0-.8-.7-1.1-1.8-1.6l-.6-.3c-1.8-.8-3-1.7-3-3.8 0-1.9 1.4-3.3 3.7-3.3 1.6 0 2.7.6 3.6 2l-1.9 1.2c-.4-.8-.9-1.1-1.6-1.1-.7 0-1.2.5-1.2 1.1 0 .8.5 1.1 1.6 1.6l.6.3c2.1.9 3.3 1.8 3.3 3.9 0 2.3-1.8 3.5-4.2 3.5-2.3 0-3.8-1.1-4.6-2.6l2-1.2zm-8.6.2c.4.7.8 1.2 1.6 1.2.8 0 1.3-.3 1.3-1.6v-8.4h2.4V23c0 2.6-1.5 3.8-3.8 3.8-2 0-3.2-1-3.8-2.3l2.3-1.2z"/>
+              </svg>
+            </li>
+            <li class="v3-tech-icon" title="Figma">
+              <img src="images/Projects/icons/Figma.png" alt="Figma" decoding="async" />
+            </li>
+            <li class="v3-tech-icon" title="Elementor">
+              <img src="images/Projects/icons/Elementor.png" alt="Elementor" decoding="async" />
+            </li>
+            <li class="v3-tech-icon" title="Photoshop">
+              <img src="images/Projects/icons/Photoshop.webp" alt="Adobe Photoshop" decoding="async" />
+            </li>
+            <li class="v3-tech-icon" title="Python">
+              <img src="images/Projects/icons/Python.webp" alt="Python" decoding="async" />
+            </li>
+            <li class="v3-tech-icon" title="Luau">
+              <img src="images/Projects/icons/Luau.webp" alt="Luau" decoding="async" />
+            </li>
+          </ul>
+
+          <p class="v3-slide-bio fly-up" style="--fly-delay: 0.94s">
+            I am Yun Pei. I studied software engineering, and I build creative stuff with my knowledge. Besides tech, I love to craft something visually nice.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SLIDE 2: EXPERIENCES (#F1F0EC — Temp Assets + Dot Stepper)
+           ============================================================== -->
+      <section class="v3-slide v3-slide--stone" id="section-experiences" aria-labelledby="title-experiences">
+        <h2 class="v3-slide-title" id="title-experiences">
+          <span class="mask-line">
+            <span class="mask-line__inner">Experiences.</span>
+          </span>
+        </h2>
+
+        <div class="v3-center-stage">
+          <div class="v3-artboard">
+            <div class="exp-slot-store">
+              <div class="fly-up" style="--fly-delay: 0.14s; width: 100%; height: 100%;">
+                <div class="collage-piece exp-store-crop" style="--wobble-rot: 1.5deg; --hover-scale: 1.03;">
+                  <img
+                    src="assets/v3/gen_store_figma.png"
+                    alt="Genesis Tech Solution office"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
             </div>
 
-            <div class="services-grid" id="servicesGrid">
-              <article class="service-card" data-card-index="0">
-                <div class="service-card__visual" aria-hidden="true"></div>
-                <h3 class="service-card__label">Web Design &amp; Development</h3>
-              </article>
+            <div class="exp-slot-apple">
+              <div class="v3-inertia" data-inertia="1.5">
+                <div class="fly-up" style="--fly-delay: 0.32s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: 17.54deg; --wobble-rot: -5deg;">
+                    <img src="Portfolio V3/Apple_Temp.svg" alt="Apple retail experience" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-              <article class="service-card" data-card-index="1">
-                <div class="service-card__visual" aria-hidden="true"></div>
-                <h3 class="service-card__label">Marketing Materials</h3>
-              </article>
+            <div class="exp-slot-xiaomi">
+              <div class="v3-inertia" data-inertia="1.85">
+                <div class="fly-up" style="--fly-delay: 0.48s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: -7.41deg; --wobble-rot: 5deg;">
+                    <img src="Portfolio V3/Xiaomi_Temp.svg" alt="Xiaomi retail experience" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-              <article class="service-card" data-card-index="2">
-                <div class="service-card__visual" aria-hidden="true"></div>
-                <h3 class="service-card__label">Graphic Designs</h3>
-              </article>
-
-              <article class="service-card" data-card-index="3">
-                <div class="service-card__visual" aria-hidden="true"></div>
-                <h3 class="service-card__label">Custom Design</h3>
-              </article>
+            <div class="exp-slot-stepper fly-up" style="--fly-delay: 0.64s" role="tablist" aria-label="Experience items">
+              <button type="button" class="exp-step-dot is-active" aria-label="Experience 1"></button>
+              <button type="button" class="exp-step-dot" aria-label="Experience 2"></button>
+              <button type="button" class="exp-step-dot" aria-label="Experience 3"></button>
+              <button type="button" class="exp-step-dot" aria-label="Experience 4"></button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ================================================================
-         Section 4: Beyond the Visuals
-         Smooth Dark Background + Giant Right-Slide Heading
-         ================================================================ -->
-    <section class="projects-section" id="projects" aria-labelledby="projects-heading">
-      <div class="projects-heading-mask">
-        <h2 class="projects-giant-heading" id="projects-heading">
-          Beyond the Visuals
+        <p class="v3-slide-bio v3-slide-bio--wide fly-up" style="--fly-delay: 0.78s">
+          Beyond academic, I also work part time at several roles. Including Sales personnel in Tech brands like Xiaomi, Apple, and Honor. I also work as Promoter for U Mobile, Nestle while I am free. These experiences boosted my communication skills, allow me to work independently with clients during my computer science internship at Genesis Tech Solutions.
+        </p>
+      </section>
+
+      <!-- ==============================================================
+           SLIDE 3: PROJECTS (#FFFFFF — Interactive Collage + Auto-Scroll StepCare)
+           ============================================================== -->
+      <section class="v3-slide v3-slide--white" id="section-projects" aria-labelledby="title-projects">
+        <h2 class="v3-slide-title" id="title-projects">
+          <span class="mask-line">
+            <span class="mask-line__inner">Projects.</span>
+          </span>
         </h2>
-      </div>
 
-      <div class="container">
-        <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
-          <button
-            type="button"
-            class="filter-pill is-active"
-            role="tab"
-            aria-selected="true"
-            tabindex="0"
-            data-filter="all"
-          >
-            All
-          </button>
-          <button
-            type="button"
-            class="filter-pill"
-            role="tab"
-            aria-selected="false"
-            tabindex="-1"
-            data-filter="web"
-          >
-            Web &amp; Dev
-          </button>
-          <button
-            type="button"
-            class="filter-pill"
-            role="tab"
-            aria-selected="false"
-            tabindex="-1"
-            data-filter="design"
-          >
-            Design
-          </button>
+        <div class="v3-center-stage">
+          <div class="v3-artboard">
+            <!-- Piece 2: 21GTS (hengeescouts.org) -->
+            <a
+              href="https://hengeescouts.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="prj-slot prj-slot--21gts"
+              data-project="21GTS"
+              data-pill-color="#5B3FD1"
+              aria-label="21GTS — hengeescouts.org"
+            >
+              <div class="fly-up" style="--fly-delay: 0.28s; width: 100%; height: 100%;">
+                <div class="collage-piece" style="--wobble-rot: -2.5deg;">
+                  <img src="Portfolio V3/21gts_online.svg" alt="21st Georgetown Scout Troop" loading="lazy" />
+                </div>
+              </div>
+            </a>
+
+            <!-- Piece 3: Genesis Tech Logo (genesistech.com.my) -->
+            <a
+              href="https://genesistech.com.my"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="prj-slot prj-slot--genesis"
+              data-project="Genesis Tech Solutions"
+              data-pill-color="#17375E"
+              aria-label="Genesis Tech Solutions — genesistech.com.my"
+            >
+              <div class="fly-up" style="--fly-delay: 0.42s; width: 100%; height: 100%;">
+                <div class="collage-piece" style="--wobble-rot: 6deg;">
+                  <img src="Portfolio V3/GenesisTech.png" alt="Genesis Tech Solutions logo" loading="lazy" />
+                </div>
+              </div>
+            </a>
+
+            <!-- Piece 1: Presgrave & Matthews Center Building (presmat.com) -->
+            <a
+              href="https://presmat.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="prj-slot prj-slot--presmat"
+              data-project="Presgrave &amp; Matthews"
+              data-pill-color="#285885"
+              aria-label="Presgrave &amp; Matthews — presmat.com"
+            >
+              <div class="fly-up" style="--fly-delay: 0.14s; width: 100%; height: 100%;">
+                <div class="collage-piece prj-presmat-box" style="--wobble-rot: 1.2deg; --hover-scale: 1.028;">
+                  <img src="Portfolio V3/Presmat.jpg" alt="Presgrave &amp; Matthews 2 Beach Street" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </a>
+
+            <!-- Piece 4: Q-Version Yunpei (yunpeiooi.my) -->
+            <a
+              href="https://yunpeiooi.my"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="prj-slot prj-slot--qyunpei"
+              data-project="Personal Portfolio"
+              data-pill-color="#E87225"
+              aria-label="Personal Portfolio — yunpeiooi.my"
+            >
+              <div class="fly-up" style="--fly-delay: 0.56s; width: 100%; height: 100%;">
+                <div class="collage-piece" style="--wobble-rot: -3.5deg; --hover-scale: 1.055;">
+                  <img src="Portfolio V3/Q_Yunpei.png" alt="Chibi Ooi Yun Pei" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </a>
+
+            <!-- Piece 5: Burger (Food Ordering System, Figma rotate -3.2deg) -->
+            <button
+              type="button"
+              class="prj-slot prj-slot--burger"
+              data-project="Food Ordering System"
+              data-pill-color="#C96A16"
+              aria-label="Food Ordering System"
+            >
+              <div class="fly-up" style="--fly-delay: 0.70s; width: 100%; height: 100%;">
+                <div class="collage-piece" style="--base-rot: -3.2deg; --wobble-rot: 4.5deg; --hover-scale: 1.055;">
+                  <img src="assets/v3/ChezBurg_web.png" alt="Food Ordering System Cheeseburger" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </button>
+
+            <!-- Piece 6: StepCare Auto-Scrolling Preview (GitHub Repo) -->
+            <a
+              href="https://github.com/Sxmen07/StepCare"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="prj-slot prj-slot--stepcare"
+              data-project="StepCare"
+              data-pill-color="#3B55CE"
+              aria-label="StepCare — View GitHub Repository"
+            >
+              <div class="fly-up" style="--fly-delay: 0.84s; width: 100%; height: 100%;">
+                <div class="collage-piece prj-stepcare-window" style="--wobble-rot: 1.8deg; --hover-scale: 1.03;">
+                  <div class="stepcare-scroll-track">
+                    <img
+                      src="Portfolio V3/StepCare_Full.jpeg"
+                      alt="StepCare full website interface scrolling preview"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid" role="tabpanel">
-          <article class="project-card" data-category="web" data-cursor="grow" aria-label="Featured Project 1"></article>
-          <article class="project-card" data-category="web" data-cursor="grow" aria-label="Featured Project 2"></article>
-          <article class="project-card" data-category="web design" data-cursor="grow" aria-label="Featured Project 3"></article>
-          <article class="project-card" data-category="design" data-cursor="grow" aria-label="Featured Project 4"></article>
-          <article class="project-card" data-category="design" data-cursor="grow" aria-label="Featured Project 5"></article>
-          <article class="project-card" data-category="web design" data-cursor="grow" aria-label="Featured Project 6"></article>
+        <p class="v3-slide-bio fly-up" style="--fly-delay: 0.96s">
+          I like to craft / build something creative and visually good looking. My work including my college assignments, client&rsquo;s websites, as well as 3D interactive Roblox experiences. Hover and click to see it all.
+        </p>
+      </section>
+
+      <!-- ==============================================================
+           SLIDE 4: VOLUNTEERING (#F1F0EC — Borderless Photos + Alternating Loops)
+           ============================================================== -->
+      <section class="v3-slide v3-slide--stone" id="section-volunteering" aria-labelledby="title-volunteering">
+        <h2 class="v3-slide-title" id="title-volunteering">
+          <span class="mask-line">
+            <span class="mask-line__inner">Volunteering.</span>
+          </span>
+        </h2>
+
+        <div class="v3-center-stage">
+          <div class="v3-artboard">
+            <!-- Piece 1: Left Photo — Tuition (Slides Vertically Upward) -->
+            <div class="vlt-slot-tuition">
+              <div class="fly-up" style="--fly-delay: 0.14s; width: 100%; height: 100%;">
+                <div class="collage-piece vlt-carousel-box" id="vltTuitionFrame" style="--wobble-rot: -1.6deg; --hover-scale: 1.025;">
+                  <div class="vlt-slide-item">
+                    <img src="Portfolio V3/VLT2025.jpeg" alt="KSSM Secondary School Tuition session" class="vlt-tuition-img-1" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="vlt-slide-item">
+                    <img src="Portfolio V3/VLT2026.jpeg" alt="Science tuition students studying" class="vlt-tuition-img-2" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 2: Right Photo — Scout (Slides Horizontally Right -> Left) -->
+            <div class="vlt-slot-scout">
+              <div class="fly-up" style="--fly-delay: 0.30s; width: 100%; height: 100%;">
+                <div class="collage-piece vlt-carousel-box" id="vltScoutFrame" style="--wobble-rot: 1.6deg; --hover-scale: 1.025;">
+                  <div class="vlt-slide-item">
+                    <img src="Portfolio V3/VLT_D4P.jpeg" alt="National Rover Scout Council session" class="vlt-scout-img-1" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="vlt-slide-item">
+                    <div class="vlt-scout-temp-card">
+                      <img src="Portfolio V3/VLT_D4P.jpeg" alt="Rover Scout leadership teamwork" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 3: Bottom-Center Mini Photo -->
+            <div class="vlt-slot-mini">
+              <div class="fly-up" style="--fly-delay: 0.46s; width: 100%; height: 100%;">
+                <div class="collage-piece vlt-mini-box" style="--wobble-rot: -2.5deg;">
+                  <img src="Portfolio V3/VLT2026.jpeg" alt="Students practicing science exercises" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 4: Top-Left Form 2 Science Textbook (rotate -5.55deg) -->
+            <div class="vlt-slot-book">
+              <div class="v3-inertia" data-inertia="1.45">
+                <div class="fly-up" style="--fly-delay: 0.62s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: -5.55deg; --wobble-rot: 4.2deg;">
+                    <img src="Portfolio V3/F2ScienceTB.jpg" alt="KSSM Form 2 Science Textbook" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Piece 5: Bottom-Right Purple World Scouting Emblem (rotate 6.7deg) -->
+            <div class="vlt-slot-badge">
+              <div class="v3-inertia" data-inertia="1.75">
+                <div class="fly-up" style="--fly-delay: 0.78s; width: 100%; height: 100%;">
+                  <div class="collage-piece" style="--base-rot: 6.7deg; --wobble-rot: -6deg; --hover-scale: 1.07;">
+                    <img src="Portfolio V3/World-Scouting-Symbol.png" alt="World Scouting Emblem" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="projects-action">
-          <a class="btn btn--outline-pill" href="projects.html">
-            <span>View More Projects</span>
-            <span class="arrow-icon" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         Section 5: Closing CTA (Smoothly Transitions Back to White BG)
-         ================================================================ -->
-    <section class="cta-section" id="connect" aria-labelledby="cta-heading">
-      <div class="container">
-        <div class="cta-inner">
-          <h2 class="cta-heading" id="cta-heading">
-            Great Things<br />Begin Together.
-          </h2>
-          <p class="cta-subtitle">
-            From Creative Collaborations to New Opportunities,<br />
-            Let&rsquo;s make something meaningful happen.
+        <div class="v3-slide-bio fly-up" style="--fly-delay: 0.92s">
+          <p>
+            I am Yun Pei. I studied software engineering, and I build creative stuff with my knowledge. Besides tech, I love to craft something visually nice.
           </p>
-          <div class="cta-action">
-            <a class="btn btn--orange-pill" href="contact.html">
-              <span>Let&rsquo;s connect</span>
-              <svg class="btn__diag-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="v3-slide-sublist">
+            <span>Sub-Committee of National Rover Scout Secretariat : 2025 - Now</span>
+            <span>Secondary School (KSSM) Tuition Teacher : 2024 - Now</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SLIDE 5: ENDING / CONTACT (#1E1E1E — Photo Grows Out From Center Square)
+           ============================================================== -->
+      <section class="v3-slide v3-slide--dark" id="section-contact" aria-labelledby="title-contact">
+        <div class="cnt-header">
+          <h2 class="cnt-title" id="title-contact">
+            <span class="mask-line">
+              <span class="mask-line__inner" style="--mask-delay: 0.05s">Let&rsquo;s build something</span>
+            </span>
+            <span class="mask-line">
+              <span class="mask-line__inner" style="--mask-delay: 0.14s">meaningful.</span>
+            </span>
+          </h2>
+
+          <div class="cnt-email-wrap">
+            <span class="mask-line">
+              <span class="mask-line__inner" style="--mask-delay: 0.23s">
+                <a class="cnt-email-link" href="mailto:yunpeiooi@gmail.com">yunpeiooi@gmail.com</a>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Center Photograph Blooming Outward From a Centered 1:1 Square (Exact Figma 920x430 on 1512x982) -->
+        <div class="cnt-photo-stage">
+          <div class="v3-artboard">
+            <div class="cnt-photo-frame">
+              <img
+                src="Portfolio V3/VLT2025.jpeg"
+                alt="Ooi Yun Pei mentoring and collaborating"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+
+        <footer class="cnt-footer-bar fly-up" style="--fly-delay: 0.44s">
+          <div class="cnt-socials">
+            <a
+              class="cnt-social-link"
+              href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>LINKEDIN</span>
+              <svg class="cnt-social-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="12" x2="12" y2="4"></line>
+                <polyline points="5.5 4 12 4 12 10.5"></polyline>
+              </svg>
+            </a>
+            <a
+              class="cnt-social-link"
+              href="https://github.com/ooiyunpei"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GITHUB</span>
+              <svg class="cnt-social-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="4" y1="12" x2="12" y2="4"></line>
                 <polyline points="5.5 4 12 4 12 10.5"></polyline>
               </svg>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
+
+          <p>DESIGNED &amp; BUILT WITH LOVE BY ME</p>
+        </footer>
+      </section>
+
+    </div>
   </main>
 
-  <!-- Shared Full-Width Editorial Footer (components/footer.js) -->
-  <div id="site-footer"></div>
-
-  <!-- Modular Scripts -->
-  <script src="components/navbar.js" defer></script>
-  <script src="components/footer.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/home.js" defer></script>
+  <script src="assets/v3/v3.js" defer></script>
 </body>
 </html>

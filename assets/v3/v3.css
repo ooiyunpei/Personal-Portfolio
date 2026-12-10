@@ -1,0 +1,1279 @@
+/* ==========================================================================
+   Ooi Yun Pei — Portfolio V3 (assets/v3/v3.css)
+   Refined Proportions, Exact Figma Angles, 4-Dot Edge-Line Rail & Spring Stage
+   ========================================================================== */
+
+:root {
+  --bg-white: #FFFFFF;
+  --bg-stone: #F1F0EC;
+  --bg-dark: #1E1E1E;
+
+  --ink-dark: #1A1A1A;
+  --ink-body: #2A2A2A;
+  --ink-muted: #7B7974;
+  --ink-white: #FFFFFF;
+
+  --pill-blue: #3B55CE;
+  --dot-inactive: #CECCC6;
+  --dot-inactive-dark: rgba(255, 255, 255, 0.32);
+
+  --font-sans: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Outer slide margins matching user's red-box guides & Atypikal reference */
+  --pad-x: clamp(1.75rem, 3vw, 2.85rem);
+  --pad-top: clamp(1.65rem, 3.5vh, 2.5rem);
+  --pad-bottom: clamp(1.65rem, 3.5vh, 2.5rem);
+
+  /* Fixed distance from right viewport edge to the center axis of the Side Rail (nudged closer to right edge for more center room) */
+  --rail-axis-right: clamp(2.05rem, 2.55vw, 2.75rem);
+
+  --ease-mask: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-assemble: cubic-bezier(0.2, 1.16, 0.32, 1);
+  --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--bg-white);
+  color: var(--ink-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+body.is-dark-slide {
+  background-color: var(--bg-dark);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--pill-blue);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.7rem 1.2rem;
+  background: var(--ink-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Custom Geometric Arrowhead Cursor
+   ========================================================================== */
+.v3-cursor {
+  --cx: -100px;
+  --cy: -100px;
+  --c-scale: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(var(--cx), var(--cy), 0) translate(-3px, -3px) scale(var(--c-scale));
+  transform-origin: 3px 3px;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.v3-cursor.is-visible {
+  opacity: 1;
+}
+
+.v3-cursor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.22s var(--ease-spring);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.14));
+}
+
+.v3-cursor__path {
+  fill: #1D1D1D;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.1;
+  transition: fill 0.32s ease, stroke 0.32s ease;
+}
+
+body.is-dark-slide .v3-cursor__path {
+  fill: #FFFFFF;
+  stroke: rgba(29, 29, 29, 0.9);
+}
+
+.v3-cursor.is-hover svg {
+  transform: scale(1.18);
+}
+
+.v3-cursor.is-down svg {
+  transform: scale(0.88);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .v3-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Floating Project Name Pill Badge (Projects Section Hover)
+   ========================================================================== */
+.v3-project-pill {
+  --px: -200px;
+  --py: -200px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+  padding: 0.46rem 1.4rem;
+  min-width: 114px;
+  border-radius: 9999px;
+  background-color: var(--pill-color, #3B55CE);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(30, 42, 110, 0.24);
+  opacity: 0;
+  transform: translate3d(var(--px), var(--py), 0) translate(22px, -6px) scale(0.72);
+  transition: opacity 0.2s ease,
+    transform 0.26s var(--ease-spring),
+    background-color 0.24s ease;
+  will-change: transform, opacity;
+}
+
+.v3-project-pill.is-visible {
+  opacity: 1;
+  transform: translate3d(var(--px), var(--py), 0) translate(22px, -6px) scale(1);
+}
+
+/* ==========================================================================
+   Fixed Right Side Navigation Rail (Atypikal Proportions)
+   - "Yunpei" in Great Vibes
+   - ONLY 4 small crisp dots (5.5px) with wide spacing (24px gap => 30px step)
+   - Active code ("ABT", "EXP", "PRJ", "VLT") + 1px line flush to right screen edge
+   - Fixed "CONTACT" as the 5th section target
+   ========================================================================== */
+.v3-side-rail {
+  position: fixed;
+  right: var(--rail-axis-right);
+  top: 50%;
+  transform: translate(50%, -50%); /* Centers rail axis exactly at --rail-axis-right from right edge */
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.1rem;
+  color: var(--ink-dark);
+  transition: color 0.4s ease;
+  user-select: none;
+}
+
+body.is-dark-slide .v3-side-rail {
+  color: var(--ink-white);
+}
+
+.side-brand-btn {
+  writing-mode: vertical-rl;
+  font-family: var(--font-script);
+  font-size: clamp(1.65rem, 2.1vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: inherit;
+  padding: 0.2rem;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
+}
+
+.side-brand-btn:hover {
+  opacity: 0.7;
+  transform: scale(1.05);
+}
+
+.side-dots-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.side-dots-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px; /* 8px slot + 26px gap = 34px step */
+}
+
+.side-dot-btn {
+  width: 24px;
+  height: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.side-dot-btn__circle {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background-color: var(--dot-inactive);
+  transition: background-color 0.35s ease, transform 0.25s var(--ease-spring);
+}
+
+body.is-dark-slide .side-dot-btn__circle {
+  background-color: var(--dot-inactive-dark);
+}
+
+.side-dot-btn:hover .side-dot-btn__circle {
+  transform: scale(1.38);
+}
+
+/* Moving Active Dot + Code + Horizontal 1px Line Extending Flush to Screen Right Edge */
+.side-active-runner {
+  --runner-y: 0px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--rail-axis-right); /* Extends from rail center axis all the way to viewport right: 0! */
+  height: 8px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transform: translate3d(-3.75px, var(--runner-y), 0);
+  transition: opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.side-active-runner.is-on-contact {
+  opacity: 0;
+}
+
+.side-active-runner__dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background-color: var(--ink-dark);
+  flex-shrink: 0;
+  transition: background-color 0.35s ease;
+}
+
+body.is-dark-slide .side-active-runner__dot {
+  background-color: var(--ink-white);
+}
+
+.side-active-runner__code {
+  margin-left: 7px;
+  margin-right: 5px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+/* 1px horizontal line reaching flush to the screen's outer right edge */
+.side-active-runner__edge-line {
+  flex: 1 1 auto;
+  min-width: 6px;
+  height: 1.2px;
+  background-color: currentColor;
+  opacity: 0.85;
+}
+
+/* Fixed "CONTACT" Vertical Label (represents the 5th section) */
+.side-contact-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.2rem;
+}
+
+.side-contact-btn {
+  writing-mode: vertical-rl;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.58;
+  padding: 0.2rem;
+  transition: opacity 0.28s ease, transform 0.25s var(--ease-spring);
+}
+
+.side-contact-btn:hover,
+.side-contact-btn.is-active {
+  opacity: 1;
+}
+
+/* Subtle right-edge line next to CONTACT when Contact section is active */
+.side-contact-edge-line {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 9px);
+  width: calc(var(--rail-axis-right) - 9px);
+  height: 1.2px;
+  background-color: currentColor;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-mask);
+  pointer-events: none;
+}
+
+.side-contact-btn.is-active + .side-contact-edge-line {
+  transform: translateY(-50%) scaleX(1);
+}
+
+/* ==========================================================================
+   Full-Screen Spring Stage & Slide Base
+   ========================================================================== */
+.v3-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.v3-track {
+  width: 100%;
+  will-change: transform;
+}
+
+.v3-slide {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--pad-top) calc(var(--rail-axis-right) + 2.25rem) var(--pad-bottom) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.v3-slide--white {
+  background-color: var(--bg-white);
+  color: var(--ink-dark);
+}
+
+.v3-slide--stone {
+  background-color: var(--bg-stone);
+  color: var(--ink-dark);
+}
+
+.v3-slide--dark {
+  background-color: var(--bg-dark);
+  color: var(--ink-white);
+  box-shadow: 0 50vh 0 0 var(--bg-dark);
+}
+
+/* ==========================================================================
+   Typography & Piece-by-Piece Entrance Choreographies
+   - Headings: SemiBold (600 — lighter, less "fat") + Masked Line Reveal
+   - Collage Pieces: Staggered Piece-by-Piece Fly-Up Assembly
+   ========================================================================== */
+.v3-slide-title {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(2.5rem, 4.4vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.mask-line__inner {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0);
+  transition: transform 0.86s var(--ease-mask) var(--mask-delay, 0.05s);
+  will-change: transform;
+}
+
+.v3-slide.is-assembled .mask-line__inner {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Sequential piece-by-piece fly-up assembly (only triggered when entering upward from below) */
+.fly-up {
+  opacity: 0;
+  transform: translate3d(0, 135px, 0) scale(0.95);
+  transition: transform 0.86s var(--ease-assemble) var(--fly-delay, 0.14s),
+    opacity 0.52s ease var(--fly-delay, 0.14s);
+  will-change: transform, opacity;
+}
+
+.v3-slide.is-assembled .fly-up {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Silent state toggle when resetting off-screen slides below or pre-assembling skipped upper slides */
+.v3-slide.is-no-anim .mask-line__inner,
+.v3-slide.is-no-anim .fly-up,
+.v3-slide.is-no-anim .cnt-photo-frame,
+.v3-slide.is-no-anim .cnt-photo-frame img {
+  transition: none !important;
+}
+
+/* About Me Footer: Skills/Tools Icons Strip + Bio */
+.v3-about-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.v3-tech-icons {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.68rem;
+}
+
+.v3-tech-icon {
+  width: clamp(23px, 1.8vw, 27px);
+  height: clamp(23px, 1.8vw, 27px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.32s var(--ease-spring), filter 0.25s ease;
+}
+
+.v3-tech-icon svg,
+.v3-tech-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.v3-tech-icon:hover {
+  transform: translateY(-4px) rotate(-4deg) scale(1.16);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+}
+
+.v3-slide-bio {
+  position: relative;
+  z-index: 10;
+  max-width: 510px;
+  font-size: clamp(0.86rem, 0.98vw, 0.98rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  color: var(--ink-body);
+}
+
+.v3-slide-bio--wide {
+  max-width: 580px;
+}
+
+.v3-slide-sublist {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: clamp(0.82rem, 0.94vw, 0.93rem);
+  color: var(--ink-muted);
+}
+
+.v3-center-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Proportional 1512 x 982 Figma Artboard Stage so every center collage layer maps 1:1 */
+.v3-artboard {
+  position: relative;
+  width: min(100vw, calc(100vh * 1512 / 982));
+  width: min(100vw, calc(100dvh * 1512 / 982));
+  aspect-ratio: 1512 / 982;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.v3-inertia {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Tactile Spring Wobble + Slight Scale-Up on Hover (preserved & unified across collage items) */
+.collage-piece {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  transform: rotate(var(--base-rot, 0deg));
+  transition: transform 0.38s var(--ease-spring), filter 0.3s ease;
+  will-change: transform;
+}
+
+.collage-piece:hover {
+  transform: translate3d(0, var(--hover-y, -4px), 0)
+    rotate(calc(var(--base-rot, 0deg) + var(--wobble-rot, -2.8deg)))
+    scale(var(--hover-scale, 1.045));
+}
+
+/* ==========================================================================
+   SLIDE 1: ABOUT ME COLLAGE (Exact Figma 1512x982 Coordinates)
+   ========================================================================== */
+/* Stone Backdrop: x=487, y=365, w=512, h=342 */
+.abt-slot-backdrop {
+  position: absolute;
+  left: 32.21%;
+  top: 37.17%;
+  width: 33.86%;
+  height: 34.83%;
+  z-index: 2;
+}
+
+.abt-stone-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cutout Portrait Pop-Out: x=643, y=277, w=280, h=430 */
+.abt-slot-person {
+  position: absolute;
+  left: 42.53%;
+  top: 28.21%;
+  width: 18.52%;
+  height: 43.79%;
+  z-index: 4;
+}
+
+.abt-person-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+/* Bold Italic "Yunpei" Caption: center x=946, center y=731 */
+.abt-slot-caption {
+  position: absolute;
+  left: 59.06%;
+  top: 72.91%;
+  width: 7.01%;
+  z-index: 4;
+  text-align: center;
+  font-size: clamp(0.88rem, 1.25vw, 1.22rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--ink-dark);
+}
+
+/* Mala Bowl: center=(499.75, 375.12), w=171.88, h=180, rotate(18.94deg) */
+.abt-slot-mala {
+  position: absolute;
+  left: 27.37%;
+  top: 29.03%;
+  width: 11.37%;
+  height: 18.33%;
+  z-index: 3;
+}
+
+.abt-slot-mala img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.16));
+}
+
+/* Real Figma MacBook Frame (x=403, y=574, w=253, h=164) + Screen (x=432, y=592, w=195, h=127) */
+.abt-slot-macbook {
+  position: absolute;
+  left: 26.65%;
+  top: 58.45%;
+  width: 16.73%;
+  height: 16.70%;
+  z-index: 6;
+}
+
+.abt-macbook-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.16));
+}
+
+.abt-macbook-screen {
+  position: absolute;
+  left: 11.46%;
+  top: 10.98%;
+  width: 77.08%;
+  height: 77.44%;
+  object-fit: cover;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* Mars Concert Red Emblem: center=(1047.5, 487.6), w=69.9, h=55.95, rotate(-8.04deg) */
+.abt-slot-emblem {
+  position: absolute;
+  left: 66.97%;
+  top: 46.80%;
+  width: 4.62%;
+  height: 5.70%;
+  z-index: 5;
+}
+
+.abt-slot-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* iPhone 17 Pro: center=(1016.9, 610.86), w=85, h=173, rotate(8.56deg) */
+.abt-slot-iphone {
+  position: absolute;
+  left: 64.44%;
+  top: 53.40%;
+  width: 5.62%;
+  height: 17.62%;
+  z-index: 6;
+}
+
+.abt-slot-iphone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.16));
+}
+
+/* ==========================================================================
+   SLIDE 2: EXPERIENCES COLLAGE (Exact Figma 1512x982 Coordinates)
+   ========================================================================== */
+/* Storefront: x=543, localY=319, w=479, h=284 (Figma crop left -40.11%, w 140.14%) */
+.exp-slot-store {
+  position: absolute;
+  left: 35.91%;
+  top: 32.48%;
+  width: 31.68%;
+  height: 28.92%;
+  z-index: 2;
+}
+
+.exp-store-crop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.exp-store-crop img {
+  position: absolute;
+  left: -40.11%;
+  top: 0;
+  width: 140.14%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Apple Logo: center=(486.6, 504.1), w=141.4, h=173.7, rotate(17.54deg) */
+.exp-slot-apple {
+  position: absolute;
+  left: 27.51%;
+  top: 42.49%;
+  width: 9.35%;
+  height: 17.69%;
+  z-index: 3;
+}
+
+.exp-slot-apple img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.12));
+}
+
+/* Xiaomi Logo: center=(559.6, 566.3), w=146, h=143, rotate(-7.41deg) */
+.exp-slot-xiaomi {
+  position: absolute;
+  left: 32.18%;
+  top: 50.39%;
+  width: 9.66%;
+  height: 14.56%;
+  z-index: 4;
+}
+
+.exp-slot-xiaomi img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(255, 105, 0, 0.22));
+}
+
+/* Horizontal 4-Dot Stepper: x=650..862, localY=690 */
+.exp-slot-stepper {
+  position: absolute;
+  left: 42.99%;
+  top: 70.26%;
+  width: 14.02%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+.exp-slot-stepper::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 1.5px;
+  background-color: #D5D3CE;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.exp-step-dot {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #D0CEC9;
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-spring);
+}
+
+.exp-step-dot.is-active {
+  width: 13px;
+  height: 13px;
+  background-color: #141414;
+}
+
+.exp-step-dot:hover {
+  transform: scale(1.35);
+}
+
+/* ==========================================================================
+   SLIDE 3: PROJECTS COLLAGE (Exact Figma 1512x982 Coordinates)
+   ========================================================================== */
+.prj-slot {
+  position: absolute;
+  display: block;
+}
+
+/* 1. 21GTS Logo: x=369, localY=236, w=307, h=105 */
+.prj-slot--21gts {
+  left: 24.40%;
+  top: 24.03%;
+  width: 20.30%;
+  height: 10.69%;
+  z-index: 1;
+}
+
+.prj-slot--21gts img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.prj-slot--21gts .collage-piece:hover {
+  filter: brightness(0.86);
+}
+
+/* 2. Genesis Tech Logo: x=832, localY=174, w=363, h=352 */
+.prj-slot--genesis {
+  left: 55.03%;
+  top: 17.72%;
+  width: 24.01%;
+  height: 35.85%;
+  z-index: 1;
+}
+
+.prj-slot--genesis img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 3. Presgrave & Matthews Center Building: x=464, localY=296, w=582, h=388 */
+.prj-slot--presmat {
+  left: 30.69%;
+  top: 30.14%;
+  width: 38.49%;
+  height: 39.51%;
+  z-index: 2;
+}
+
+.prj-presmat-box {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.09);
+}
+
+.prj-presmat-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. Q_Yunpei: x=951, localY=333, w=190, h=283 */
+.prj-slot--qyunpei {
+  left: 62.90%;
+  top: 33.91%;
+  width: 12.57%;
+  height: 28.82%;
+  z-index: 4;
+}
+
+.prj-slot--qyunpei img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.14));
+}
+
+/* 5. Burger: center=(464.2, 626.75), w=265, h=177, rotate(-3.2deg) */
+.prj-slot--burger {
+  left: 21.94%;
+  top: 54.81%;
+  width: 17.53%;
+  height: 18.02%;
+  z-index: 5;
+}
+
+.prj-slot--burger img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.2));
+}
+
+/* 6. StepCare Auto-Scrolling Window: x=773, localY=528, w=368, h=175 */
+.prj-slot--stepcare {
+  left: 51.12%;
+  top: 53.77%;
+  width: 24.34%;
+  height: 17.82%;
+  z-index: 6;
+}
+
+.prj-stepcare-window {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border: 1px solid #000000;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+.stepcare-scroll-track {
+  width: 100%;
+  will-change: transform;
+  animation: stepcareHumanScroll 14s cubic-bezier(0.45, 0.02, 0.25, 1) infinite;
+}
+
+.prj-slot--stepcare:hover .stepcare-scroll-track {
+  animation-play-state: paused;
+}
+
+@keyframes stepcareHumanScroll {
+  0%, 8% {
+    transform: translate3d(0, 0%, 0);
+  }
+  24%, 31% {
+    transform: translate3d(0, -23%, 0);
+  }
+  48%, 56% {
+    transform: translate3d(0, -49%, 0);
+  }
+  74%, 85% {
+    transform: translate3d(0, -76.5%, 0);
+  }
+  96%, 100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+/* ==========================================================================
+   SLIDE 4: VOLUNTEERING COLLAGE (Exact Figma 1512x982 Coordinates, Borderless)
+   ========================================================================== */
+/* 1. Left Tuition Photo: x=470, localY=289, w=356, h=324 */
+.vlt-slot-tuition {
+  position: absolute;
+  left: 31.08%;
+  top: 29.43%;
+  width: 23.54%;
+  height: 32.99%;
+  z-index: 2;
+}
+
+/* 2. Right Scout Photo: x=809, localY=255, w=335, h=340 */
+.vlt-slot-scout {
+  position: absolute;
+  left: 53.51%;
+  top: 25.97%;
+  width: 22.16%;
+  height: 34.62%;
+  z-index: 3;
+}
+
+.vlt-carousel-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.1);
+}
+
+.vlt-slide-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.vlt-slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Exact Figma inner image crops for Volunteering photos */
+.vlt-tuition-img-1 {
+  position: absolute;
+  left: -27.64%;
+  top: -32.12%;
+  width: 179.94% !important;
+  height: 141.2% !important;
+  max-width: none;
+  object-fit: fill !important;
+}
+
+.vlt-tuition-img-2 {
+  object-position: 50% 46%;
+}
+
+.vlt-scout-img-1 {
+  position: absolute;
+  left: -40.16%;
+  top: -39.48%;
+  width: 145.88% !important;
+  height: 191.65% !important;
+  max-width: none;
+  object-fit: fill !important;
+}
+
+.vlt-scout-temp-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.vlt-scout-temp-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 32%;
+  transform: scale(1.22);
+}
+
+/* 3. Bottom-Center Mini Photo: x=667, localY=545, w=176, h=106 */
+.vlt-slot-mini {
+  position: absolute;
+  left: 44.11%;
+  top: 55.50%;
+  width: 11.64%;
+  height: 10.79%;
+  z-index: 4;
+}
+
+.vlt-mini-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+}
+
+.vlt-mini-box img {
+  position: absolute;
+  left: 0;
+  top: -87.88%;
+  width: 100%;
+  height: 295.18%;
+  max-width: none;
+}
+
+/* 4. Form 2 Science Textbook: center=(503.3, 366.6), w=173.98, h=242.07, rotate(-5.55deg) */
+.vlt-slot-book {
+  position: absolute;
+  left: 27.53%;
+  top: 25.00%;
+  width: 11.51%;
+  height: 24.65%;
+  z-index: 5;
+}
+
+.vlt-slot-book img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* 5. World Scouting Purple Emblem: center=(1121.5, 598.0), w=137.9, h=136.85, rotate(6.7deg) */
+.vlt-slot-badge {
+  position: absolute;
+  left: 69.61%;
+  top: 53.93%;
+  width: 9.12%;
+  height: 13.94%;
+  z-index: 6;
+}
+
+.vlt-slot-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(74, 29, 150, 0.25));
+}
+
+/* ==========================================================================
+   SLIDE 5: ENDING / CONTACT SECTION (DARK #1E1E1E + SQUARE-GROW PHOTO)
+   ========================================================================== */
+.v3-slide--dark {
+  padding-right: clamp(2.5rem, 4.8vw, 4.75rem);
+}
+
+.cnt-header {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+}
+
+.cnt-title {
+  font-size: clamp(2.35rem, 4.2vw, 3.95rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: #FFFFFF;
+}
+
+.cnt-email-wrap {
+  margin-top: 0.35rem;
+}
+
+.cnt-email-link {
+  display: inline-block;
+  font-size: clamp(1.7rem, 3.65vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.026em;
+  color: #FFFFFF;
+  border-bottom: 3px solid #FFFFFF;
+  padding-bottom: 0.04em;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring);
+}
+
+.cnt-email-link:hover {
+  color: #FF9143;
+  border-color: #FF9143;
+  transform: translateX(4px);
+}
+
+.cnt-photo-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Slide 5 Center Photo: Exact Figma x=295, localY=275, w=920, h=430 on 1512x982 */
+.cnt-photo-frame {
+  position: absolute;
+  left: 19.51%;
+  top: 28.00%;
+  width: 60.85%;
+  height: 43.79%;
+  overflow: hidden;
+  /* Starts as an exact 1:1 centered square (260x260 inside 920x430) and grows outward */
+  clip-path: inset(19.77% 35.87% 19.77% 35.87%);
+  transform: scale(0.34);
+  opacity: 0;
+  transition: clip-path 1.12s cubic-bezier(0.19, 1, 0.22, 1) 0.28s,
+    transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.16s,
+    opacity 0.35s ease 0.16s;
+  will-change: clip-path, transform, opacity;
+}
+
+.v3-slide.is-assembled .cnt-photo-frame {
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+  opacity: 1;
+}
+
+.cnt-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.cnt-photo-frame img {
+  position: absolute;
+  left: 0;
+  top: -45.52%;
+  width: 100%;
+  height: 160.47%;
+  max-width: none;
+  transform: scale(1.14);
+  transition: transform 1.25s cubic-bezier(0.19, 1, 0.22, 1) 0.22s;
+}
+
+.v3-slide.is-assembled .cnt-photo-frame img {
+  transform: scale(1);
+}
+
+.cnt-footer-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: clamp(0.75rem, 0.86vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cnt-socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.cnt-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  transition: color 0.24s ease, transform 0.24s var(--ease-spring);
+}
+
+.cnt-social-link__arrow {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  transition: transform 0.24s var(--ease-spring);
+}
+
+.cnt-social-link:hover {
+  color: #FF9143;
+}
+
+.cnt-social-link:hover .cnt-social-link__arrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+@media (max-width: 900px) {
+  .v3-artboard {
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepcare-scroll-track {
+    animation: none !important;
+  }
+
+  .mask-line__inner,
+  .fly-up,
+  .cnt-photo-frame,
+  .cnt-photo-frame img {
+    transition-duration: 0.01ms !important;
+  }
+}
