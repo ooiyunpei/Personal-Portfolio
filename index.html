@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer | Portfolio</title>
-  <meta name="description" content="Official portfolio of Ooi Yun Pei — Software Engineering student at INTI International College Penang (Coventry University), full-stack web developer, UI/UX designer, and Roblox developer in Penang, Malaysia." />
-  <meta name="keywords" content="Ooi Yun Pei, Yun Pei, Software Engineer Malaysia, Software Engineering Intern Penang, Web Developer Penang, UI/UX Designer Malaysia, INTI International College Penang, Coventry University, Roblox Developer, Frontend Developer" />
+  <meta name="description"
+    content="Official portfolio of Ooi Yun Pei — Software Engineering student at INTI International College Penang (Coventry University), full-stack web developer, UI/UX designer, and Roblox developer in Penang, Malaysia." />
+  <meta name="keywords"
+    content="Ooi Yun Pei, Yun Pei, Software Engineer Malaysia, Software Engineering Intern Penang, Web Developer Penang, UI/UX Designer Malaysia, INTI International College Penang, Coventry University, Roblox Developer, Frontend Developer" />
   <meta name="author" content="Ooi Yun Pei" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#C9CEC7" />
   <link rel="canonical" href="https://yunpeiooi.my/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😉</text></svg>" type="image/svg+xml">
+  <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
+  <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
@@ -18,7 +22,8 @@
   <meta property="og:locale" content="en_MY" />
   <meta property="og:url" content="https://yunpeiooi.my/" />
   <meta property="og:title" content="Ooi Yun Pei — Software Engineer &amp; UI/UX Designer" />
-  <meta property="og:description" content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
+  <meta property="og:description"
+    content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
   <meta property="og:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -27,7 +32,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ooi Yun Pei — Software Engineer &amp; UI/UX Designer" />
-  <meta name="twitter:description" content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
+  <meta name="twitter:description"
+    content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
   <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
 
   <!-- Preload Hero LCP Portrait -->
@@ -102,7 +108,9 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -153,11 +161,37 @@
   <script type="text/babel" src="Home/Footer.js"></script>
 
   <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes cursorBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    .animate-cursor { animation: cursorBlink 0.9s infinite; }
-    .wipe-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes cursorBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .animate-cursor {
+      animation: cursorBlink 0.9s infinite;
+    }
+
+    .wipe-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+    }
+
     .wipe-title {
       display: inline-block;
       transform: translateY(105%);
@@ -165,18 +199,56 @@
       transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
       will-change: transform, opacity;
     }
-    .wipe-title.visible { transform: translateY(0) !important; opacity: 1 !important; }
+
+    .wipe-title.visible {
+      transform: translateY(0) !important;
+      opacity: 1 !important;
+    }
+
     .apple-float {
       opacity: 0;
       transform: translateY(35px);
       transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
-    .apple-float.visible { opacity: 1 !important; transform: translateY(0) !important; }
-    @keyframes arrowDrawOnce { 0% { transform: scaleX(0); opacity: 0; } 100% { transform: scaleX(1); opacity: 1; } }
-    .animate-arrow-draw { animation: arrowDrawOnce 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: left center; }
-    @keyframes arrowHeadGlideOnce { 0% { transform: translateX(-16px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
-    .animate-arrow-head-once { animation: arrowHeadGlideOnce 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .apple-float.visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    @keyframes arrowDrawOnce {
+      0% {
+        transform: scaleX(0);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    .animate-arrow-draw {
+      animation: arrowDrawOnce 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: left center;
+    }
+
+    @keyframes arrowHeadGlideOnce {
+      0% {
+        transform: translateX(-16px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-arrow-head-once {
+      animation: arrowHeadGlideOnce 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
   </style>
 </head>
 
@@ -185,7 +257,9 @@
     <!-- Pre-hydration semantic HTML for search engine crawlers (replaced automatically when React mounts) -->
     <main class="sr-only">
       <h1>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</h1>
-      <p>Bachelor of Science with Honours in Software Engineering student at INTI International College Penang (in collaboration with Coventry University), active Rover Scout leader, full-stack web developer, UI/UX designer, and Roblox developer based in Penang, Malaysia.</p>
+      <p>Bachelor of Science with Honours in Software Engineering student at INTI International College Penang (in
+        collaboration with Coventry University), active Rover Scout leader, full-stack web developer, UI/UX designer,
+        and Roblox developer based in Penang, Malaysia.</p>
       <nav aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
@@ -197,7 +271,8 @@
       <section>
         <h2>Education</h2>
         <ul>
-          <li>Bachelor of Science in Software Engineering (Hons) — INTI International College Penang &amp; Coventry University (2025 — Present)</li>
+          <li>Bachelor of Science in Software Engineering (Hons) — INTI International College Penang &amp; Coventry
+            University (2025 — Present)</li>
           <li>Diploma in Computer Science — INTI International College Penang (2023 — 2025)</li>
         </ul>
       </section>
@@ -216,7 +291,10 @@
   <noscript>
     <div style="padding:2rem;font-family:sans-serif;">
       <h1>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</h1>
-      <p>Software Engineering student at INTI International College Penang. View my <a href="projects.html">Projects</a>, <a href="experiences.html">Experiences</a>, <a href="OOI%20YUN%20PEI_RESUME_2026.pdf">Resume (PDF)</a>, or <a href="mailto:yunpeiooi@gmail.com">email yunpeiooi@gmail.com</a>.</p>
+      <p>Software Engineering student at INTI International College Penang. View my <a
+          href="projects.html">Projects</a>, <a href="experiences.html">Experiences</a>, <a
+          href="OOI%20YUN%20PEI_RESUME_2026.pdf">Resume (PDF)</a>, or <a href="mailto:yunpeiooi@gmail.com">email
+          yunpeiooi@gmail.com</a>.</p>
     </div>
   </noscript>
 
@@ -319,4 +397,5 @@
     ReactDOM.createRoot(document.getElementById('root')).render(<App />);
   </script>
 </body>
+
 </html>
