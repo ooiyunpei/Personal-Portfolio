@@ -66,5 +66,17 @@ window.projectsList = [
     displayLink: "StepCare (GitHub)",
     status: "Live",
     tags: ["HTML", "Tailwind", "Javascript", "PHP"]
+  },
+  {
+    pillarNum: "06",
+    type: "personal",
+    category: "Roblox Game",
+    title: "Laser Tag",
+    description: "Fast-paced multiplayer arena shooter game built on Roblox featuring custom blaster mechanics, team modes, and interactive gameplay.",
+    bgImage: "images/Projects/cards_bg/LaserTag.png",
+    link: "https://www.roblox.com/games/2496924882/Laser-Tag",
+    displayLink: "Laser Tag (Roblox)",
+    status: "Live",
+    tags: ["Roblox Studio", "Luau", "Game Dev"]
   }
 ];

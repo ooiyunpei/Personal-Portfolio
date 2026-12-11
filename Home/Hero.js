@@ -126,7 +126,7 @@ function Hero() {
         <div className="absolute bottom-[6vh] sm:bottom-10 md:bottom-16 flex items-center justify-center gap-8 sm:gap-4 z-30 pointer-events-auto shadow-2xl">
           {/* 直接指向你的 PDF 简历文件 */}
           <a
-            href="OOI YUN PEI_Resume.pdf"
+            href="OOI%20YUN%20PEI_RESUME_2026.pdf"
             target="_blank"
             rel="noreferrer"
             className="w-[150px] h-[56px] px-0 py-0 md:w-auto md:h-auto md:px-8 md:py-1 bg-portfolio-dark text-white border-[1.5px] border-white md:border-[#C9CEC7] text-[28px] md:text-3xl font-jomhuria font-normal tracking-normal md:tracking-wider normal-case md:uppercase hover:bg-[#C9CEC7] hover:text-portfolio-dark hover:border-portfolio-dark transition-all duration-200 rounded-none flex items-center justify-center leading-none"

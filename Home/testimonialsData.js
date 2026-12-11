@@ -12,11 +12,11 @@ const TESTIMONIALS_DATA = [
   {
     id: 2,
     paragraphs: [
-      "“Yun Pei was a standout promoter during our roadshows and outdoor booths. He brought great energy to every event, easily engaged walk-in prospects, and communicated our telco plans with total clarity.”",
-      "“His reliability and proactive sales approach allowed him to consistently meet targets and maintain stable sales performance throughout campaigns.”"
+      "“I met Yun Pei through Scouting, and what stood out to me was how readily he stepped forward whenever he saw something that needed doing.”",
+      "“He brings genuine enthusiasm to the work and makes others want to get involved. He’s someone I’d want on my team.”"
     ],
-    author: "Ronan",
-    role: "Team Supervisor at U Mobile"
+    author: "Chua Qin Peng",
+    role: "Former Chairman of National Rover Scout Secretariat (2025/2027)"
   },
   {
     id: 3,
@@ -30,11 +30,11 @@ const TESTIMONIALS_DATA = [
   {
     id: 4,
     paragraphs: [
-      "“Serving alongside Yun Pei on the National Rover Scout Council committee has been an absolute pleasure. He brings creative perspective, solid execution, and genuine consistency to team projects.”",
-      "“He always honors deadlines and takes full ownership of deliverables, demonstrating the kind of leadership and dependability that every team values.”"
+      "“Yun Pei was a standout promoter during our roadshows and outdoor booths. He brought great energy to every event, easily engaged walk-in prospects, and communicated our telco plans with total clarity.”",
+      "“His reliability and proactive sales approach allowed him to consistently meet targets and maintain stable sales performance throughout campaigns.”"
     ],
-    author: "Adawiyah",
-    role: "Vice-Chairman of National Rover Scout Council (Malaysia)"
+    author: "Ronan",
+    role: "Team Supervisor at U Mobile"
   }
 ];
 
