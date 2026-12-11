@@ -3,8 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ooi Yun Pei | Portfolio</title>
+  <title>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer | Portfolio</title>
+  <meta name="description" content="Official portfolio of Ooi Yun Pei — Software Engineering student at INTI International College Penang (Coventry University), full-stack web developer, UI/UX designer, and Roblox developer in Penang, Malaysia." />
+  <meta name="keywords" content="Ooi Yun Pei, Yun Pei, Software Engineer Malaysia, Software Engineering Intern Penang, Web Developer Penang, UI/UX Designer Malaysia, INTI International College Penang, Coventry University, Roblox Developer, Frontend Developer" />
+  <meta name="author" content="Ooi Yun Pei" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#C9CEC7" />
+  <link rel="canonical" href="https://yunpeiooi.my/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😉</text></svg>" type="image/svg+xml">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ooi Yun Pei Portfolio" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:url" content="https://yunpeiooi.my/" />
+  <meta property="og:title" content="Ooi Yun Pei — Software Engineer &amp; UI/UX Designer" />
+  <meta property="og:description" content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ooi Yun Pei — Software Engineer &amp; UI/UX Designer Portfolio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ooi Yun Pei — Software Engineer &amp; UI/UX Designer" />
+  <meta name="twitter:description" content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
+  <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+
+  <!-- Preload Hero LCP Portrait -->
+  <link rel="preload" as="image" href="images/Home/Yunpei_Hero.png" fetchpriority="high" />
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://yunpeiooi.my/#website",
+        "url": "https://yunpeiooi.my/",
+        "name": "Ooi Yun Pei Portfolio",
+        "description": "Personal portfolio of Ooi Yun Pei — Software Engineer, Web Developer, and UI/UX Designer based in Penang, Malaysia.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://yunpeiooi.my/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://yunpeiooi.my/#profilepage",
+        "url": "https://yunpeiooi.my/",
+        "name": "Ooi Yun Pei — Software Engineer & UI/UX Designer",
+        "isPartOf": { "@id": "https://yunpeiooi.my/#website" },
+        "mainEntity": { "@id": "https://yunpeiooi.my/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://yunpeiooi.my/#person",
+        "name": "Ooi Yun Pei",
+        "alternateName": "Yun Pei",
+        "url": "https://yunpeiooi.my/",
+        "image": "https://yunpeiooi.my/images/og-cover.jpg",
+        "email": "mailto:yunpeiooi@gmail.com",
+        "jobTitle": "Software Engineer & UI/UX Designer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Penang",
+          "addressCountry": "MY"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "INTI International College Penang"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Coventry University"
+          }
+        ],
+        "knowsAbout": [
+          "Software Engineering",
+          "Frontend Web Development",
+          "UI/UX Design",
+          "React",
+          "JavaScript",
+          "Tailwind CSS",
+          "Figma",
+          "Roblox Game Development",
+          "Luau"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/",
+          "https://github.com/ooiyunpei"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,9 +133,9 @@
     }
   </script>
 
-  <!-- React 18, Babel & Lucide CDN -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- React 18 (Production), Babel & Lucide CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -88,7 +181,44 @@
 </head>
 
 <body class="bg-[#C9CEC7] text-[#161816] selection:bg-[#161816] selection:text-[#C9CEC7] overflow-x-hidden antialiased">
-  <div id="root"></div>
+  <div id="root">
+    <!-- Pre-hydration semantic HTML for search engine crawlers (replaced automatically when React mounts) -->
+    <main class="sr-only">
+      <h1>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</h1>
+      <p>Bachelor of Science with Honours in Software Engineering student at INTI International College Penang (in collaboration with Coventry University), active Rover Scout leader, full-stack web developer, UI/UX designer, and Roblox developer based in Penang, Malaysia.</p>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="volunteering.html">Volunteering</a>
+        <a href="contact.html">Contact</a>
+        <a href="OOI%20YUN%20PEI_RESUME_2026.pdf">View Resume (PDF)</a>
+      </nav>
+      <section>
+        <h2>Education</h2>
+        <ul>
+          <li>Bachelor of Science in Software Engineering (Hons) — INTI International College Penang &amp; Coventry University (2025 — Present)</li>
+          <li>Diploma in Computer Science — INTI International College Penang (2023 — 2025)</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Featured Projects</h2>
+        <ul>
+          <li><a href="https://genesistech.com.my">Genesis Tech Solutions — Corporate Website &amp; CMS</a></li>
+          <li><a href="https://presmat.com">Presgrave &amp; Matthews — Law Firm Platform</a></li>
+          <li>Food Ordering System — Web Application &amp; Dashboard</li>
+          <li><a href="https://github.com/Sxmen07/StepCare">StepCare — Healthcare System</a></li>
+          <li><a href="https://www.roblox.com/games/2496924882/Laser-Tag">Laser Tag — Multiplayer Roblox Game</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <noscript>
+    <div style="padding:2rem;font-family:sans-serif;">
+      <h1>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</h1>
+      <p>Software Engineering student at INTI International College Penang. View my <a href="projects.html">Projects</a>, <a href="experiences.html">Experiences</a>, <a href="OOI%20YUN%20PEI_RESUME_2026.pdf">Resume (PDF)</a>, or <a href="mailto:yunpeiooi@gmail.com">email yunpeiooi@gmail.com</a>.</p>
+    </div>
+  </noscript>
 
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;

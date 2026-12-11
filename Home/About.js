@@ -26,7 +26,8 @@ function About({ aboutRef, aboutScrollOffset }) {
           >
             <img
               src="images/Home/ABT_SEC_PIC.jpeg"
-              alt="About Ooi Yun Pei"
+              alt="Ooi Yun Pei portrait"
+              loading="lazy"
               className="w-full h-full object-cover object-[54%_20%] scale-[1.12] hover:scale-[1.18] transition-transform duration-700 ease-out"
               onError={(e) => { e.target.src = "images/Home/Yunpei_Profile.JPEG"; }}
             />
@@ -38,7 +39,8 @@ function About({ aboutRef, aboutScrollOffset }) {
           >
             <img
               src="images/Home/ABT_SEC_TUTOR.jpeg"
-              alt="ABT SEC TUTOR"
+              alt="Ooi Yun Pei volunteering as a student tutor"
+              loading="lazy"
               className="w-full h-full object-cover object-[center_60%] hover:scale-105 transition-transform duration-700 ease-out"
               onError={(e) => { e.target.src = "images/Home/Yunpei_Profile.JPEG"; }}
             />
@@ -50,7 +52,8 @@ function About({ aboutRef, aboutScrollOffset }) {
           >
             <img
               src="images/Home/ABT_SEC_D4P.jpeg"
-              alt="ABT SEC D4P"
+              alt="Ooi Yun Pei participating in Scouting community service"
+              loading="lazy"
               className="w-full h-full object-cover object-[center_35%] hover:scale-105 transition-transform duration-700 ease-out"
               onError={(e) => { e.target.src = "images/Home/Yunpei_Hero.png"; }}
             />

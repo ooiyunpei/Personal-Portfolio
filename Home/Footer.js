@@ -36,14 +36,15 @@ function Footer({ handleScrollToTop }) {
 
         {/* 名字 + 圆形头像 */}
         <div className="flex items-center flex-nowrap justify-start gap-3 sm:gap-6 md:gap-8 mb-12 sm:mb-20 md:mb-24 w-full">
-          <h1 className="font-anton text-[13.5vw] sm:text-[14.5vw] md:text-[12vw] leading-none tracking-tight text-portfolio-dark select-none uppercase whitespace-nowrap shrink-0">
+          <h2 className="font-anton text-[13.5vw] sm:text-[14.5vw] md:text-[12vw] leading-none tracking-tight text-portfolio-dark select-none uppercase whitespace-nowrap shrink-0">
             OOI YUN PEI
-          </h1>
+          </h2>
 
           <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-44 md:h-44 rounded-full overflow-hidden shrink-0 shadow-lg border-2 border-portfolio-dark/10">
             <img
               src="images/Home/vector_HCY_RED.jpeg"
-              alt="Character Vector"
+              alt="Ooi Yun Pei illustrated avatar"
+              loading="lazy"
               className="w-full h-full object-cover"
               onError={(e) => {
                 e.target.src = "images/Home/vector_character.png";

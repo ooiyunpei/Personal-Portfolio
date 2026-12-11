@@ -117,7 +117,9 @@ function Hero() {
         <div className="w-[360px] sm:w-[380px] md:w-[480px] lg:w-[530px] h-[56vh] sm:h-[56vh] md:h-[76vh] relative flex items-end justify-center">
           <img
             src="images/Home/Yunpei_Hero.png"
-            alt="Ooi Yun Pei"
+            alt="Ooi Yun Pei — Software Engineer and UI/UX Designer"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-contain object-bottom drop-shadow-2xl z-10 pointer-events-auto"
             onError={(e) => { e.target.src = "images/Home/Yunpei_Profile.JPEG"; }}
           />

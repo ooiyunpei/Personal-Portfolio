@@ -3,8 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | Ooi Yun Pei</title>
+  <title>Contact Ooi Yun Pei — Software Engineering Internships &amp; Collaborations</title>
+  <meta name="description" content="Get in touch with Ooi Yun Pei in Penang, Malaysia for software engineering internship opportunities, web development collaborations, and UI/UX projects." />
+  <meta name="author" content="Ooi Yun Pei" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#e3e3df" />
+  <link rel="canonical" href="https://yunpeiooi.my/contact.html" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😉</text></svg>" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ooi Yun Pei Portfolio" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:url" content="https://yunpeiooi.my/contact.html" />
+  <meta property="og:title" content="Contact Ooi Yun Pei — Let's Connect" />
+  <meta property="og:description" content="Actively seeking software engineering internship opportunities and open to creative web collaborations in Penang, Malaysia." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Ooi Yun Pei — Let's Connect" />
+  <meta name="twitter:description" content="Actively seeking software engineering internship opportunities and open to creative web collaborations in Penang, Malaysia." />
+  <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+
+  <!-- Structured Data (ContactPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://yunpeiooi.my/contact.html#webpage",
+        "url": "https://yunpeiooi.my/contact.html",
+        "name": "Contact Ooi Yun Pei",
+        "description": "Contact information and social channels for Ooi Yun Pei in Penang, Malaysia.",
+        "isPartOf": { "@id": "https://yunpeiooi.my/#website" },
+        "mainEntity": { "@id": "https://yunpeiooi.my/#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yunpeiooi.my/" },
+          { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://yunpeiooi.my/contact.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,9 +87,9 @@
     }
   </script>
 
-  <!-- React 18 & Babel CDN -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- React 18 (Production) & Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
@@ -105,7 +152,17 @@
 </head>
 
 <body class="h-full bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-hidden">
-  <div id="root" class="h-full"></div>
+  <div id="root" class="h-full">
+    <main class="sr-only">
+      <h1>Contact Ooi Yun Pei — Let's Connect</h1>
+      <p>Actively seeking software engineering internship opportunities and open to collaborations in Penang, Malaysia.</p>
+      <ul>
+        <li>Email: <a href="mailto:yunpeiooi@gmail.com">yunpeiooi@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/">Ooi Yun Pei on LinkedIn</a></li>
+        <li>GitHub: <a href="https://github.com/ooiyunpei">github.com/ooiyunpei</a></li>
+      </ul>
+    </main>
+  </div>
 
   <script type="text/babel">
     const { useState } = React;

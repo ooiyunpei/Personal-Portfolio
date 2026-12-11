@@ -3,8 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects | Ooi Yun Pei</title>
+  <title>Projects &amp; Design Portfolio | Ooi Yun Pei — Web, UI/UX &amp; Game Dev</title>
+  <meta name="description" content="Explore web applications, client websites, Roblox games, UI/UX prototypes, and graphic design works built by Ooi Yun Pei — including Genesis Tech Solutions, Presgrave &amp; Matthews, StepCare, and Laser Tag." />
+  <meta name="keywords" content="Ooi Yun Pei Projects, Web Development Portfolio Malaysia, UI/UX Design Portfolio Penang, Genesis Tech Solutions, Presgrave &amp; Matthews, StepCare, Laser Tag Roblox, Design CV" />
+  <meta name="author" content="Ooi Yun Pei" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#e3e3df" />
+  <link rel="canonical" href="https://yunpeiooi.my/projects.html" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😉</text></svg>" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ooi Yun Pei Portfolio" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:url" content="https://yunpeiooi.my/projects.html" />
+  <meta property="og:title" content="Projects &amp; Design Portfolio | Ooi Yun Pei" />
+  <meta property="og:description" content="Curated collection of corporate websites, web applications, Roblox games, UI/UX prototypes, and visual design works by Ooi Yun Pei." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projects &amp; Design Portfolio | Ooi Yun Pei" />
+  <meta name="twitter:description" content="Curated collection of corporate websites, web applications, Roblox games, UI/UX prototypes, and visual design works by Ooi Yun Pei." />
+  <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+
+  <!-- Structured Data (CollectionPage + BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://yunpeiooi.my/projects.html#webpage",
+        "url": "https://yunpeiooi.my/projects.html",
+        "name": "Projects & Design Portfolio | Ooi Yun Pei",
+        "description": "Web applications, client solutions, Roblox games, UI/UX prototypes, and graphic design works by Ooi Yun Pei.",
+        "isPartOf": { "@id": "https://yunpeiooi.my/#website" },
+        "author": { "@id": "https://yunpeiooi.my/#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yunpeiooi.my/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://yunpeiooi.my/projects.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Devicon 图标库 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
@@ -41,9 +89,9 @@
     }
   </script>
 
-  <!-- React 18 & Babel CDN -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- React 18 (Production) & Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
@@ -136,7 +184,26 @@
 </head>
 
 <body class="min-h-full bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
-  <div id="root" class="min-h-full"></div>
+  <div id="root" class="min-h-full">
+    <main class="sr-only">
+      <h1>Projects &amp; Design Portfolio — Ooi Yun Pei</h1>
+      <p>A curated collection of web applications, client solutions, Roblox games, UI/UX prototypes, and visual design works built by Ooi Yun Pei.</p>
+      <ul>
+        <li><a href="https://genesistech.com.my">Genesis Tech Solutions — Official Corporate Website Revamp</a></li>
+        <li><a href="https://presmat.com">Presgrave &amp; Matthews — Law Firm Website Redesign</a></li>
+        <li>Food Ordering System — College Web Application</li>
+        <li><a href="https://yunpeiooi.my">Personal Portfolio — React &amp; Tailwind CSS</a></li>
+        <li><a href="https://github.com/Sxmen07/StepCare">StepCare — Healthcare Provider System</a></li>
+        <li><a href="https://www.roblox.com/games/2496924882/Laser-Tag">Laser Tag — Multiplayer Roblox Arena Game</a></li>
+      </ul>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </main>
+  </div>
 
   <!-- 按顺序引入拆分出的数据和组件 -->
   <script src="Projects/projectsData.js"></script>
