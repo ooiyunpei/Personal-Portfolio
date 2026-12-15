@@ -97,32 +97,15 @@
 </head>
 
 <body class="bg-[#C9CEC7] text-[#161816] selection:bg-[#161816] selection:text-[#C9CEC7] overflow-hidden antialiased">
+  <script src="Home/Preloader.js"></script>
   <div id="root"></div>
 
+  <script type="text/babel" src="Home/TopBar.js"></script>
   <script type="text/babel">
-    const { useState, useEffect } = React;
+    const { useEffect } = React;
 
     function ComingSoonApp() {
-      const [menuOpen, setMenuOpen] = useState(false);
-      const [currentPage, setCurrentPage] = useState("Projects");
-
-      const navItems = [
-        { name: "Volunteering", url: "volunteering.html" },
-        { name: "Projects", url: "projects.html" },
-        { name: "Home", url: "index.html" },
-        { name: "Experiences", url: "experiences.html" },
-        { name: "Contact", url: "contact.html" }
-      ];
-
-      // 根据 URL 路径自动识别当前页面并高亮，无需手动改代码
       useEffect(() => {
-        const path = window.location.pathname.toLowerCase();
-        if (path.includes("volunteering")) setCurrentPage("Volunteering");
-        else if (path.includes("experiences")) setCurrentPage("Experiences");
-        else if (path.includes("contact")) setCurrentPage("Contact");
-        else if (path.includes("projects")) setCurrentPage("Projects");
-        else if (path.includes("index") || path === "/" || path.endsWith("/")) setCurrentPage("Home");
-
         if (window.lucide) {
           window.lucide.createIcons();
         }
@@ -130,103 +113,10 @@
 
       return (
         <div className="relative h-screen w-full flex flex-col justify-between pt-4 md:pt-6 pb-6 px-6 sm:px-10 md:px-12 select-none overflow-hidden">
+          {window.TopBar ? <window.TopBar /> : null}
+          <div className="h-14 shrink-0" aria-hidden="true" />
 
-          {/* 1. FLOATING BURGER BUTTON (手机端) */}
-          <div className="md:hidden fixed top-[7%] right-5 z-[9999]">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className={`w-[88px] h-[88px] flex items-center justify-center transition-all duration-300 ${
-                menuOpen
-                  ? "bg-transparent border-transparent shadow-none"
-                  : "bg-portfolio-bg/95 backdrop-blur border border-portfolio-dark/20 rounded-full shadow-lg"
-              }`}
-              aria-label="Toggle Menu"
-            >
-              <div className="w-8 h-6 relative flex flex-col justify-between items-center">
-                <span
-                  style={{ height: "3px" }}
-                  className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                    menuOpen
-                      ? "absolute left-0 top-1/2 rotate-45 -translate-y-1/2 bg-white"
-                      : "relative bg-portfolio-dark"
-                  }`}
-                />
-                <span
-                  style={{ height: "3px" }}
-                  className={`w-full rounded-full transition-all duration-200 ease-in-out ${
-                    menuOpen
-                      ? "opacity-0 scale-x-0 -translate-y-1/2 bg-white"
-                      : "relative opacity-100 scale-x-100 bg-portfolio-dark"
-                  }`}
-                />
-                <span
-                  style={{ height: "3px" }}
-                  className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                    menuOpen
-                      ? "absolute left-0 top-1/2 -rotate-45 -translate-y-1/2 bg-white"
-                      : "relative bg-portfolio-dark"
-                  }`}
-                />
-              </div>
-            </button>
-          </div>
-
-          {/* 2. FULL DARK OVERLAY (手机端菜单抽屉) */}
-          <div
-            className={`fixed inset-0 z-[9998] bg-[#121412]/95 backdrop-blur-md transition-all duration-500 flex flex-col justify-between p-8 sm:p-12 md:p-20 ${
-              menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            <div className="w-full"></div>
-            <div className="flex flex-col items-end gap-4 sm:gap-6 my-auto pr-6 sm:pr-10 md:pr-16 text-right">
-              {navItems.map((item, idx) => {
-                const isSelected = item.name === currentPage;
-                return (
-                  <a
-                    key={item.name}
-                    href={item.url}
-                    style={{
-                      transitionDelay: menuOpen ? `${idx * 60}ms` : "0ms",
-                      transform: menuOpen ? "translateX(0)" : "translateX(60px)",
-                      opacity: menuOpen ? 1 : 0
-                    }}
-                    className={`font-jomhuria text-4xl sm:text-5xl md:text-6xl tracking-wider uppercase transition-all duration-300 ${
-                      isSelected
-                        ? "text-white font-bold scale-105"
-                        : "text-white/60 hover:text-white"
-                    }`}
-                  >
-                    {item.name}
-                  </a>
-                );
-              })}
-            </div>
-            <div className="border-t border-white/10 pt-4 text-center font-anton text-xs text-white/40 tracking-wider">
-              2026 © Ooi Yun Pei
-            </div>
-          </div>
-
-          {/* 3. TOP NAVIGATION (与 Home 1:1 像素级参数对齐) */}
-          <nav className="hidden md:flex justify-center items-center gap-7 sm:gap-12 md:gap-16 z-30 pt-2 px-6 w-full">
-            {navItems.map((item) => {
-              const isSelected = item.name === currentPage;
-              return (
-                <a
-                  key={item.name}
-                  href={item.url}
-                  className={`font-jomhuria text-2xl sm:text-3xl md:text-[34px] leading-none tracking-wider uppercase transition-all duration-200 ${
-                    isSelected
-                      ? "text-portfolio-dark scale-105 font-bold"
-                      : "text-[#7C837A] hover:text-portfolio-dark font-normal"
-                  }`}
-                >
-                  {item.name}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* 4. CENTER STAGE (带淡入浮动动画) */}
+          {/* CENTER STAGE (带淡入浮动动画) */}
           <main className="flex flex-col items-center justify-center my-auto z-10 text-center px-4">
             
             {/* 标题淡入 */}

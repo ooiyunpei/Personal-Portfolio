@@ -71,7 +71,6 @@ function BlueprintToolItem({ item }) {
 }
 
 function ProjectsPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [viewMode, setViewMode] = useState("marquee");
   
   // 筛选分类状态与折叠展开状态
@@ -82,14 +81,6 @@ function ProjectsPage() {
   const [activeDesignTab, setActiveDesignTab] = useState("all");
   const [isDesignExpanded, setIsDesignExpanded] = useState(false);
   const [activeDesignIndex, setActiveDesignIndex] = useState(null);
-
-  const topNavItems = [
-    { name: "Volunteering", url: "volunteering.html" },
-    { name: "Projects", url: "projects.html" },
-    { name: "Home", url: "index.html" },
-    { name: "Experiences", url: "experiences.html" },
-    { name: "Contact", url: "contact.html" }
-  ];
 
   const tools = window.allTools || [];
   const allProjects = window.projectsList || [];
@@ -157,95 +148,11 @@ function ProjectsPage() {
 
   return (
     <div className="relative w-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
-      
-      {/* 移动端汉堡按钮 */}
-      <div className="fixed top-5 right-5 z-[9999] md:hidden">
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className={`w-12 h-12 flex items-center justify-center transition-all duration-300 ${
-            menuOpen
-              ? "bg-transparent border-transparent shadow-none"
-              : "bg-[#e3e3df]/90 backdrop-blur-sm border-[1.8px] border-[#0b0c0b] rounded-full shadow-sm active:bg-portfolio-dark group"
-          }`}
-          aria-label="Toggle Menu"
-        >
-          <div className="w-5 h-3.5 relative flex flex-col justify-between items-center">
-            <span
-              style={{ height: "2px" }}
-              className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                menuOpen ? "absolute left-0 top-1/2 rotate-45 -translate-y-1/2 bg-white" : "relative bg-[#0b0c0b]"
-              }`}
-            />
-            <span
-              style={{ height: "2px" }}
-              className={`w-full rounded-full transition-all duration-200 ease-in-out ${
-                menuOpen ? "opacity-0 scale-x-0" : "relative bg-[#0b0c0b]"
-              }`}
-            />
-            <span
-              style={{ height: "2px" }}
-              className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                menuOpen ? "absolute left-0 top-1/2 -rotate-45 -translate-y-1/2 bg-white" : "relative bg-[#0b0c0b]"
-              }`}
-            />
-          </div>
-        </button>
-      </div>
-
-      {/* 移动端全屏抽屉菜单 */}
-      <div
-        className={`fixed inset-0 z-[9998] bg-[#121412]/95 backdrop-blur-md transition-all duration-500 flex flex-col justify-between p-8 md:hidden ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="w-full"></div>
-        <div className="flex flex-col items-end gap-6 my-auto pr-6 text-right">
-          {topNavItems.map((item, idx) => (
-            <a
-              key={item.name}
-              href={item.url}
-              style={{
-                transitionDelay: menuOpen ? `${idx * 60}ms` : "0ms",
-                transform: menuOpen ? "translateX(0)" : "translateX(40px)",
-                opacity: menuOpen ? 1 : 0
-              }}
-              className={`font-jomhuria text-6xl tracking-wider transition-all duration-300 uppercase leading-none ${
-                item.name === "Projects" ? "text-portfolio-sage font-bold" : "text-white/95 hover:text-portfolio-sage"
-              }`}
-            >
-              {item.name}
-            </a>
-          ))}
-        </div>
-        <div className="border-t border-white/10 pt-4 text-center font-anton text-xs text-white/40 tracking-wider">
-          2026 © Ooi Yun Pei
-        </div>
-      </div>
-
-      {/* 桌面端顶部导航栏 */}
-      <header className="relative w-full pt-4 md:pt-6 pb-2 z-30 shrink-0 hidden md:block">
-        <nav className="flex justify-center items-center gap-8 lg:gap-14 pt-2 px-6">
-          {topNavItems.map((item) => {
-            const isActive = item.name === "Projects";
-            return (
-              <a
-                key={item.name}
-                href={item.url}
-                className={`font-jomhuria text-2xl sm:text-3xl md:text-[34px] leading-none tracking-wider uppercase transition-all duration-200 ${
-                  isActive
-                    ? "text-[#0b0c0b] scale-105 font-bold"
-                    : "text-[#7C837A] hover:text-[#0b0c0b] font-normal"
-                }`}
-              >
-                {item.name}
-              </a>
-            );
-          })}
-        </nav>
-      </header>
+      {/* 全站共享毛玻璃悬浮菜单 */}
+      {window.TopBar ? <window.TopBar /> : null}
 
       {/* 主页面内容 */}
-      <main className="w-full flex-1 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-10 md:py-14">
+      <main className="w-full flex-1 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-24 md:pt-28 pb-10 md:pb-14">
         
         {/* 页面主标题 */}
         <div className="wipe-mask mb-4">

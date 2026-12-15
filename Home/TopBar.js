@@ -1,98 +1,246 @@
 // Home/TopBar.js
-function TopBar({ showBurger, menuOpen, setMenuOpen }) {
-  const topNavItems = [
-    { name: "Volunteering", url: "volunteering.html" },
-    { name: "Projects", url: "projects.html" },
-    { name: "Home", url: "index.html" },
-    { name: "Experiences", url: "experiences.html" },
-    { name: "Contact", url: "contact.html" }
+// Shared floating dark frosted-glass top navigation pill + backdrop overlay across all pages.
+function TopBar() {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const menuRef = React.useRef(null);
+
+  const navItems = [
+    {
+      label: "Home",
+      hint: "Where it starts",
+      href: "index.html",
+      type: "home"
+    },
+    {
+      label: "About",
+      hint: "Something 'bout me",
+      href: "about.html",
+      type: "about"
+    },
+    {
+      label: "Projects",
+      hint: "Work I've built",
+      href: "projects.html",
+      type: "projects"
+    },
+    {
+      label: "Experiences",
+      hint: "My journey so far",
+      href: "experiences.html",
+      type: "experiences"
+    }
   ];
 
-  const burgerNavItems = [
-    { name: "Home", url: "index.html" },
-    { name: "Experiences", url: "experiences.html" },
-    { name: "Projects", url: "projects.html" },
-    { name: "Volunteering", url: "volunteering.html" },
-    { name: "Contact", url: "contact.html" }
-  ];
+  const isOnHomePage = () => {
+    const p = (window.location.pathname || "").toLowerCase();
+    return p === "/" || p.endsWith("/") || p.endsWith("/index.html") || p.endsWith("index.html");
+  };
 
-  const burgerDesktopClass = !menuOpen && !showBurger
-    ? "md:opacity-0 md:-translate-y-6 md:scale-90 md:pointer-events-none"
-    : "md:opacity-100 md:translate-y-0 md:scale-100 md:pointer-events-auto";
+  React.useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const handleNavClick = (e, item) => {
+    if (item.type === "home" && isOnHomePage()) {
+      e.preventDefault();
+      setIsOpen(false);
+      if (window.location.hash) {
+        window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    setIsOpen(false);
+  };
 
   return (
     <React.Fragment>
-      {/* 1. FLOATING BURGER BUTTON */}
+      {/* Full-Screen Dark Backdrop Overlay when Menu is Open */}
       <div
-        className={`fixed top-[7%] right-5 md:top-6 md:right-12 z-[9999] transition-all duration-500 transform opacity-100 translate-y-0 scale-100 pointer-events-auto ${burgerDesktopClass}`}
-      >
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className={`w-[88px] h-[88px] md:w-20 md:h-20 flex items-center justify-center transition-all duration-300 ${
-            menuOpen
-              ? "bg-transparent border-transparent shadow-none"
-              : "bg-portfolio-bg/95 backdrop-blur border border-portfolio-dark/20 rounded-full shadow-lg hover:bg-portfolio-dark group"
-          }`}
-          aria-label="Toggle Menu"
-        >
-          <div className="w-8 h-6 md:w-8 md:h-6 relative flex flex-col justify-between items-center">
-            <span
-              style={{ height: "3px" }}
-              className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                menuOpen
-                  ? "absolute left-0 top-1/2 rotate-45 -translate-y-1/2 bg-white"
-                  : "relative bg-portfolio-dark group-hover:bg-white"
-              }`}
-            />
-            <span
-              style={{ height: "3px" }}
-              className={`w-full rounded-full transition-all duration-200 ease-in-out ${
-                menuOpen
-                  ? "opacity-0 scale-x-0 -translate-y-1/2 bg-white"
-                  : "relative opacity-100 scale-x-100 bg-portfolio-dark group-hover:bg-white"
-              }`}
-            />
-            <span
-              style={{ height: "3px" }}
-              className={`w-full rounded-full transition-all duration-300 ease-in-out transform origin-center ${
-                menuOpen
-                  ? "absolute left-0 top-1/2 -rotate-45 -translate-y-1/2 bg-white"
-                  : "relative bg-portfolio-dark group-hover:bg-white"
-              }`}
-            />
-          </div>
-        </button>
-      </div>
-
-      {/* 2. FULL DARK OVERLAY */}
-      <div
-        className={`fixed inset-0 z-[9998] bg-[#121412]/95 backdrop-blur-md transition-all duration-500 flex flex-col justify-between p-8 sm:p-12 md:p-20 ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        aria-hidden="true"
+        onClick={() => setIsOpen(false)}
+        className={`fixed inset-0 z-[9990] bg-black/55 backdrop-blur-[2px] transition-opacity duration-300 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
+      />
+
+      {/* Floating Deep Charcoal Glass Menu Card */}
+      <header
+        ref={menuRef}
+        className={`fixed top-3.5 sm:top-4 left-1/2 -translate-x-1/2 z-[9995] w-[calc(100vw-28px)] max-w-[468px] rounded-[14px] border border-white/15 overflow-hidden font-sans select-none transition-shadow duration-300 ${
+          isOpen
+            ? "shadow-[0_28px_60px_rgba(0,0,0,0.5)]"
+            : "shadow-[0_12px_30px_rgba(0,0,0,0.24)]"
+        }`}
+        style={{
+          backgroundColor: "rgba(20, 22, 20, 0.9)",
+          backdropFilter: "blur(18px)",
+          WebkitBackdropFilter: "blur(18px)"
+        }}
       >
-        <div className="w-full"></div>
-        <div className="flex flex-col items-end gap-4 sm:gap-6 my-auto pr-6 sm:pr-10 md:pr-16 text-right">
-          {burgerNavItems.map((item, idx) => (
-            <a
-              key={item.name}
-              href={item.url}
-              style={{
-                transitionDelay: menuOpen ? `${idx * 60}ms` : "0ms",
-                transform: menuOpen ? "translateX(0)" : "translateX(60px)",
-                opacity: menuOpen ? 1 : 0
-              }}
-              className="font-jomhuria text-4xl sm:text-5xl md:text-6xl tracking-wider text-white/95 hover:text-portfolio-sage hover:translate-x-[-12px] transition-all duration-300 select-none uppercase leading-none"
+        {/* Top Header Bar: Avatar + "Yunpei's Portfolio" + Equal-Thickness SVG 3-Line Toggle */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-expanded={isOpen}
+          aria-controls="yp-top-menu-dropdown"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="w-full h-[56px] px-4 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer hover:bg-white/[0.04] transition-colors focus:outline-none"
+        >
+          <span className="min-w-0 flex items-center gap-3">
+            <span className="w-[34px] h-[34px] rounded-full overflow-hidden shrink-0 bg-[#DCE2E6] ring-1 ring-white/25">
+              <img
+                src="images/Favicon%20V3.png"
+                alt="Yunpei"
+                className="w-full h-full object-cover"
+              />
+            </span>
+            <span className="text-[14px] sm:text-[14.5px] font-bold text-white tracking-[-0.01em] truncate">
+              Yunpei’s Portfolio
+            </span>
+          </span>
+
+          {/* Vector SVG 3-Line Icon so all 3 bars render with 100% identical stroke thickness across any Windows DPI scale */}
+          <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0">
+            <svg
+              aria-hidden="true"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              shapeRendering="geometricPrecision"
+              className="overflow-visible"
             >
-              {item.name}
-            </a>
-          ))}
+              <line
+                x1="2.5"
+                y1="11"
+                x2="19.5"
+                y2="11"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                strokeLinecap="round"
+                style={{
+                  transformOrigin: "11px 11px",
+                  transform: isOpen ? "translateY(0px) rotate(45deg)" : "translateY(-5px) rotate(0deg)",
+                  transition: "transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)"
+                }}
+              />
+              <line
+                x1="2.5"
+                y1="11"
+                x2="19.5"
+                y2="11"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                strokeLinecap="round"
+                style={{
+                  transformOrigin: "11px 11px",
+                  opacity: isOpen ? 0 : 1,
+                  transform: isOpen ? "scaleX(0)" : "scaleX(1)",
+                  transition: "opacity 0.18s ease, transform 0.2s ease"
+                }}
+              />
+              <line
+                x1="2.5"
+                y1="11"
+                x2="19.5"
+                y2="11"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                strokeLinecap="round"
+                style={{
+                  transformOrigin: "11px 11px",
+                  transform: isOpen ? "translateY(0px) rotate(-45deg)" : "translateY(5px) rotate(0deg)",
+                  transition: "transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)"
+                }}
+              />
+            </svg>
+          </span>
+        </button>
+
+        {/* Expandable Dropdown Panel */}
+        <div
+          id="yp-top-menu-dropdown"
+          style={{
+            display: "grid",
+            gridTemplateRows: isOpen ? "1fr" : "0fr",
+            transition: "grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1)"
+          }}
+        >
+          <div className="overflow-hidden">
+            <nav aria-label="Site navigation">
+              <ul className="list-none m-0 p-0">
+                {navItems.map((item) => (
+                  <li key={item.label} className="border-t border-white/15">
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className="h-[52px] px-5 flex items-center justify-between gap-3 text-white text-[14.5px] font-bold tracking-[-0.01em] hover:bg-white/[0.08] transition-colors duration-150 group/row"
+                    >
+                      <span>{item.label}</span>
+
+                      {/* Right side: Hover short description + rotating "+" icon */}
+                      <span className="flex items-center gap-2.5 shrink-0">
+                        <span className="text-[12px] font-medium text-white/60 tracking-normal opacity-0 translate-x-2 group-hover/row:opacity-100 group-hover/row:translate-x-0 transition-all duration-200 ease-out pointer-events-none">
+                          {item.hint}
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          className="w-3.5 h-3.5 text-white/95 shrink-0 transition-transform duration-200 group-hover/row:rotate-90"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                        >
+                          <line x1="8" y1="2.5" x2="8" y2="13.5" />
+                          <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                        </svg>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Bottom Full-Width Contact CTA Button with Top-Right Diagonal Arrow */}
+            <div className="border-t border-white/15 px-4 py-3.5">
+              <a
+                href="contact.html"
+                onClick={() => setIsOpen(false)}
+                className="w-full h-[42px] px-4 rounded-[9px] bg-[#E5E5E0] hover:bg-white text-[#161816] text-[13.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-all duration-200 shadow-sm group/cta"
+              >
+                <span>Contact</span>
+                <svg
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="8 7 17 7 17 16" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
-        <div className="border-t border-white/10 pt-4 text-center font-anton text-xs text-white/40 tracking-wider">
-          2026 © Ooi Yun Pei
-        </div>
-      </div>
+      </header>
     </React.Fragment>
   );
 }
 
 window.TopBar = TopBar;
+window.SiteMenu = TopBar;

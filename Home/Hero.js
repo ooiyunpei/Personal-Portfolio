@@ -36,36 +36,12 @@ function useTypewriter(words, typeSpeed = 75, deleteSpeed = 35, delayBetween = 1
 function Hero() {
   const typedRole = useTypewriter(ROLES);
 
-  const topNavItems = [
-    { name: "Volunteering", url: "volunteering.html" },
-    { name: "Projects", url: "projects.html" },
-    { name: "Home", url: "index.html" },
-    { name: "Experiences", url: "experiences.html" },
-    { name: "Contact", url: "contact.html" }
-  ];
-
   return (
     <section id="hero" className="relative h-screen min-h-[680px] max-md:h-[80vh] max-md:min-h-[620px] w-full flex flex-col justify-between pt-4 md:pt-6 pb-4 overflow-hidden select-none">
-      <nav className="hidden md:flex justify-center items-center gap-7 sm:gap-12 md:gap-16 z-30 pt-2 px-6">
-        {topNavItems.map((item) => {
-          const isActive = item.name === "Home";
-          return (
-            <a
-              key={item.name}
-              href={item.url}
-              className={`font-jomhuria text-2xl sm:text-3xl md:text-[34px] leading-none tracking-wider uppercase transition-all duration-200 ${
-                isActive
-                  ? "text-portfolio-dark scale-105 font-bold"
-                  : "text-[#7C837A] hover:text-portfolio-dark font-normal"
-              }`}
-            >
-              {item.name}
-            </a>
-          );
-        })}
-      </nav>
+      {/* Top spacer aligning layout cleanly below the shared floating TopBar pill */}
+      <div className="hidden md:block h-10 shrink-0" aria-hidden="true" />
 
-      <div className="absolute inset-x-0 top-[7%] md:relative md:top-auto w-full z-10 md:pt-16 md:my-auto flex flex-col items-center">
+      <div className="absolute inset-x-0 top-[11.5%] md:relative md:top-auto w-full z-10 md:pt-14 md:my-auto flex flex-col items-center">
         <div className="relative flex flex-col items-center md:inline-flex w-full md:w-max max-w-[96vw] px-8 md:px-0">
           <div className="wipe-mask self-start w-full md:self-auto md:w-auto text-left md:text-center">
             <h1 className="wipe-title visible font-anton text-[13vw] md:text-[17.5vw] leading-none tracking-tight text-portfolio-dark select-none uppercase whitespace-nowrap">

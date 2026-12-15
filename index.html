@@ -148,7 +148,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- 引入拆分出的全套组件与数据 -->
-  <script type="text/babel" src="Home/Preloader.js"></script>
   <script type="text/babel" src="Home/TopBar.js"></script>
   <script type="text/babel" src="Home/Hero.js"></script>
   <script type="text/babel" src="Home/About.js"></script>
@@ -253,6 +252,7 @@
 </head>
 
 <body class="bg-[#C9CEC7] text-[#161816] selection:bg-[#161816] selection:text-[#C9CEC7] overflow-x-hidden antialiased">
+  <script src="Home/Preloader.js"></script>
   <div id="root">
     <!-- Pre-hydration semantic HTML for search engine crawlers (replaced automatically when React mounts) -->
     <main class="sr-only">
@@ -302,9 +302,6 @@
     const { useState, useEffect, useRef } = React;
 
     function App() {
-      const [loading, setLoading] = useState(true);
-      const [showBurger, setShowBurger] = useState(false);
-      const [menuOpen, setMenuOpen] = useState(false);
       const [eduVisible, setEduVisible] = useState(false);
       const [aboutScrollOffset, setAboutScrollOffset] = useState(0);
 
@@ -312,18 +309,19 @@
       const aboutRef = useRef(null);
 
       useEffect(() => {
-        const timer = setTimeout(() => setLoading(false), 1800);
-        return () => clearTimeout(timer);
+        if (window.location.hash === "#about") {
+          const hashTimer = setTimeout(() => {
+            const aboutEl = document.getElementById("about");
+            if (aboutEl) {
+              aboutEl.scrollIntoView({ behavior: "smooth" });
+            }
+          }, 120);
+          return () => clearTimeout(hashTimer);
+        }
       }, []);
 
       useEffect(() => {
         const checkVisibility = () => {
-          const heroSection = document.getElementById("hero");
-          if (heroSection) {
-            const heroBottom = heroSection.getBoundingClientRect().bottom;
-            setShowBurger(heroBottom <= 100);
-          }
-
           if (educationRef.current) {
             const rect = educationRef.current.getBoundingClientRect();
             if (rect.top <= window.innerHeight * 0.85) {
@@ -356,42 +354,37 @@
           clearTimeout(initTimer);
           clearTimeout(secondTimer);
         };
-      }, [loading]);
+    }, []);
 
-      useEffect(() => {
-        document.body.style.overflow = menuOpen ? "hidden" : "unset";
-      }, [menuOpen]);
+    useEffect(() => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      }, []);
 
-      useEffect(() => {
-        if (window.lucide) {
-          window.lucide.createIcons();
-        }
-      }, [loading, showBurger]);
+    const handleScrollToTop = (e) => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (window.location.hash) {
+        window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-      const handleScrollToTop = (e) => {
-        if (e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-        if (window.location.hash) {
-          window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
-        }
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      return (
-        <div className="relative w-full bg-portfolio-bg text-portfolio-dark font-sans">
-          <Preloader loading={loading} />
-          <TopBar showBurger={showBurger} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-          <Hero />
-          <About aboutRef={aboutRef} aboutScrollOffset={aboutScrollOffset} />
-          <Education educationRef={educationRef} eduVisible={eduVisible} />
-          <Help />
-          <Projects />
-          <Testimonials />
-          <Footer handleScrollToTop={handleScrollToTop} />
-        </div>
-      );
+    return (
+      <div className="relative w-full bg-portfolio-bg text-portfolio-dark font-sans">
+        <TopBar />
+        <Hero />
+        <About aboutRef={aboutRef} aboutScrollOffset={aboutScrollOffset} />
+        <Education educationRef={educationRef} eduVisible={eduVisible} />
+        <Help />
+        <Projects />
+        <Testimonials />
+        <Footer handleScrollToTop={handleScrollToTop} />
+      </div>
+    );
     }
 
     ReactDOM.createRoot(document.getElementById('root')).render(<App />);
