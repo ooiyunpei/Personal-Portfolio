@@ -1,6 +1,211 @@
 // Projects/ProjectsApp.js
 const { useState, useEffect } = React;
 
+const COMING_SOON_SQUARE_IMG = "images/Projects/cards_bg/Coming%20Soon-Transparent.webp";
+
+// V2 风格 60fps 零延迟自定义鼠标圆点：平时为半透明深灰圆点，移入按钮放大，移入项目图变形为 View / 白底深灰字 Deploying Soon
+function ProjectsCustomCursor({ cursorMode }) {
+  const posRef = React.useRef(null);
+  const [hasFinePointer, setHasFinePointer] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!mq || !mq.matches) return;
+    setHasFinePointer(true);
+
+    let targetX = -120;
+    let targetY = -120;
+    let curX = -120;
+    let curY = -120;
+    let rafId = null;
+    let shown = false;
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.42;
+      curY += (targetY - curY) * 0.42;
+
+      if (posRef.current) {
+        posRef.current.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+      }
+
+      if (Math.abs(targetX - curX) > 0.08 || Math.abs(targetY - curY) > 0.08) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const onMove = (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!shown) {
+        curX = targetX;
+        curY = targetY;
+        shown = true;
+        setVisible(true);
+        if (posRef.current) {
+          posRef.current.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+        }
+      }
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onLeave = () => {
+      shown = false;
+      setVisible(false);
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
+
+  if (!hasFinePointer) return null;
+
+  const isView = cursorMode === "view";
+  const isSoon = cursorMode === "soon";
+  const isGrow = cursorMode === "grow";
+
+  let bubbleStyle = {
+    width: "18px",
+    height: "18px",
+    backgroundColor: "rgba(22, 24, 22, 0.42)",
+    color: "transparent",
+    border: "0px solid transparent"
+  };
+
+  if (isGrow) {
+    bubbleStyle = {
+      width: "46px",
+      height: "46px",
+      backgroundColor: "rgba(22, 24, 22, 0.22)",
+      color: "transparent",
+      border: "0px solid transparent"
+    };
+  } else if (isView) {
+    bubbleStyle = {
+      width: "96px",
+      height: "96px",
+      backgroundColor: "#262826",
+      color: "#FFFFFF",
+      border: "1.5px solid rgba(255, 255, 255, 0.14)",
+      boxShadow: "0 14px 32px rgba(0, 0, 0, 0.24)"
+    };
+  } else if (isSoon) {
+    bubbleStyle = {
+      width: "106px",
+      height: "106px",
+      backgroundColor: "#FFFFFF",
+      color: "#2B2D2B",
+      border: "1.5px solid rgba(43, 45, 43, 0.28)",
+      boxShadow: "0 14px 32px rgba(0, 0, 0, 0.16)"
+    };
+  }
+
+  return (
+    <div
+      ref={posRef}
+      aria-hidden="true"
+      className="fixed top-0 left-0 z-[10100] pointer-events-none will-change-transform"
+      style={{ transform: "translate3d(-120px, -120px, 0)" }}
+    >
+      <div
+        style={{
+          ...bubbleStyle,
+          transition:
+            "width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, color 0.2s ease, border-color 0.24s ease, opacity 0.2s ease"
+        }}
+        className={`-translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center text-center px-2.5 select-none ${
+          visible ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {isView && (
+          <span className="text-[14px] font-semibold tracking-tight leading-none text-white">
+            View
+          </span>
+        )}
+        {isSoon && (
+          <span className="text-[11.5px] font-bold tracking-tight leading-tight text-[#2B2D2B]">
+            Deploying Soon
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// PART 1 子组件：1:1 正方形 Grid View 项目卡（鼠标移入图片时直接触发零延迟 Cursor 圆球变形）
+function ProjectSquareCard({ project, index, onCursorModeChange }) {
+  const hasImage = Boolean(project.bgImage);
+  const imgSrc = hasImage ? project.bgImage : COMING_SOON_SQUARE_IMG;
+
+  const mediaBox = (
+    <div
+      onMouseEnter={() => onCursorModeChange(project.deployed ? "view" : "soon")}
+      onMouseLeave={() => onCursorModeChange("dot")}
+      className={`project-cursor-zone relative w-full aspect-square rounded-xl overflow-hidden flex items-center justify-center ${
+        hasImage
+          ? "bg-[#d8d7d0]"
+          : "bg-[#dcdbd4] border border-[#0b0c0b]/10 p-[16%]"
+      }`}
+    >
+      <img
+        src={imgSrc}
+        alt={project.gridTitle}
+        loading="lazy"
+        decoding="async"
+        className={`w-full h-full transition-transform duration-500 ease-out group-hover/gcard:scale-[1.03] ${
+          hasImage ? "object-cover" : "object-contain"
+        }`}
+      />
+    </div>
+  );
+
+  return (
+    <article
+      className="v2-stagger-item group/gcard flex flex-col"
+      style={{ animationDelay: `${index * 70}ms` }}
+    >
+      {project.deployed && project.link ? (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open ${project.gridTitle}`}
+          className="block focus:outline-none"
+        >
+          {mediaBox}
+        </a>
+      ) : (
+        <div
+          tabIndex={0}
+          aria-label={`${project.gridTitle} — Deploying Soon`}
+          className="block cursor-default"
+        >
+          {mediaBox}
+        </div>
+      )}
+
+      <h2 className="mt-4 text-lg sm:text-xl md:text-[22px] font-medium tracking-tight text-[#0b0c0b]">
+        {project.gridTitle}
+      </h2>
+      <div className="my-2.5 h-px w-full bg-[#0b0c0b]/25" aria-hidden="true" />
+      <div className="flex items-center justify-between text-xs sm:text-[13px] text-[#0b0c0b]/75">
+        <span>{project.projectType}</span>
+        <span>{project.year}</span>
+      </div>
+    </article>
+  );
+}
+
 // 1. 跑马灯流动状态下的 Icon 卡片
 function FlowToolCard({ item }) {
   return (
@@ -73,9 +278,24 @@ function BlueprintToolItem({ item }) {
 function ProjectsPage() {
   const [viewMode, setViewMode] = useState("marquee");
   
-  // 筛选分类状态与折叠展开状态
+  // 顶部 Projects 筛选分类与 List / Grid 视图状态 + V2 自定义鼠标状态
   const [activeTab, setActiveTab] = useState("all");
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [projectLayout, setProjectLayout] = useState("list"); // "list" | "grid"
+  const [cursorMode, setCursorMode] = useState("dot"); // "dot" | "grow" | "view" | "soon"
+
+  useEffect(() => {
+    const interactiveSelector = 'a, button, [role="button"], [role="tab"]';
+    const onOver = (e) => {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      // If inside a project-cursor-zone, let the zone's own view/soon state take precedence
+      if (target.closest(".project-cursor-zone")) return;
+      const hit = target.closest(interactiveSelector);
+      setCursorMode(hit ? "grow" : "dot");
+    };
+    document.addEventListener("mouseover", onOver, { passive: true });
+    return () => document.removeEventListener("mouseover", onOver);
+  }, []);
 
   // Design CV 合集卡片：折叠展开与弹窗状态（卡内单张 / Grid 切换）
   const [isDesignExpanded, setIsDesignExpanded] = useState(false);
@@ -127,16 +347,10 @@ function ProjectsPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeCollection, modalDisplayMode]);
 
-  // 1. 按 Tag 筛选
+  // 1. 按 Category 筛选顶部项目列表
   const filteredProjects = activeTab === "all"
     ? allProjects
     : allProjects.filter((p) => p.type === activeTab);
-
-  // 2. 超过 4 个时的折叠截断逻辑
-  const shouldShowMoreButton = filteredProjects.length > 4;
-  const displayedProjects = shouldShowMoreButton && !isExpanded
-    ? filteredProjects.slice(0, 4)
-    : filteredProjects;
 
   // 跑马灯 3 行切分
   const perRowCount = Math.ceil(tools.length / 3);
@@ -146,6 +360,9 @@ function ProjectsPage() {
 
   return (
     <div className="relative w-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
+      {/* V2 风格零延迟变形鼠标圆点 */}
+      <ProjectsCustomCursor cursorMode={cursorMode} />
+
       {/* 全站共享毛玻璃悬浮菜单 */}
       {window.TopBar ? <window.TopBar /> : null}
 
@@ -153,167 +370,198 @@ function ProjectsPage() {
       <main className="w-full flex-1 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-24 md:pt-28 pb-10 md:pb-14">
         
         {/* 页面主标题 */}
-        <div className="wipe-mask mb-4">
+        <div className="wipe-mask mb-8 md:mb-10">
           <h1 className="wipe-title font-anton text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-none text-[#0b0c0b]">
             PROJECTS
           </h1>
         </div>
 
-        <p className="fade-float-in font-teachers text-sm sm:text-base md:text-lg text-[#0b0c0b]/80 font-medium mb-12 max-w-2xl">
-          A curated collection of web applications, client solutions, and tools I have built and utilized across various engineering domains.
-        </p>
-
-        {/* PART 1：Featured Works 区域 */}
+        {/* PART 1：Projects 区域（分类按钮 + List / Grid 切换） */}
         <section className="fade-float-in mb-24">
-          
-          {/* 标题栏与 Sorting Tags 栏 */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-            <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-[#0b0c0b]"></span>
-              {/* 大号醒目标题 */}
-              <h2 className="font-anton text-2xl sm:text-3xl uppercase tracking-wider text-[#0b0c0b]">
-                Featured Works
-              </h2>
-            </div>
-
-            {/* Sorting Tabs 筛选胶囊组 */}
-            <div className="flex flex-wrap items-center gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => {
-                    setActiveTab(cat.id);
-                    setIsExpanded(false); // 切换类别时重置展开状态
-                  }}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-tight transition-all duration-200 ${
-                    activeTab === cat.id
-                      ? "bg-[#0b0c0b] text-[#e3e3df] shadow-sm scale-105"
-                      : "bg-[#deded9] border border-[#0b0c0b]/20 text-[#0b0c0b]/75 hover:border-[#0b0c0b] hover:text-[#0b0c0b]"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 立柱卡片网格 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {displayedProjects.map((project, idx) => (
-              <div
-                key={idx}
-                className="pillar-card relative border-[1.8px] border-[#0b0c0b]/25 rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden min-h-[500px] group shadow-sm bg-neutral-900 transition-all duration-300"
-              >
-                {/* 1. 卡片全尺寸背景图片 */}
-                <div className="absolute inset-0 z-0">
-                  <img
-                    src={project.bgImage}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
-                    onError={(e) => {
-                      if (!e.target.dataset.triedPublic) {
-                        e.target.dataset.triedPublic = "true";
-                        e.target.src = "public/" + project.bgImage;
-                      }
+          {/* 顶部筛选栏 + 右侧 List/Grid 视图切换器（深灰主题色） */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
+            {/* 左侧分类按钮组 */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3" role="tablist" aria-label="Filter projects">
+              {categories.map((cat, idx) => {
+                const isActive = activeTab === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setCursorMode("dot");
+                      setActiveTab(cat.id);
                     }}
-                  />
-                  {/* 暗色渐变蒙版 */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/80 transition-opacity duration-300"></div>
-                </div>
+                    style={{ animationDelay: `${120 + idx * 55}ms` }}
+                    className={`v2-stagger-item h-[44px] sm:h-[48px] px-5 sm:px-6 min-w-[132px] sm:min-w-[148px] rounded-[8px] text-xs sm:text-[13px] tracking-tight transition-all duration-200 ${
+                      isActive
+                        ? "bg-[#2B2D2B] text-white border border-[#2B2D2B] font-semibold shadow-sm"
+                        : "bg-transparent border border-[#0b0c0b]/35 text-[#0b0c0b] font-medium hover:border-[#0b0c0b] hover:-translate-y-0.5"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
 
-                {/* 2. 右上角水印数字 */}
-                <div className="absolute top-2 right-4 font-anton text-7xl text-white/10 select-none pointer-events-none group-hover:text-white/20 transition-colors z-10">
-                  {project.pillarNum}
-                </div>
-
-                {/* 3. 卡片上半部文字内容 */}
-                <div className="relative z-10 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between gap-1 mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
-                      {project.category}
-                    </span>
-                    <span className={`text-[9.5px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md ${
-                      project.status === "Live"
-                        ? "bg-emerald-500/25 text-emerald-300 border border-emerald-400/30"
-                        : "bg-white/10 text-white/60 border border-white/20"
-                    }`}>
-                      {project.status}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="font-teachers text-xs sm:text-sm text-white/85 leading-relaxed font-normal mb-6 flex-1">
-                    {project.description}
-                  </p>
-                </div>
-
-                {/* 4. 卡片下半部：标签与重构后的镂空高冷按钮 */}
-                <div className="relative z-10 pt-4 border-t border-white/15">
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[9.5px] px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-sm border border-white/20 text-white/90 font-medium"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      /* 剔除青色！常态半透白底黑字，Hover 彻底转为纯黑透镂空 + 白字 + 白线框高亮 */
-                      className="w-full py-2.5 px-4 rounded-xl border border-white/40 bg-white/90 text-[#0b0c0b] hover:bg-black/90 hover:text-white hover:border-white transition-all duration-300 text-xs font-bold inline-flex items-center justify-between shadow-md group/btn backdrop-blur-sm"
-                    >
-                      <span className="truncate pr-2">{project.displayLink}</span>
-                      <svg className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </a>
-                  ) : (
-                    <div className="w-full py-2.5 px-3.5 rounded-xl border border-dashed border-white/30 bg-white/5 backdrop-blur-sm text-white/60 text-xs font-semibold inline-flex items-center justify-center gap-1.5 italic">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse"></span>
-                      <span>{project.displayLink}</span>
-                    </div>
-                  )}
-                </div>
-
-              </div>
-            ))}
-          </div>
-
-          {/* View More / Show Less 折叠展开按钮 */}
-          {shouldShowMoreButton && (
-            <div className="flex justify-center mt-12">
+            {/* 右侧 List / Grid 视图切换按钮（统一深灰高亮，不使用橙色） */}
+            <div className="hidden md:inline-flex items-center gap-2.5" role="group" aria-label="Switch project layout">
               <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="px-8 py-3 rounded-full border-[1.8px] border-[#0b0c0b] bg-transparent text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] text-xs font-bold uppercase tracking-wider transition-all duration-300 inline-flex items-center gap-2 group shadow-sm active:scale-95"
+                type="button"
+                onClick={() => {
+                  setCursorMode("dot");
+                  setProjectLayout("list");
+                }}
+                aria-pressed={projectLayout === "list"}
+                aria-label="List view"
+                title="List view"
+                style={{ animationDelay: "340ms" }}
+                className={`v2-stagger-item w-[46px] h-[46px] rounded-[8px] border flex items-center justify-center transition-all duration-200 ${
+                  projectLayout === "list"
+                    ? "bg-[#2B2D2B] border-[#2B2D2B] text-white shadow-sm"
+                    : "bg-transparent border-[#0b0c0b]/35 text-[#0b0c0b] hover:border-[#0b0c0b] hover:-translate-y-0.5"
+                }`}
               >
-                <span>{isExpanded ? "Show Less" : `View More (${filteredProjects.length - 4} More)`}</span>
-                <svg
-                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    isExpanded ? "rotate-180" : "group-hover:translate-y-0.5"
-                  }`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCursorMode("dot");
+                  setProjectLayout("grid");
+                }}
+                aria-pressed={projectLayout === "grid"}
+                aria-label="Grid view"
+                title="Grid view"
+                style={{ animationDelay: "400ms" }}
+                className={`v2-stagger-item w-[46px] h-[46px] rounded-[8px] border flex items-center justify-center transition-all duration-200 ${
+                  projectLayout === "grid"
+                    ? "bg-[#2B2D2B] border-[#2B2D2B] text-white shadow-sm"
+                    : "bg-transparent border-[#0b0c0b]/35 text-[#0b0c0b] hover:border-[#0b0c0b] hover:-translate-y-0.5"
+                }`}
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.2" />
+                  <rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.2" />
+                  <rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.2" />
+                  <rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.2" />
                 </svg>
               </button>
             </div>
+          </div>
+
+          {/* 1. LIST VIEW（表头：Client | Project Type | Year） */}
+          {projectLayout === "list" && (
+            <div key={`list-${activeTab}`} className="hidden md:block w-full">
+              <div className="grid grid-cols-12 items-center px-4 pb-3.5 border-b border-[#0b0c0b]/35 text-xs sm:text-[13px] font-bold text-[#0b0c0b]">
+                <div className="col-span-4 text-center">Client</div>
+                <div className="col-span-3 text-center">Project Type</div>
+                <div className="col-span-2 text-center">Year</div>
+                <div className="col-span-3" aria-hidden="true"></div>
+              </div>
+
+              <div className="flex flex-col">
+                {filteredProjects.map((project, idx) => {
+                  const hasImage = Boolean(project.bgImage);
+                  const imgSrc = hasImage ? project.bgImage : COMING_SOON_SQUARE_IMG;
+
+                  const rowCells = (
+                    <React.Fragment>
+                      <div className="col-span-4 text-center px-2 transition-transform duration-300 ease-out group-hover/prow:-translate-x-1.5">
+                        <span className="block font-bold text-sm lg:text-[15px] text-[#0b0c0b] leading-snug">
+                          {project.clientName}
+                        </span>
+                        {project.projectSubName && (
+                          <span className="block text-[11.5px] font-medium text-[#0b0c0b]/60 mt-0.5">
+                            {project.projectSubName}
+                          </span>
+                        )}
+                      </div>
+                      <div className="col-span-3 text-center font-bold text-sm lg:text-[15px] text-[#0b0c0b] px-2 leading-snug transition-opacity duration-300 group-hover/prow:opacity-75">
+                        {project.projectType}
+                      </div>
+                      <div className="col-span-2 text-center font-bold text-sm lg:text-[15px] text-[#0b0c0b] transition-opacity duration-300 group-hover/prow:opacity-75">
+                        {project.year}
+                      </div>
+                      <div className="col-span-3 flex items-center justify-end pr-1">
+                        <div
+                          className={`relative w-[195px] lg:w-[230px] h-[82px] lg:h-[94px] rounded-md overflow-hidden flex items-center justify-center opacity-0 scale-95 group-hover/prow:opacity-100 group-hover/prow:scale-100 transition-all duration-300 shadow-sm ${
+                            hasImage ? "bg-[#d8d7d0]" : "bg-[#dcdbd4] p-2.5"
+                          }`}
+                        >
+                          <img
+                            src={imgSrc}
+                            alt={project.gridTitle}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-full h-full ${hasImage ? "object-cover" : "object-contain"}`}
+                          />
+                        </div>
+                      </div>
+                    </React.Fragment>
+                  );
+
+                  const rowStyle = { animationDelay: `${idx * 60}ms` };
+
+                  if (project.deployed && project.link) {
+                    return (
+                      <a
+                        key={project.id}
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={rowStyle}
+                        onMouseEnter={() => setCursorMode("view")}
+                        onMouseLeave={() => setCursorMode("dot")}
+                        className="v2-stagger-item project-cursor-zone group/prow grid grid-cols-12 items-center min-h-[108px] lg:min-h-[118px] px-4 py-3 border-b border-[#0b0c0b]/25 hover:bg-[#d8d7d0]/85 transition-colors duration-200"
+                      >
+                        {rowCells}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={project.id}
+                      tabIndex={0}
+                      style={rowStyle}
+                      onMouseEnter={() => setCursorMode("soon")}
+                      onMouseLeave={() => setCursorMode("dot")}
+                      aria-label={`${project.gridTitle} — Deploying Soon`}
+                      className="v2-stagger-item project-cursor-zone group/prow grid grid-cols-12 items-center min-h-[108px] lg:min-h-[118px] px-4 py-3 border-b border-[#0b0c0b]/25 hover:bg-[#d8d7d0]/85 transition-colors duration-200 cursor-default"
+                    >
+                      {rowCells}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
 
+          {/* 2. GRID VIEW（桌面端选中 grid 时展示；手机端始终以单列正方形卡片展示） */}
+          <div
+            key={`grid-${activeTab}-${projectLayout}`}
+            className={`${
+              projectLayout === "grid" ? "grid" : "grid md:hidden"
+            } grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-12`}
+          >
+            {filteredProjects.map((project, idx) => (
+              <ProjectSquareCard
+                key={project.id}
+                project={project}
+                index={idx}
+                onCursorModeChange={setCursorMode}
+              />
+            ))}
+          </div>
         </section>
 
         {/* PART 2：Design CV 视觉与平面设计合集卡片区域（一卡多图，无顶部 Tab Filter） */}

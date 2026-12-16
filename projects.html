@@ -219,6 +219,31 @@
       border-color: rgba(11, 12, 11, 0.55);
       box-shadow: 0 20px 35px -10px rgba(11, 12, 11, 0.12);
     }
+
+    /* V2 阶梯浮入动效 (切换 Category 或 List/Grid 时顺滑重放) */
+    @keyframes v2StaggerUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .v2-stagger-item {
+      opacity: 0;
+      animation: v2StaggerUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* 在项目图片区域隐藏原生鼠标，让自定义圆点丝滑变形为 View / Deploying Soon 圆球 */
+    @media (hover: hover) and (pointer: fine) {
+      .project-cursor-zone,
+      .project-cursor-zone * {
+        cursor: none !important;
+      }
+    }
   </style>
 </head>
 
