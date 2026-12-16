@@ -490,10 +490,76 @@
             </section>
           </main>
 
-          {/* Footer */}
-          <footer className="w-full px-6 sm:px-12 md:px-16 py-4 border-t border-[#0b0c0b]/10 flex justify-between items-center text-xs font-sans font-medium text-[#0b0c0b]/50 shrink-0 mt-12">
-            <span>2026 © Ooi Yun Pei</span>
-            <span>Say Hello!</span>
+          {/* Footer：深色 Let's Build Something + HCY_FOX 插画（固定、超出部分被裁切）+ 导航列表 */}
+          <footer className="relative w-full mt-20 bg-[#1e1e1e] text-white font-sans overflow-hidden">
+            {/* HCY_FOX 插画：固定不动，向左下超出 footer 边界，被 overflow-hidden 遮住一部分 */}
+            <img
+              src="images/HCY_FOX.png"
+              alt="Chibi fox-eared illustration of Ooi Yun Pei"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              className="pointer-events-none select-none absolute z-0 h-auto w-[78vw] sm:w-[62vw] md:w-[46vw] lg:w-[44vw] max-w-[660px] left-[-7%] md:left-[-3.5%] bottom-[-18%] md:bottom-[-20%]"
+            />
+
+            <div className="relative z-10 px-6 sm:px-12 md:px-16 pt-14 sm:pt-16 md:pt-20">
+              {/* 顶部：大标题 —— 细线 —— 白色胶囊箭头按钮（右边缘与导航对齐） */}
+              <div className="flex items-center gap-5 sm:gap-7">
+                <h2 className="shrink-0 text-[38px] sm:text-6xl md:text-7xl lg:text-[80px] font-normal tracking-[-0.03em] leading-none">
+                  Let's Build Something
+                </h2>
+                <span aria-hidden="true" className="hidden sm:block flex-1 h-px bg-white/45" />
+                <a
+                  href="contact.html"
+                  aria-label="Go to contact page"
+                  className="group shrink-0 ml-auto sm:ml-0 inline-flex items-center justify-center w-[86px] h-[46px] sm:w-[114px] sm:h-[58px] rounded-full bg-white text-[#1e1e1e] transition-all duration-300 hover:bg-[#e3e3df] hover:scale-105 active:scale-95"
+                >
+                  <svg className="w-9 sm:w-11 h-auto transition-transform duration-300 ease-out group-hover:translate-x-1.5" viewBox="0 0 48 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="2" y1="8" x2="45" y2="8" />
+                    <polyline points="38 2 45 8 38 14" />
+                  </svg>
+                </a>
+              </div>
+
+              {/* 右侧栏：导航 + 底部链接，左右边界统一（右边缘贴齐按钮） */}
+              <div className="w-full md:w-[400px] lg:w-[440px] ml-auto mt-12 md:mt-16 pb-[62vw] sm:pb-[48vw] md:pb-8 flex flex-col">
+                <nav aria-label="Footer navigation" className="w-full">
+                  {[
+                    { label: "Home", href: "index.html" },
+                    { label: "About Me", href: "about.html" },
+                    { label: "Projects", href: "projects.html" },
+                    { label: "Contact", href: "contact.html" }
+                  ].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="group flex items-center justify-between py-3 sm:py-3.5 border-b border-white/60 text-[22px] sm:text-[26px] font-normal tracking-[-0.01em] transition-colors duration-200 hover:border-white"
+                    >
+                      <span className="transition-transform duration-300 ease-out group-hover:translate-x-2">
+                        {item.label}
+                      </span>
+                      <svg className="w-4 h-4 sm:w-[18px] sm:h-[18px] transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <line x1="5" y1="19" x2="19" y2="5" />
+                        <polyline points="9 5 19 5 19 15" />
+                      </svg>
+                    </a>
+                  ))}
+                </nav>
+
+                {/* 底部一行：GitHub / LinkedIn 靠左对齐导航，Built with love 靠右对齐导航 */}
+                <div className="mt-14 md:mt-24 flex items-center justify-between gap-4 text-[12px] sm:text-[13px]">
+                  <div className="flex items-center gap-7">
+                    <a href="https://github.com/ooiyunpei" target="_blank" rel="noreferrer" className="group font-mono tracking-wide inline-flex items-center gap-1 text-white/85 hover:text-white transition-colors">
+                      GitHub<span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/" target="_blank" rel="noreferrer" className="group font-mono tracking-wide inline-flex items-center gap-1 text-white/85 hover:text-white transition-colors">
+                      LinkedIn<span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </a>
+                  </div>
+                  <span className="text-white/85 text-right">Built with love by ME :)</span>
+                </div>
+              </div>
+            </div>
           </footer>
         </div>
       );
