@@ -244,6 +244,31 @@
         cursor: none !important;
       }
     }
+
+    /* 暗色弹窗专属极简无白底滚动条 */
+    .dark-modal-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.26) transparent;
+    }
+    .dark-modal-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .dark-modal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark-modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 9999px;
+    }
+    .dark-modal-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.44);
+    }
+    .dark-modal-scroll::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
   </style>
 </head>
 
@@ -276,7 +301,6 @@
   <!-- 按顺序引入拆分出的数据和组件 -->
   <script src="Projects/projectsData.js"></script>
   <script src="Projects/designCvData.js"></script>
-  <script src="Projects/toolsData.js"></script>
   <script type="text/babel" src="Home/TopBar.js"></script>
   <script type="text/babel" src="Projects/ProjectsApp.js"></script>
 

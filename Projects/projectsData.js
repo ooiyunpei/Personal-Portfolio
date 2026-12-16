@@ -8,12 +8,24 @@ window.projectCategories = [
 
 window.projectsList = [
   {
+    id: "portfolio",
+    type: "personal",
+    listClient: "Ooi Yun Pei",
+    listProjectType: "Personal Portfolio",
+    gridTitle: "Personal Portfolio",
+    gridMeta: "Personal Portfolio",
+    year: "2026",
+    bgImage: "images/Projects/cards_bg/Me1.png",
+    link: "https://yunpeiooi.my",
+    deployed: true
+  },
+  {
     id: "stepcare",
     type: "college",
-    clientName: "Coventry University",
-    projectSubName: "StepCare",
+    listClient: "StepCare",
+    listProjectType: "Healthcare Web App",
     gridTitle: "StepCare",
-    projectType: "Healthcare Web App",
+    gridMeta: "Healthcare Web App",
     year: "2026",
     bgImage: "images/Projects/cards_bg/StepCare.png",
     link: "https://github.com/Sxmen07/StepCare",
@@ -22,22 +34,22 @@ window.projectsList = [
   {
     id: "unitrack",
     type: "college",
-    clientName: "Coventry University",
-    projectSubName: "UniTrack",
+    listClient: "UniTrack",
+    listProjectType: "Academic Web Platform",
     gridTitle: "UniTrack",
-    projectType: "Academic Web Platform",
+    gridMeta: "Academic Web Platform",
     year: "2026",
     bgImage: null,
     link: null,
     deployed: false
   },
   {
-    id: "food-ordering",
+    id: "cheezburg",
     type: "college",
-    clientName: "INTI International College Penang",
-    projectSubName: "Food Ordering System",
-    gridTitle: "Food Ordering System",
-    projectType: "Web Application",
+    listClient: "CheezBurg",
+    listProjectType: "Food Ordering Web App",
+    gridTitle: "CheezBurg",
+    gridMeta: "Food Ordering Web App",
     year: "2025",
     bgImage: "images/Projects/cards_bg/Burger1.png",
     link: null,
@@ -46,10 +58,10 @@ window.projectsList = [
   {
     id: "presmat",
     type: "client",
-    clientName: "Presgrave & Matthews",
-    projectSubName: null,
+    listClient: "Presgrave & Matthews",
+    listProjectType: "Website Development",
     gridTitle: "Presgrave & Matthews",
-    projectType: "Website Development",
+    gridMeta: "Website Development",
     year: "2025",
     bgImage: "images/Projects/cards_bg/Presmat1.png",
     link: "https://presmat.com",
@@ -58,10 +70,10 @@ window.projectsList = [
   {
     id: "genesis-tech",
     type: "client",
-    clientName: "Genesis Tech Solutions",
-    projectSubName: null,
+    listClient: "Genesis Tech Solutions",
+    listProjectType: "Website Revamp",
     gridTitle: "Genesis Tech Solutions",
-    projectType: "Website Revamp",
+    gridMeta: "Website Revamp",
     year: "2025",
     bgImage: "images/Projects/cards_bg/G.png",
     link: "https://genesistech.com.my",
@@ -70,25 +82,31 @@ window.projectsList = [
   {
     id: "laser-tag",
     type: "personal",
-    clientName: "Personal Project",
-    projectSubName: "Laser Tag",
+    listClient: "Laser Tag",
+    listProjectType: "Roblox Experience",
     gridTitle: "Laser Tag",
-    projectType: "Roblox Game",
+    gridMeta: "Roblox Experience",
     year: "2025",
     bgImage: "images/Projects/cards_bg/LaserTag.png",
     link: "https://www.roblox.com/games/2496924882/Laser-Tag",
     deployed: true
+  }
+];
+
+// Work in progress right now section data
+window.ongoingProjects = [
+  {
+    id: "heng-ee-scouts",
+    name: "Heng Ee Scouts",
+    projectType: "Website Revamp",
+    progress: 80,
+    eta: "Ships Jan 2027"
   },
   {
-    id: "portfolio",
-    type: "personal",
-    clientName: "Ooi Yun Pei",
-    projectSubName: "Personal Portfolio",
-    gridTitle: "Personal Portfolio",
-    projectType: "Interactive Portfolio",
-    year: "2026",
-    bgImage: "images/Projects/cards_bg/Me1.png",
-    link: "https://yunpeiooi.my",
-    deployed: true
+    id: "anonymous-designer",
+    name: "Anonymous Designer",
+    projectType: "Personal Portfolio",
+    progress: 20,
+    eta: "Ships Feb 2027"
   }
 ];

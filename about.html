@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="min-h-full">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Me | Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</title>
-  <meta name="description" content="Learn more about Ooi Yun Pei — Software Engineering student at INTI International College Penang (Coventry University), creative web developer, UI/UX designer, and Rover Scout leader in Penang, Malaysia." />
+  <meta name="description"
+    content="Learn more about Ooi Yun Pei — Software Engineering student at INTI International College Penang (Coventry University), creative web developer, UI/UX designer, and Rover Scout leader in Penang, Malaysia." />
   <meta name="author" content="Ooi Yun Pei" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#e3e3df" />
@@ -18,7 +20,8 @@
   <meta property="og:locale" content="en_MY" />
   <meta property="og:url" content="https://yunpeiooi.my/about.html" />
   <meta property="og:title" content="About Me | Ooi Yun Pei" />
-  <meta property="og:description" content="Software Engineering student, web developer, UI/UX designer, and active Rover Scout leader based in Penang, Malaysia." />
+  <meta property="og:description"
+    content="Software Engineering student, web developer, UI/UX designer, and active Rover Scout leader based in Penang, Malaysia." />
   <meta property="og:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +29,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About Me | Ooi Yun Pei" />
-  <meta name="twitter:description" content="Software Engineering student, web developer, UI/UX designer, and active Rover Scout leader based in Penang, Malaysia." />
+  <meta name="twitter:description"
+    content="Software Engineering student, web developer, UI/UX designer, and active Rover Scout leader based in Penang, Malaysia." />
   <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
 
   <!-- Structured Data (AboutPage + BreadcrumbList) -->
@@ -54,10 +58,15 @@
   }
   </script>
 
+  <!-- Devicon 图标库 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -97,6 +106,7 @@
       overflow: hidden;
       padding-bottom: 0.08em;
     }
+
     .wipe-title {
       display: inline-block;
       transform: translateY(105%);
@@ -104,9 +114,17 @@
       animation: wipeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
     }
+
     @keyframes wipeUp {
-      0% { transform: translateY(105%); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
+      0% {
+        transform: translateY(105%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
 
     .fade-float-in {
@@ -115,19 +133,79 @@
       animation: floatIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
     }
+
     @keyframes floatIn {
-      0% { transform: translateY(16px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
+      0% {
+        transform: translateY(16px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* 三行跑马灯无缝动画 */
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes scrollRight {
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: scrollLeft 32s linear infinite;
+    }
+
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: scrollRight 32s linear infinite;
+    }
+
+    .animate-marquee-left-fast {
+      display: flex;
+      width: max-content;
+      animation: scrollLeft 28s linear infinite;
+    }
+
+    .animate-marquee-left:hover,
+    .animate-marquee-right:hover,
+    .animate-marquee-left-fast:hover {
+      animation-play-state: paused;
+    }
+
+    .mask-gradient-full {
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
     }
   </style>
 </head>
 
-<body class="min-h-screen bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
+<body
+  class="min-h-screen bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
   <script src="Home/Preloader.js"></script>
   <div id="root" class="min-h-screen">
     <main class="sr-only">
       <h1>About Ooi Yun Pei</h1>
-      <p>Software Engineering student at INTI International College Penang (Coventry University), web developer, UI/UX designer, and Rover Scout leader based in Penang, Malaysia.</p>
+      <p>Software Engineering student at INTI International College Penang (Coventry University), web developer, UI/UX
+        designer, and Rover Scout leader based in Penang, Malaysia.</p>
       <nav aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -138,9 +216,83 @@
     </main>
   </div>
 
+  <script src="Projects/toolsData.js"></script>
   <script type="text/babel" src="Home/TopBar.js"></script>
   <script type="text/babel">
+    const { useState } = React;
+
+    function FlowToolCard({ item }) {
+      return (
+        <div className="flex flex-col items-center justify-center rounded-2xl bg-[#deded9]/85 border-[1.8px] border-[#0b0c0b]/15 hover:border-[#0b0c0b] hover:bg-[#deded9] transition-all duration-300 shadow-sm shrink-0 w-28 h-28 mx-3 group">
+          <div className="w-10 h-10 flex items-center justify-center group-hover:scale-115 transition-transform duration-300">
+            {item.imgSrc ? (
+              <img
+                src={item.imgSrc}
+                alt={item.name}
+                className="max-w-full max-h-full object-contain"
+                onError={(e) => {
+                  if (!e.target.dataset.triedPublic) {
+                    e.target.dataset.triedPublic = "true";
+                    e.target.src = "public/" + item.imgSrc;
+                  }
+                }}
+              />
+            ) : (
+              <i className={`${item.icon} text-3xl sm:text-4xl`}></i>
+            )}
+          </div>
+          <span className="text-[11px] font-bold text-[#0b0c0b]/80 group-hover:text-[#0b0c0b] tracking-tight mt-2 text-center transition-colors">
+            {item.name}
+          </span>
+        </div>
+      );
+    }
+
+    function BlueprintToolItem({ item }) {
+      return (
+        <div className="relative group p-6 sm:p-8 flex items-center gap-5 border-b border-r border-[#0b0c0b]/15 hover:bg-[#0b0c0b]/[0.02] transition-colors">
+          <div className="absolute -bottom-2 -right-2 w-4 h-4 pointer-events-none text-[#0b0c0b]/30 z-10 flex items-center justify-center font-mono text-xs select-none">
+            +
+          </div>
+
+          <div className="w-14 h-14 rounded-2xl bg-[#deded9] border-[1.8px] border-[#0b0c0b]/20 flex items-center justify-center shrink-0 shadow-sm group-hover:border-[#0b0c0b] group-hover:scale-105 transition-all duration-300">
+            {item.imgSrc ? (
+              <img
+                src={item.imgSrc}
+                alt={item.name}
+                className="w-8 h-8 object-contain"
+                onError={(e) => {
+                  if (!e.target.dataset.triedPublic) {
+                    e.target.dataset.triedPublic = "true";
+                    e.target.src = "public/" + item.imgSrc;
+                  }
+                }}
+              />
+            ) : (
+              <i className={`${item.icon} text-3xl`}></i>
+            )}
+          </div>
+
+          <div>
+            <h4 className="text-base sm:text-lg font-bold text-[#0b0c0b] tracking-tight group-hover:translate-x-1 transition-transform duration-200">
+              {item.name}
+            </h4>
+            <span className="text-[11px] font-mono text-[#7C837A] tracking-wider uppercase">
+              Dev / Tool
+            </span>
+          </div>
+        </div>
+      );
+    }
+
     function AboutPage() {
+      const [viewMode, setViewMode] = useState("marquee");
+      const tools = window.allTools || [];
+      const perRowCount = Math.ceil(tools.length / 3);
+      const row1 = tools.slice(0, perRowCount);
+      const row2 = tools.slice(perRowCount, perRowCount * 2);
+      const row3 = tools.slice(perRowCount * 2);
+
       const highlights = [
         {
           num: "01",
@@ -238,13 +390,13 @@
 
             {/* 3 Highlight Pillars */}
             <section
-              className="fade-float-in grid grid-cols-1 md:grid-cols-3 gap-6"
+              className="fade-float-in grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
               style={{ animationDelay: "180ms" }}
             >
               {highlights.map((item) => (
                 <div
                   key={item.num}
-                  className="rounded-2xl border-[1.8px] border-[#0b0c0b]/18 bg-[#deded9]/55 p-6 sm:p-7 flex flex-col justify-between hover:border-[#0b0c0b]/60 transition-colors duration-300"
+                  className="rounded-2xl border-[1.8px] border-[#0b0c0b]/20 bg-[#deded9]/55 p-6 sm:p-7 flex flex-col justify-between hover:border-[#0b0c0b]/60 transition-colors duration-300"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
@@ -265,6 +417,77 @@
                 </div>
               ))}
             </section>
+
+            {/* Tools & Technologies Section (Anton Title, No Dot) */}
+            <section
+              className="fade-float-in mb-8"
+              style={{ animationDelay: "240ms" }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <h2 className="font-anton text-4xl sm:text-5xl md:text-[52px] uppercase tracking-tight leading-none text-[#0b0c0b]">
+                  TOOLS &amp; TECHNOLOGIES
+                </h2>
+
+                <div className="inline-flex items-center bg-[#deded9] border-[1.8px] border-[#0b0c0b]/30 rounded-full p-1 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("marquee")}
+                    className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-300 ${viewMode === "marquee"
+                      ? "bg-[#0b0c0b] text-[#e3e3df] shadow-sm"
+                      : "text-[#0b0c0b]/70 hover:text-[#0b0c0b]"
+                      }`}
+                  >
+                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+                    </svg>
+                    <span>Flow</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("grid")}
+                    className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-300 ${viewMode === "grid"
+                      ? "bg-[#0b0c0b] text-[#e3e3df] shadow-sm"
+                      : "text-[#0b0c0b]/70 hover:text-[#0b0c0b]"
+                      }`}
+                  >
+                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" />
+                    </svg>
+                    <span>Grid</span>
+                  </button>
+                </div>
+              </div>
+
+              {viewMode === "marquee" ? (
+                <div className="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden mask-gradient-full py-3 space-y-4">
+                  <div className="animate-marquee-left">
+                    {row1.concat(row1).concat(row1).map((item, idx) => (
+                      <FlowToolCard key={`r1-${idx}`} item={item} />
+                    ))}
+                  </div>
+
+                  <div className="animate-marquee-right">
+                    {row2.concat(row2).concat(row2).map((item, idx) => (
+                      <FlowToolCard key={`r2-${idx}`} item={item} />
+                    ))}
+                  </div>
+
+                  <div className="animate-marquee-left-fast">
+                    {row3.concat(row3).concat(row3).map((item, idx) => (
+                      <FlowToolCard key={`r3-${idx}`} item={item} />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="w-full rounded-3xl border-t border-l border-[#0b0c0b]/20 bg-[#deded9]/40 overflow-hidden shadow-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                    {tools.map((item, idx) => (
+                      <BlueprintToolItem key={`grid-${idx}`} item={item} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
           </main>
 
           {/* Footer */}
@@ -279,4 +502,5 @@
     ReactDOM.createRoot(document.getElementById("root")).render(<AboutPage />);
   </script>
 </body>
+
 </html>

@@ -123,9 +123,8 @@ function ProjectsCustomCursor({ cursorMode }) {
           transition:
             "width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, color 0.2s ease, border-color 0.24s ease, opacity 0.2s ease"
         }}
-        className={`-translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center text-center px-2.5 select-none ${
-          visible ? "opacity-100" : "opacity-0"
-        }`}
+        className={`-translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center text-center px-2.5 select-none ${visible ? "opacity-100" : "opacity-0"
+          }`}
       >
         {isView && (
           <span className="text-[14px] font-semibold tracking-tight leading-none text-white">
@@ -151,20 +150,18 @@ function ProjectSquareCard({ project, index, onCursorModeChange }) {
     <div
       onMouseEnter={() => onCursorModeChange(project.deployed ? "view" : "soon")}
       onMouseLeave={() => onCursorModeChange("dot")}
-      className={`project-cursor-zone relative w-full aspect-square rounded-xl overflow-hidden flex items-center justify-center ${
-        hasImage
-          ? "bg-[#d8d7d0]"
-          : "bg-[#dcdbd4] border border-[#0b0c0b]/10 p-[16%]"
-      }`}
+      className={`project-cursor-zone relative w-full aspect-square rounded-xl overflow-hidden flex items-center justify-center ${hasImage
+        ? "bg-[#d8d7d0]"
+        : "bg-[#dcdbd4] border border-[#0b0c0b]/10 p-[16%]"
+        }`}
     >
       <img
         src={imgSrc}
         alt={project.gridTitle}
         loading="lazy"
         decoding="async"
-        className={`w-full h-full transition-transform duration-500 ease-out group-hover/gcard:scale-[1.03] ${
-          hasImage ? "object-cover" : "object-contain"
-        }`}
+        className={`w-full h-full transition-transform duration-500 ease-out group-hover/gcard:scale-[1.03] ${hasImage ? "object-cover" : "object-contain"
+          }`}
       />
     </div>
   );
@@ -172,7 +169,7 @@ function ProjectSquareCard({ project, index, onCursorModeChange }) {
   return (
     <article
       className="v2-stagger-item group/gcard flex flex-col"
-      style={{ animationDelay: `${index * 70}ms` }}
+      style={{ animationDelay: `${80 + index * 75}ms` }}
     >
       {project.deployed && project.link ? (
         <a
@@ -194,92 +191,22 @@ function ProjectSquareCard({ project, index, onCursorModeChange }) {
         </div>
       )}
 
-      <h2 className="mt-4 text-lg sm:text-xl md:text-[22px] font-medium tracking-tight text-[#0b0c0b]">
+      <h2 className="mt-5 text-[22px] sm:text-[26px] md:text-[28px] font-normal tracking-[-0.022em] text-[#0b0c0b]">
         {project.gridTitle}
       </h2>
-      <div className="my-2.5 h-px w-full bg-[#0b0c0b]/25" aria-hidden="true" />
-      <div className="flex items-center justify-between text-xs sm:text-[13px] text-[#0b0c0b]/75">
-        <span>{project.projectType}</span>
+      <div className="my-3.5 h-px w-full bg-[#0b0c0b]/15" aria-hidden="true" />
+      <div className="flex items-center justify-between text-sm sm:text-[15px] font-normal text-[#262626]">
+        <span>{project.gridMeta}</span>
         <span>{project.year}</span>
       </div>
     </article>
   );
 }
 
-// 1. 跑马灯流动状态下的 Icon 卡片
-function FlowToolCard({ item }) {
-  return (
-    <div className="flex flex-col items-center justify-center rounded-2xl bg-[#deded9]/85 border-[1.8px] border-[#0b0c0b]/15 hover:border-[#0b0c0b] hover:bg-[#deded9] transition-all duration-300 shadow-sm shrink-0 w-28 h-28 mx-3 group">
-      <div className="w-10 h-10 flex items-center justify-center group-hover:scale-115 transition-transform duration-300">
-        {item.imgSrc ? (
-          <img
-            src={item.imgSrc}
-            alt={item.name}
-            className="max-w-full max-h-full object-contain"
-            onError={(e) => {
-              if (!e.target.dataset.triedPublic) {
-                e.target.dataset.triedPublic = "true";
-                e.target.src = "public/" + item.imgSrc;
-              }
-            }}
-          />
-        ) : (
-          <i className={`${item.icon} text-3xl sm:text-4xl`}></i>
-        )}
-      </div>
-      <span className="text-[11px] font-bold text-[#0b0c0b]/80 group-hover:text-[#0b0c0b] tracking-tight mt-2 text-center transition-colors">
-        {item.name}
-      </span>
-    </div>
-  );
-}
-
-// 2. Blueprint 极简线框网格系统
-function BlueprintToolItem({ item }) {
-  return (
-    <div className="relative group p-6 sm:p-8 flex items-center gap-5 border-b border-r border-[#0b0c0b]/15 hover:bg-[#0b0c0b]/[0.02] transition-colors">
-      {/* 4角十字靶心准星标绘（右下角） */}
-      <div className="absolute -bottom-2 -right-2 w-4 h-4 pointer-events-none text-[#0b0c0b]/30 z-10 flex items-center justify-center font-mono text-xs select-none">
-        +
-      </div>
-
-      {/* 极简圆角方形图标底座 */}
-      <div className="w-14 h-14 rounded-2xl bg-[#deded9] border-[1.8px] border-[#0b0c0b]/20 flex items-center justify-center shrink-0 shadow-sm group-hover:border-[#0b0c0b] group-hover:scale-105 transition-all duration-300">
-        {item.imgSrc ? (
-          <img
-            src={item.imgSrc}
-            alt={item.name}
-            className="w-8 h-8 object-contain"
-            onError={(e) => {
-              if (!e.target.dataset.triedPublic) {
-                e.target.dataset.triedPublic = "true";
-                e.target.src = "public/" + item.imgSrc;
-              }
-            }}
-          />
-        ) : (
-          <i className={`${item.icon} text-3xl`}></i>
-        )}
-      </div>
-
-      {/* 软件标题 */}
-      <div>
-        <h4 className="text-base sm:text-lg font-bold text-[#0b0c0b] tracking-tight group-hover:translate-x-1 transition-transform duration-200">
-          {item.name}
-        </h4>
-        <span className="text-[11px] font-mono text-[#7C837A] tracking-wider uppercase">
-          Dev / Tool
-        </span>
-      </div>
-    </div>
-  );
-}
-
 function ProjectsPage() {
-  const [viewMode, setViewMode] = useState("marquee");
-  
-  // 顶部 Projects 筛选分类与 List / Grid 视图状态 + V2 自定义鼠标状态
+  // 顶部 Projects 筛选分类、最多 8 个展开控制与 List / Grid 视图状态 + V2 自定义鼠标状态
   const [activeTab, setActiveTab] = useState("all");
+  const [isTopProjectsExpanded, setIsTopProjectsExpanded] = useState(false);
   const [projectLayout, setProjectLayout] = useState("list"); // "list" | "grid"
   const [cursorMode, setCursorMode] = useState("dot"); // "dot" | "grow" | "view" | "soon"
 
@@ -303,14 +230,14 @@ function ProjectsPage() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [modalDisplayMode, setModalDisplayMode] = useState("single"); // "single" | "grid"
 
-  const tools = window.allTools || [];
   const allProjects = window.projectsList || [];
+  const ongoingList = window.ongoingProjects || [];
   const categories = window.projectCategories || [
-    { id: "all", label: "All" }
+    { id: "all", label: "All Works" }
   ];
   const designCollections = window.designCvCollections || [];
 
-  const DESIGN_INITIAL_COUNT = 8;
+  const DESIGN_INITIAL_COUNT = 5;
   const shouldShowMoreDesigns = designCollections.length > DESIGN_INITIAL_COUNT;
   const displayedCollections = shouldShowMoreDesigns && !isDesignExpanded
     ? designCollections.slice(0, DESIGN_INITIAL_COUNT)
@@ -319,7 +246,8 @@ function ProjectsPage() {
   const openCollectionModal = (collection) => {
     setActiveCollection(collection);
     setActiveSlideIndex(0);
-    setModalDisplayMode("single");
+    // 多图合集默认先展示 Grid view，用户点击想看的图片再切到 Single view；单文件（如单个 PDF）直接打开预览
+    setModalDisplayMode(collection.items.length > 1 ? "grid" : "single");
   };
 
   const closeCollectionModal = () => {
@@ -347,16 +275,15 @@ function ProjectsPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeCollection, modalDisplayMode]);
 
-  // 1. 按 Category 筛选顶部项目列表
+  // 1. 按 Category 筛选顶部项目列表，最多默认展示 8 个，超出才出现 View More
+  const PROJECTS_MAX_INITIAL = 8;
   const filteredProjects = activeTab === "all"
     ? allProjects
     : allProjects.filter((p) => p.type === activeTab);
-
-  // 跑马灯 3 行切分
-  const perRowCount = Math.ceil(tools.length / 3);
-  const row1 = tools.slice(0, perRowCount);
-  const row2 = tools.slice(perRowCount, perRowCount * 2);
-  const row3 = tools.slice(perRowCount * 2);
+  const shouldShowMoreTopProjects = filteredProjects.length > PROJECTS_MAX_INITIAL;
+  const displayedTopProjects = shouldShowMoreTopProjects && !isTopProjectsExpanded
+    ? filteredProjects.slice(0, PROJECTS_MAX_INITIAL)
+    : filteredProjects;
 
   return (
     <div className="relative w-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
@@ -366,20 +293,27 @@ function ProjectsPage() {
       {/* 全站共享毛玻璃悬浮菜单 */}
       {window.TopBar ? <window.TopBar /> : null}
 
-      {/* 主页面内容 */}
-      <main className="w-full flex-1 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-24 md:pt-28 pb-10 md:pb-14">
-        
-        {/* 页面主标题 */}
-        <div className="wipe-mask mb-8 md:mb-10">
-          <h1 className="wipe-title font-anton text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-none text-[#0b0c0b]">
-            PROJECTS
-          </h1>
+      {/* 主页面内容：整体往外扩 (max-w-[1400px])，Tab filter 仍保持原本 1220px 宽度位置 */}
+      <main className="w-full flex-1 max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-12 pt-28 sm:pt-32 md:pt-36 pb-10 md:pb-14">
+        {/* 顶部居中 Hero 标题区 */}
+        <div className="md:px-12 lg:px-16 text-center mb-12 sm:mb-16 md:mb-20">
+          <div className="wipe-mask">
+            <h1 className="wipe-title font-anton text-6xl sm:text-7xl md:text-8xl lg:text-[98px] tracking-tight uppercase leading-none text-[#0b0c0b]">
+              PROJECTS
+            </h1>
+          </div>
+          <p
+            className="fade-float-in mt-3 sm:mt-3.5 font-sans text-sm sm:text-base md:text-[17px] font-medium tracking-[-0.01em] text-[#0b0c0b]/70"
+            style={{ animationDelay: "110ms" }}
+          >
+            Work I’ve completed
+          </p>
         </div>
 
-        {/* PART 1：Projects 区域（分类按钮 + List / Grid 切换） */}
-        <section className="fade-float-in mb-24">
-          {/* 顶部筛选栏 + 右侧 List/Grid 视图切换器（深灰主题色） */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
+        {/* PART 1：Projects 区域 */}
+        <section className="fade-float-in mb-24 md:mb-28">
+          {/* 顶部筛选栏 + 右侧 List/Grid 视图切换器 */}
+          <div className="w-full max-w-[1124px] mx-auto md:px-12 lg:px-16 flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
             {/* 左侧分类按钮组 */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3" role="tablist" aria-label="Filter projects">
               {categories.map((cat, idx) => {
@@ -393,13 +327,13 @@ function ProjectsPage() {
                     onClick={() => {
                       setCursorMode("dot");
                       setActiveTab(cat.id);
+                      setIsTopProjectsExpanded(false);
                     }}
                     style={{ animationDelay: `${120 + idx * 55}ms` }}
-                    className={`v2-stagger-item h-[44px] sm:h-[48px] px-5 sm:px-6 min-w-[132px] sm:min-w-[148px] rounded-[8px] text-xs sm:text-[13px] tracking-tight transition-all duration-200 ${
-                      isActive
-                        ? "bg-[#2B2D2B] text-white border border-[#2B2D2B] font-semibold shadow-sm"
-                        : "bg-transparent border border-[#0b0c0b]/35 text-[#0b0c0b] font-medium hover:border-[#0b0c0b] hover:-translate-y-0.5"
-                    }`}
+                    className={`v2-stagger-item h-[46px] sm:h-[52px] px-5 sm:px-6 min-w-[136px] sm:min-w-[156px] rounded-[14px] text-xs sm:text-[14px] tracking-[-0.01em] transition-all duration-200 ${isActive
+                      ? "bg-[#2B2D2B] text-white border border-[#2B2D2B] font-semibold shadow-sm"
+                      : "bg-transparent border border-[#0b0c0b]/30 text-[#0b0c0b] font-medium hover:border-[#0b0c0b] hover:-translate-y-0.5"
+                      }`}
                   >
                     {cat.label}
                   </button>
@@ -407,8 +341,8 @@ function ProjectsPage() {
               })}
             </div>
 
-            {/* 右侧 List / Grid 视图切换按钮（统一深灰高亮，不使用橙色） */}
-            <div className="hidden md:inline-flex items-center gap-2.5" role="group" aria-label="Switch project layout">
+            {/* 右侧 List / Grid 视图切换按钮（圆角 14px 与 Top Menu 保持一致） */}
+            <div className="hidden md:inline-flex items-center gap-3" role="group" aria-label="Switch project layout">
               <button
                 type="button"
                 onClick={() => {
@@ -419,13 +353,12 @@ function ProjectsPage() {
                 aria-label="List view"
                 title="List view"
                 style={{ animationDelay: "340ms" }}
-                className={`v2-stagger-item w-[46px] h-[46px] rounded-[8px] border flex items-center justify-center transition-all duration-200 ${
-                  projectLayout === "list"
-                    ? "bg-[#2B2D2B] border-[#2B2D2B] text-white shadow-sm"
-                    : "bg-transparent border-[#0b0c0b]/35 text-[#0b0c0b] hover:border-[#0b0c0b] hover:-translate-y-0.5"
-                }`}
+                className={`v2-stagger-item w-[50px] h-[50px] rounded-[14px] border flex items-center justify-center transition-all duration-200 ${projectLayout === "list"
+                  ? "bg-[#2B2D2B] border-[#2B2D2B] text-white shadow-sm"
+                  : "bg-transparent border-[#0b0c0b]/30 text-[#0b0c0b] hover:border-[#0b0c0b] hover:-translate-y-0.5"
+                  }`}
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
                   <line x1="4" y1="7" x2="20" y2="7" />
                   <line x1="4" y1="12" x2="20" y2="12" />
                   <line x1="4" y1="17" x2="20" y2="17" />
@@ -442,13 +375,12 @@ function ProjectsPage() {
                 aria-label="Grid view"
                 title="Grid view"
                 style={{ animationDelay: "400ms" }}
-                className={`v2-stagger-item w-[46px] h-[46px] rounded-[8px] border flex items-center justify-center transition-all duration-200 ${
-                  projectLayout === "grid"
-                    ? "bg-[#2B2D2B] border-[#2B2D2B] text-white shadow-sm"
-                    : "bg-transparent border-[#0b0c0b]/35 text-[#0b0c0b] hover:border-[#0b0c0b] hover:-translate-y-0.5"
-                }`}
+                className={`v2-stagger-item w-[50px] h-[50px] rounded-[14px] border flex items-center justify-center transition-all duration-200 ${projectLayout === "grid"
+                  ? "bg-[#2B2D2B] border-[#2B2D2B] text-white shadow-sm"
+                  : "bg-transparent border-[#0b0c0b]/30 text-[#0b0c0b] hover:border-[#0b0c0b] hover:-translate-y-0.5"
+                  }`}
               >
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.2" />
                   <rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.2" />
                   <rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.2" />
@@ -458,44 +390,50 @@ function ProjectsPage() {
             </div>
           </div>
 
-          {/* 1. LIST VIEW（表头：Client | Project Type | Year） */}
+          {/* 1. V2 ARCHITECTURAL LIST VIEW：CLIENT | PROJECT TYPE | YEAR，第二/三列向右移，表头与第一行同样带入场动画 */}
           {projectLayout === "list" && (
             <div key={`list-${activeTab}`} className="hidden md:block w-full">
-              <div className="grid grid-cols-12 items-center px-4 pb-3.5 border-b border-[#0b0c0b]/35 text-xs sm:text-[13px] font-bold text-[#0b0c0b]">
-                <div className="col-span-4 text-center">Client</div>
-                <div className="col-span-3 text-center">Project Type</div>
-                <div className="col-span-2 text-center">Year</div>
-                <div className="col-span-3" aria-hidden="true"></div>
+              {/* 表头行（带 v2-stagger-item 入场动画） */}
+              <div
+                style={{
+                  gridTemplateColumns: "1.95fr 1.3fr 0.55fr 0.85fr",
+                  animationDelay: "60ms"
+                }}
+                className="v2-stagger-item grid items-center md:px-12 lg:px-16 pb-5 border-b border-[#0b0c0b]/15 text-[12px] font-medium uppercase tracking-[0.06em] text-[#75746E] text-left"
+              >
+                <div>CLIENT</div>
+                <div>PROJECT TYPE</div>
+                <div>YEAR</div>
+                <div aria-hidden="true"></div>
               </div>
 
               <div className="flex flex-col">
-                {filteredProjects.map((project, idx) => {
+                {displayedTopProjects.map((project, idx) => {
                   const hasImage = Boolean(project.bgImage);
                   const imgSrc = hasImage ? project.bgImage : COMING_SOON_SQUARE_IMG;
 
                   const rowCells = (
                     <React.Fragment>
-                      <div className="col-span-4 text-center px-2 transition-transform duration-300 ease-out group-hover/prow:-translate-x-1.5">
-                        <span className="block font-bold text-sm lg:text-[15px] text-[#0b0c0b] leading-snug">
-                          {project.clientName}
-                        </span>
-                        {project.projectSubName && (
-                          <span className="block text-[11.5px] font-medium text-[#0b0c0b]/60 mt-0.5">
-                            {project.projectSubName}
-                          </span>
-                        )}
+                      {/* 第一列：CLIENT（大号纤细 Unbold 左对齐，Hover 向左轻移 8px） */}
+                      <div className="pr-6 text-left text-[22px] lg:text-[29px] xl:text-[32px] font-normal tracking-[-0.025em] leading-[1.2] text-[#0b0c0b] transition-transform duration-300 ease-out group-hover/prow:-translate-x-2">
+                        {project.listClient}
                       </div>
-                      <div className="col-span-3 text-center font-bold text-sm lg:text-[15px] text-[#0b0c0b] px-2 leading-snug transition-opacity duration-300 group-hover/prow:opacity-75">
-                        {project.projectType}
+
+                      {/* 第二列：PROJECT TYPE（按红框位置向右推移，常规字重左对齐） */}
+                      <div className="pr-5 text-left text-[15.5px] lg:text-[18px] font-normal text-[#0b0c0b] leading-snug transition-opacity duration-300 group-hover/prow:opacity-70">
+                        {project.listProjectType}
                       </div>
-                      <div className="col-span-2 text-center font-bold text-sm lg:text-[15px] text-[#0b0c0b] transition-opacity duration-300 group-hover/prow:opacity-75">
+
+                      {/* 第三列：YEAR（按红框位置向右推移，常规字重左对齐） */}
+                      <div className="pr-4 text-left text-[15.5px] lg:text-[18px] font-normal text-[#0b0c0b] transition-opacity duration-300 group-hover/prow:opacity-70">
                         {project.year}
                       </div>
-                      <div className="col-span-3 flex items-center justify-end pr-1">
+
+                      {/* 第四列：右侧悬浮预览缩略图 */}
+                      <div className="flex items-center justify-end">
                         <div
-                          className={`relative w-[195px] lg:w-[230px] h-[82px] lg:h-[94px] rounded-md overflow-hidden flex items-center justify-center opacity-0 scale-95 group-hover/prow:opacity-100 group-hover/prow:scale-100 transition-all duration-300 shadow-sm ${
-                            hasImage ? "bg-[#d8d7d0]" : "bg-[#dcdbd4] p-2.5"
-                          }`}
+                          className={`relative w-[175px] lg:w-[215px] h-[84px] lg:h-[102px] rounded-md overflow-hidden flex items-center justify-center opacity-0 scale-95 group-hover/prow:opacity-100 group-hover/prow:scale-100 transition-all duration-300 shadow-sm ${hasImage ? "bg-[#d8d7d0]" : "bg-[#dcdbd4] p-2.5"
+                            }`}
                         >
                           <img
                             src={imgSrc}
@@ -509,7 +447,10 @@ function ProjectsPage() {
                     </React.Fragment>
                   );
 
-                  const rowStyle = { animationDelay: `${idx * 60}ms` };
+                  const rowStyle = {
+                    gridTemplateColumns: "1.95fr 1.3fr 0.55fr 0.85fr",
+                    animationDelay: `${125 + idx * 65}ms`
+                  };
 
                   if (project.deployed && project.link) {
                     return (
@@ -521,7 +462,7 @@ function ProjectsPage() {
                         style={rowStyle}
                         onMouseEnter={() => setCursorMode("view")}
                         onMouseLeave={() => setCursorMode("dot")}
-                        className="v2-stagger-item project-cursor-zone group/prow grid grid-cols-12 items-center min-h-[108px] lg:min-h-[118px] px-4 py-3 border-b border-[#0b0c0b]/25 hover:bg-[#d8d7d0]/85 transition-colors duration-200"
+                        className="v2-stagger-item project-cursor-zone group/prow grid items-center min-h-[128px] lg:min-h-[146px] md:px-12 lg:px-16 py-5 border-b border-[#0b0c0b]/15 hover:bg-[#dad9d2]/75 transition-colors duration-200"
                       >
                         {rowCells}
                       </a>
@@ -536,7 +477,7 @@ function ProjectsPage() {
                       onMouseEnter={() => setCursorMode("soon")}
                       onMouseLeave={() => setCursorMode("dot")}
                       aria-label={`${project.gridTitle} — Deploying Soon`}
-                      className="v2-stagger-item project-cursor-zone group/prow grid grid-cols-12 items-center min-h-[108px] lg:min-h-[118px] px-4 py-3 border-b border-[#0b0c0b]/25 hover:bg-[#d8d7d0]/85 transition-colors duration-200 cursor-default"
+                      className="v2-stagger-item project-cursor-zone group/prow grid items-center min-h-[128px] lg:min-h-[146px] md:px-12 lg:px-16 py-5 border-b border-[#0b0c0b]/15 hover:bg-[#dad9d2]/75 transition-colors duration-200 cursor-default"
                     >
                       {rowCells}
                     </div>
@@ -546,14 +487,13 @@ function ProjectsPage() {
             </div>
           )}
 
-          {/* 2. GRID VIEW（桌面端选中 grid 时展示；手机端始终以单列正方形卡片展示） */}
+          {/* 2. GRID VIEW（内缩与上方筛选栏左右边界严格对齐） */}
           <div
             key={`grid-${activeTab}-${projectLayout}`}
-            className={`${
-              projectLayout === "grid" ? "grid" : "grid md:hidden"
-            } grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-12`}
+            className={`${projectLayout === "grid" ? "grid" : "grid md:hidden"
+              } md:px-12 lg:px-16 grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-12 gap-y-12`}
           >
-            {filteredProjects.map((project, idx) => (
+            {displayedTopProjects.map((project, idx) => (
               <ProjectSquareCard
                 key={project.id}
                 project={project}
@@ -562,208 +502,23 @@ function ProjectsPage() {
               />
             ))}
           </div>
-        </section>
 
-        {/* PART 2：Design CV 视觉与平面设计合集卡片区域（一卡多图，无顶部 Tab Filter） */}
-        <section id="design-cv" className="fade-float-in mb-24">
-          {/* 标题栏 */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-[#0b0c0b]"></span>
-              <h2 className="font-anton text-2xl sm:text-3xl uppercase tracking-wider text-[#0b0c0b]">
-                Design CV
-              </h2>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0b0c0b]/10 text-[#0b0c0b] text-xs font-bold">
-                {designCollections.length} Collections
-              </span>
-            </div>
-            <p className="font-teachers text-xs sm:text-sm text-[#0b0c0b]/70">
-              Click any collection card to browse all designs inside.
-            </p>
-          </div>
-
-          {/* Design CV 合集卡片网格 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {displayedCollections.map((col) => {
-              const cover = col.coverItem;
-              const imageSlides = col.items.filter((it) => it.mediaType === "image");
-              const fanSlides = imageSlides.slice(0, 3);
-
-              return (
-                <div
-                  key={col.id}
-                  onClick={() => openCollectionModal(col)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openCollectionModal(col);
-                    }
-                  }}
-                  className="group relative cursor-pointer rounded-2xl border-[1.8px] border-[#0b0c0b]/30 hover:border-[#0b0c0b] bg-[#F8F8F5] overflow-hidden flex flex-col justify-between shadow-[0_10px_26px_-10px_rgba(11,12,11,0.14)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_22px_40px_-12px_rgba(11,12,11,0.26)]"
-                >
-                  {/* 封面预览画布：多图自动呈现 2~3 张扇形叠卡，Hover 时扇形展开 */}
-                  <div
-                    className="relative w-full aspect-[4/3] flex items-center justify-center p-4 overflow-hidden border-b border-[#0b0c0b]/15"
-                    style={{
-                      backgroundColor: "#ECECE6",
-                      backgroundImage:
-                        "radial-gradient(rgba(11, 12, 11, 0.16) 0.85px, transparent 0.85px)",
-                      backgroundSize: "14px 14px"
-                    }}
-                  >
-                    {fanSlides.length >= 3 ? (
-                      <div className="relative w-full h-full flex items-center justify-center">
-                        {/* 左后方扇叶 (第 2 张图) */}
-                        <div className="absolute z-10 w-[56%] h-[78%] flex items-center justify-center transition-all duration-500 ease-out -translate-x-8 translate-y-2 -rotate-[11deg] scale-[0.88] group-hover:-translate-x-12 group-hover:translate-y-1.5 group-hover:-rotate-[17deg] group-hover:scale-[0.9]">
-                          <img
-                            src={fanSlides[1].src}
-                            alt={fanSlides[1].title}
-                            loading="lazy"
-                            decoding="async"
-                            className="max-w-full max-h-full object-contain rounded-md bg-white p-1 shadow-[0_8px_18px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
-                          />
-                        </div>
-
-                        {/* 右后方扇叶 (第 3 张图) */}
-                        <div className="absolute z-20 w-[56%] h-[78%] flex items-center justify-center transition-all duration-500 ease-out translate-x-8 translate-y-2 rotate-[11deg] scale-[0.88] group-hover:translate-x-12 group-hover:translate-y-1.5 group-hover:rotate-[17deg] group-hover:scale-[0.9]">
-                          <img
-                            src={fanSlides[2].src}
-                            alt={fanSlides[2].title}
-                            loading="lazy"
-                            decoding="async"
-                            className="max-w-full max-h-full object-contain rounded-md bg-white p-1 shadow-[0_8px_18px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
-                          />
-                        </div>
-
-                        {/* 正中央主封面 (第 1 张图) */}
-                        <div className="relative z-30 w-[64%] h-[86%] flex items-center justify-center transition-all duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.05]">
-                          <img
-                            src={fanSlides[0].src}
-                            alt={col.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="max-w-full max-h-full object-contain rounded-md bg-white p-1 shadow-[0_12px_26px_rgba(0,0,0,0.24)] ring-1 ring-black/15"
-                          />
-                        </div>
-                      </div>
-                    ) : fanSlides.length === 2 ? (
-                      <div className="relative w-full h-full flex items-center justify-center">
-                        {/* 后方叠卡 (第 2 张图) */}
-                        <div className="absolute z-10 w-[60%] h-[82%] flex items-center justify-center transition-all duration-500 ease-out -translate-x-5 translate-y-1.5 -rotate-[9deg] scale-[0.92] group-hover:-translate-x-8 group-hover:-rotate-[14deg]">
-                          <img
-                            src={fanSlides[1].src}
-                            alt={fanSlides[1].title}
-                            loading="lazy"
-                            decoding="async"
-                            className="max-w-full max-h-full object-contain rounded-md bg-white p-1 shadow-[0_8px_18px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
-                          />
-                        </div>
-
-                        {/* 前方主卡 (第 1 张图) */}
-                        <div className="relative z-20 w-[64%] h-[86%] flex items-center justify-center transition-all duration-500 ease-out translate-x-3 rotate-[3deg] group-hover:translate-x-5 group-hover:rotate-[5deg] group-hover:scale-[1.04]">
-                          <img
-                            src={fanSlides[0].src}
-                            alt={col.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="max-w-full max-h-full object-contain rounded-md bg-white p-1 shadow-[0_12px_26px_rgba(0,0,0,0.24)] ring-1 ring-black/15"
-                          />
-                        </div>
-                      </div>
-                    ) : (
-                      /* 单文件卡片（如单个横幅或单个 UI/UX PDF 原型） */
-                      <React.Fragment>
-                        {cover && cover.mediaType === "image" && (
-                          <img
-                            src={cover.src}
-                            alt={col.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="max-w-full max-h-full object-contain rounded-md bg-white p-1 shadow-md ring-1 ring-black/10 transition-transform duration-500 ease-out group-hover:scale-105"
-                          />
-                        )}
-
-                        {cover && cover.mediaType === "video" && (
-                          <video
-                            src={cover.src}
-                            muted
-                            loop
-                            playsInline
-                            preload="metadata"
-                            className="max-w-full max-h-full object-contain rounded-lg shadow-sm"
-                          />
-                        )}
-
-                        {cover && cover.mediaType === "pdf" && (
-                          <div className="w-full h-full rounded-xl bg-[#141614] text-[#e3e3df] flex flex-col items-center justify-center p-5 text-center gap-2.5 shadow-inner">
-                            <svg className="w-10 h-10 text-[#e3e3df]/90 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                              <polyline points="14 2 14 8 20 8"></polyline>
-                              <line x1="16" y1="13" x2="8" y2="13"></line>
-                              <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                            <span className="text-[11px] font-bold uppercase tracking-widest text-white/80">
-                              Click to Preview PDF
-                            </span>
-                          </div>
-                        )}
-                      </React.Fragment>
-                    )}
-
-                    {/* 右上角收录张数角标 */}
-                    <span className="absolute top-2.5 right-2.5 z-40 px-2.5 py-1 rounded-full bg-[#0b0c0b]/90 text-[#F8F8F5] text-[10px] font-bold tracking-wide inline-flex items-center gap-1.5 shadow-md">
-                      <svg className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                        <polyline points="2 17 12 22 22 17"></polyline>
-                        <polyline points="2 12 12 17 22 12"></polyline>
-                      </svg>
-                      <span>
-                        {col.count} {col.count === 1 ? (cover && cover.mediaType === "pdf" ? "PDF" : "Design") : "Designs"}
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* 底部纯白高对比信息栏：保留 Category 标签 + 合集卡标题 */}
-                  <div className="p-4 flex items-center justify-between gap-3 bg-[#FFFFFF]">
-                    <div className="min-w-0">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6D736B] truncate mb-0.5">
-                        {col.category}
-                      </span>
-                      <h3 className="text-sm sm:text-[15px] font-bold text-[#0b0c0b] leading-snug line-clamp-2" title={col.title}>
-                        {col.title}
-                      </h3>
-                    </div>
-
-                    <span className="w-8 h-8 rounded-full border border-[#0b0c0b]/25 bg-[#F4F4F0] flex items-center justify-center shrink-0 text-[#0b0c0b] group-hover:bg-[#0b0c0b] group-hover:text-[#FFFFFF] group-hover:border-[#0b0c0b] transition-colors">
-                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* 展开 / 收起更多合集按钮 */}
-          {shouldShowMoreDesigns && (
+          {/* 顶部 Projects 超过 8 个时才显示 View More 按钮 */}
+          {shouldShowMoreTopProjects && (
             <div className="flex justify-center mt-12">
               <button
-                onClick={() => setIsDesignExpanded(!isDesignExpanded)}
+                type="button"
+                onClick={() => setIsTopProjectsExpanded(!isTopProjectsExpanded)}
                 className="px-8 py-3 rounded-full border-[1.8px] border-[#0b0c0b] bg-transparent text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] text-xs font-bold uppercase tracking-wider transition-all duration-300 inline-flex items-center gap-2 group shadow-sm active:scale-95"
               >
                 <span>
-                  {isDesignExpanded
-                    ? "Show Less Collections"
-                    : `View More Collections (${designCollections.length - DESIGN_INITIAL_COUNT} More)`}
+                  {isTopProjectsExpanded
+                    ? "Show Less"
+                    : `View More (${filteredProjects.length - PROJECTS_MAX_INITIAL} More)`}
                 </span>
                 <svg
-                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    isDesignExpanded ? "rotate-180" : "group-hover:translate-y-0.5"
-                  }`}
+                  className={`w-3.5 h-3.5 transition-transform duration-300 ${isTopProjectsExpanded ? "rotate-180" : "group-hover:translate-y-0.5"
+                    }`}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -778,82 +533,246 @@ function ProjectsPage() {
           )}
         </section>
 
-        {/* PART 3：Tools & Technologies 区域 */}
-        <section className="fade-float-in mb-12">
-          
-          {/* 标题栏与 Switch 开关 */}
-          <div className="flex items-center justify-between gap-4 mb-8">
-            <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-[#0b0c0b]"></span>
-              {/* 大号字体 */}
-              <h2 className="font-anton text-2xl sm:text-3xl uppercase tracking-wider text-[#0b0c0b]">
-                Tools & Technologies
+        {/* 下方区域统一与上方内缩左右边界对齐 */}
+        <div className="md:px-12 lg:px-16">
+
+          {/* PART 2：Work in progress right now.（标题用回原本的无衬线粗体，不用 Anton） */}
+          {ongoingList.length > 0 && (
+            <section id="work-ongoing" className="fade-float-in mb-24 md:mb-28">
+              <h2 className="font-sans text-2xl sm:text-3xl md:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-[#0b0c0b] mb-8 md:mb-10">
+                Work in progress
+                <br />
+                right now.
               </h2>
-            </div>
 
-            <div className="inline-flex items-center bg-[#deded9] border-[1.8px] border-[#0b0c0b]/30 rounded-full p-1 shadow-sm">
-              <button
-                onClick={() => setViewMode("marquee")}
-                className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-300 ${
-                  viewMode === "marquee"
-                    ? "bg-[#0b0c0b] text-[#e3e3df] shadow-sm"
-                    : "text-[#0b0c0b]/70 hover:text-[#0b0c0b]"
-                }`}
-              >
-                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
-                </svg>
-                <span>Flow</span>
-              </button>
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-300 ${
-                  viewMode === "grid"
-                    ? "bg-[#0b0c0b] text-[#e3e3df] shadow-sm"
-                    : "text-[#0b0c0b]/70 hover:text-[#0b0c0b]"
-                }`}
-              >
-                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/>
-                </svg>
-                <span>Grid</span>
-              </button>
-            </div>
-          </div>
+              <div className="flex flex-col">
+                {ongoingList.map((item) => (
+                  <div
+                    key={item.id}
+                    className="grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 py-7 lg:py-9 border-b border-[#0b0c0b]/25"
+                  >
+                    <div className="md:col-span-3 text-[22px] lg:text-[28px] xl:text-[31px] font-normal tracking-[-0.024em] leading-snug text-[#0b0c0b]">
+                      {item.name}
+                    </div>
 
-          {/* 模式 A：Flow 三行跑马灯 */}
-          {viewMode === "marquee" ? (
-            <div className="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden mask-gradient-full py-3 space-y-4">
-              <div className="animate-marquee-left">
-                {row1.concat(row1).concat(row1).map((item, idx) => (
-                  <FlowToolCard key={`r1-${idx}`} item={item} />
+                    <div className="md:col-span-3 text-[15.5px] lg:text-[18px] font-normal text-[#0b0c0b]/85">
+                      {item.projectType}
+                    </div>
+
+                    <div className="md:col-span-4 w-full max-w-[320px]">
+                      <div className="flex items-center justify-between text-xs sm:text-[13.5px] font-medium text-[#0b0c0b]/80 mb-2.5">
+                        <span>Progress</span>
+                        <span className="font-semibold text-[#0b0c0b]">{item.progress}%</span>
+                      </div>
+                      <div className="w-full h-[7px] rounded-full bg-[#B7C0B5] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#3E433E] transition-all duration-700 ease-out"
+                          style={{ width: `${item.progress}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-2 md:text-right text-[15.5px] lg:text-[18px] font-normal text-[#0b0c0b]/85 whitespace-nowrap">
+                      {item.eta}
+                    </div>
+                  </div>
                 ))}
               </div>
-
-              <div className="animate-marquee-right">
-                {row2.concat(row2).concat(row2).map((item, idx) => (
-                  <FlowToolCard key={`r2-${idx}`} item={item} />
-                ))}
-              </div>
-
-              <div className="animate-marquee-left-fast">
-                {row3.concat(row3).concat(row3).map((item, idx) => (
-                  <FlowToolCard key={`r3-${idx}`} item={item} />
-                ))}
-              </div>
-            </div>
-          ) : (
-            /* 模式 B：线框准星网格系统 (Blueprint Grid System) */
-            <div className="w-full rounded-3xl border-t border-l border-[#0b0c0b]/20 bg-[#deded9]/40 overflow-hidden shadow-sm">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                {tools.map((item, idx) => (
-                  <BlueprintToolItem key={`grid-${idx}`} item={item} />
-                ))}
-              </div>
-            </div>
+            </section>
           )}
-        </section>
 
+          {/* PART 3：Visual Design 横幅合集卡片区域（标题字体与 Work in progress 一致） */}
+          <section id="design-cv" className="fade-float-in mb-12">
+            {/* 标题行：左 VISUAL DESIGN (Anton) + 右提示语 */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 md:mb-10">
+              <h2 className="font-sans text-2xl sm:text-3xl md:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-[#0b0c0b]">
+                Visual Design
+              </h2>
+              <p className="font-sans text-xs sm:text-[13.5px] font-medium text-[#0b0c0b]/80">
+                Click any collection cards to browse design inside.
+              </p>
+            </div>
+
+            {/* 全宽横幅合集卡片堆栈 */}
+            <div className="flex flex-col gap-4 sm:gap-5">
+              {displayedCollections.map((col) => {
+                const cover = col.coverItem;
+                const visualSlides = col.items.filter(
+                  (it) => it.mediaType === "image" || Boolean(it.thumbSrc)
+                );
+                const fanSlides = visualSlides.slice(0, 3);
+                const theme = col.theme || {
+                  bg: "#A4B0A1",
+                  ink: "#141614",
+                  subInk: "rgba(20, 22, 20, 0.75)"
+                };
+                const getThumb = (slide) => slide.thumbSrc || slide.src;
+
+              return (
+              <div
+                key={col.id}
+                onClick={() => openCollectionModal(col)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openCollectionModal(col);
+                  }
+                }}
+                style={{ backgroundColor: theme.bg, color: theme.ink }}
+                className="group relative w-full rounded-[6px] p-4 sm:p-5 md:px-7 md:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-8 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_38px_-14px_rgba(11,12,11,0.3)]"
+              >
+                {/* 左侧无背板悬浮扇形作品区（去掉图片后面的浅色方框，直接悬浮在横幅底色上） */}
+                <div className="relative w-full sm:w-[235px] md:w-[270px] h-[142px] sm:h-[150px] shrink-0 flex items-center justify-center">
+                  {fanSlides.length >= 3 ? (
+                    <div className="relative w-full h-full flex items-center justify-center">
+                      {/* 左扇叶 */}
+                      <div className="absolute z-10 w-[56%] h-[82%] flex items-center justify-center transition-all duration-500 ease-out -translate-x-7 translate-y-1.5 -rotate-[10deg] scale-[0.88] group-hover:-translate-x-11 group-hover:translate-y-1 group-hover:-rotate-[16deg] group-hover:scale-[0.9]">
+                        <img
+                          src={getThumb(fanSlides[1])}
+                          alt={fanSlides[1].title}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-w-full max-h-full object-contain rounded-[4px] bg-white p-0.5 shadow-[0_8px_20px_rgba(0,0,0,0.28)] ring-1 ring-black/10"
+                        />
+                      </div>
+
+                      {/* 右扇叶 */}
+                      <div className="absolute z-20 w-[56%] h-[82%] flex items-center justify-center transition-all duration-500 ease-out translate-x-7 translate-y-1.5 rotate-[10deg] scale-[0.88] group-hover:translate-x-11 group-hover:translate-y-1 group-hover:rotate-[16deg] group-hover:scale-[0.9]">
+                        <img
+                          src={getThumb(fanSlides[2])}
+                          alt={fanSlides[2].title}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-w-full max-h-full object-contain rounded-[4px] bg-white p-0.5 shadow-[0_8px_20px_rgba(0,0,0,0.28)] ring-1 ring-black/10"
+                        />
+                      </div>
+
+                      {/* 中央主封面 */}
+                      <div className="relative z-30 w-[70%] h-[90%] flex items-center justify-center transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.05]">
+                        <img
+                          src={getThumb(fanSlides[0])}
+                          alt={col.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-w-full max-h-full object-contain rounded-[4px] bg-white p-0.5 shadow-[0_12px_28px_rgba(0,0,0,0.34)] ring-1 ring-black/15"
+                        />
+                      </div>
+                    </div>
+                  ) : fanSlides.length === 2 ? (
+                    <div className="relative w-full h-full flex items-center justify-center">
+                      <div className="absolute z-10 w-[62%] h-[84%] flex items-center justify-center transition-all duration-500 ease-out -translate-x-5 translate-y-1 -rotate-[9deg] scale-[0.92] group-hover:-translate-x-8 group-hover:-rotate-[14deg]">
+                        <img
+                          src={getThumb(fanSlides[1])}
+                          alt={fanSlides[1].title}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-w-full max-h-full object-contain rounded-[4px] bg-white p-0.5 shadow-[0_8px_20px_rgba(0,0,0,0.28)] ring-1 ring-black/10"
+                        />
+                      </div>
+
+                      <div className="relative z-20 w-[70%] h-[90%] flex items-center justify-center transition-all duration-500 ease-out translate-x-3 rotate-[3deg] group-hover:translate-x-5 group-hover:rotate-[5deg] group-hover:scale-[1.05]">
+                        <img
+                          src={getThumb(fanSlides[0])}
+                          alt={col.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-w-full max-h-full object-contain rounded-[4px] bg-white p-0.5 shadow-[0_12px_28px_rgba(0,0,0,0.34)] ring-1 ring-black/15"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    /* 单文件卡片（无后方背板，直接展示带立体投影的封面缩略图） */
+                    <div className="relative w-full h-full flex items-center justify-center">
+                      {cover && (cover.mediaType === "image" || cover.thumbSrc) ? (
+                        <img
+                          src={cover.thumbSrc || cover.src}
+                          alt={col.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-w-full max-h-full object-contain rounded-[5px] shadow-[0_12px_28px_rgba(0,0,0,0.32)] ring-1 ring-black/10 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        />
+                      ) : cover && cover.mediaType === "video" ? (
+                        <video
+                          src={cover.src}
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          className="max-w-full max-h-full object-contain rounded-[5px] shadow-[0_12px_28px_rgba(0,0,0,0.32)]"
+                        />
+                      ) : null}
+                    </div>
+                  )}
+                </div>
+
+                {/* 中间分类 + 项目标题 */}
+                <div className="flex-1 min-w-0 flex flex-col justify-center">
+                  <span
+                    style={{ color: theme.subInk }}
+                    className="text-xs sm:text-[14px] font-medium tracking-tight mb-1"
+                  >
+                    {col.category}
+                    {col.count > 1 ? ` · ${col.count} Designs` : ""}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-[27px] font-normal tracking-[-0.02em] leading-snug">
+                    {col.title}
+                  </h3>
+                </div>
+
+                {/* 右侧斜向右上角大箭头 */}
+                <div className="self-end sm:self-center shrink-0 pr-1">
+                  <svg
+                    aria-hidden="true"
+                    className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:-translate-y-1.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="6" y1="18" x2="18" y2="6" />
+                    <polyline points="8 6 18 6 18 16" />
+                  </svg>
+                </div>
+              </div>
+              );
+              })}
+            </div>
+
+            {/* 展开 / 收起更多合集按钮 */}
+            {shouldShowMoreDesigns && (
+              <div className="flex justify-center mt-10">
+                <button
+                  type="button"
+                  onClick={() => setIsDesignExpanded(!isDesignExpanded)}
+                  className="px-8 py-3 rounded-full border-[1.8px] border-[#0b0c0b] bg-transparent text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] text-xs font-bold uppercase tracking-wider transition-all duration-300 inline-flex items-center gap-2 group shadow-sm active:scale-95"
+                >
+                  <span>
+                    {isDesignExpanded
+                      ? "Show Less Collections"
+                      : `View More Collections (${designCollections.length - DESIGN_INITIAL_COUNT} More)`}
+                  </span>
+                  <svg
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${isDesignExpanded ? "rotate-180" : "group-hover:translate-y-0.5"
+                      }`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+            )}
+          </section>
+
+        </div>
       </main>
 
       {/* 底部版权 */}
@@ -892,11 +811,10 @@ function ProjectsPage() {
                   <button
                     type="button"
                     onClick={() => setModalDisplayMode("single")}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all duration-200 ${
-                      modalDisplayMode === "single"
-                        ? "bg-white text-[#0b0c0b] shadow-sm"
-                        : "text-white/75 hover:text-white"
-                    }`}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all duration-200 ${modalDisplayMode === "single"
+                      ? "bg-white text-[#0b0c0b] shadow-sm"
+                      : "text-white/75 hover:text-white"
+                      }`}
                     aria-label="Single view"
                   >
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -907,11 +825,10 @@ function ProjectsPage() {
                   <button
                     type="button"
                     onClick={() => setModalDisplayMode("grid")}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all duration-200 ${
-                      modalDisplayMode === "grid"
-                        ? "bg-white text-[#0b0c0b] shadow-sm"
-                        : "text-white/75 hover:text-white"
-                    }`}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all duration-200 ${modalDisplayMode === "grid"
+                      ? "bg-white text-[#0b0c0b] shadow-sm"
+                      : "text-white/75 hover:text-white"
+                      }`}
                     aria-label="Grid view"
                   >
                     <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -946,7 +863,7 @@ function ProjectsPage() {
                     e.stopPropagation();
                     setActiveSlideIndex(
                       (activeSlideIndex - 1 + activeCollection.items.length) %
-                        activeCollection.items.length
+                      activeCollection.items.length
                     );
                   }}
                   className="absolute left-1 sm:left-3 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white hover:text-[#0b0c0b] text-white flex items-center justify-center transition-colors shadow-lg"
@@ -1009,10 +926,10 @@ function ProjectsPage() {
               )}
             </div>
           ) : (
-            /* 无外框极简 Grid 视图：只展示图片本身，正下方只保留简短数字 (1, 2, 3...) */
+            /* 无外框极简 Grid 视图（使用 dark-modal-scroll 替换原生白色滚动条） */
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex-1 w-full max-w-6xl mx-auto my-4 overflow-y-auto px-2"
+              className="dark-modal-scroll flex-1 w-full max-w-6xl mx-auto my-4 overflow-y-auto px-2"
             >
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 py-3">
                 {activeCollection.items.map((slide, sIdx) => {
@@ -1029,9 +946,9 @@ function ProjectsPage() {
                       title={slide.title}
                     >
                       <div className="w-full h-44 sm:h-52 flex items-center justify-center">
-                        {slide.mediaType === "image" && (
+                        {(slide.mediaType === "image" || slide.thumbSrc) && (
                           <img
-                            src={slide.src}
+                            src={slide.thumbSrc || slide.src}
                             alt={slide.title}
                             loading="lazy"
                             className="max-w-full max-h-full object-contain rounded-md shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out group-hover/tile:scale-105"
@@ -1046,7 +963,7 @@ function ProjectsPage() {
                             className="max-w-full max-h-full object-contain rounded-md shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out group-hover/tile:scale-105"
                           />
                         )}
-                        {slide.mediaType === "pdf" && (
+                        {slide.mediaType === "pdf" && !slide.thumbSrc && (
                           <div className="px-5 py-8 rounded-lg bg-white/10 text-white/85 text-xs font-bold uppercase tracking-wider">
                             PDF
                           </div>
@@ -1054,11 +971,10 @@ function ProjectsPage() {
                       </div>
 
                       <span
-                        className={`mt-2.5 text-xs font-bold tracking-wider transition-colors ${
-                          isCurrent
-                            ? "text-white underline underline-offset-4"
-                            : "text-white/55 group-hover/tile:text-white"
-                        }`}
+                        className={`mt-2.5 text-xs font-bold tracking-wider transition-colors ${isCurrent
+                          ? "text-white underline underline-offset-4"
+                          : "text-white/55 group-hover/tile:text-white"
+                          }`}
                       >
                         {sIdx + 1}
                       </span>

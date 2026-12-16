@@ -1,5 +1,5 @@
 // Projects/designCvData.js
-// Grouped Collection Cards for Design CV (each card holds all designs belonging to that project/series).
+// Grouped Collection Cards for Visual Design (custom order, custom themes, and custom lead fan slides).
 (function () {
   function encodeAssetPath(rawPath) {
     return rawPath.split("/").map(encodeURIComponent).join("/");
@@ -17,23 +17,66 @@
     return fileName.replace(/\.(png|jpe?g|webp|pdf|mp4)$/i, "");
   }
 
+  const PDF_THUMBNAILS = {
+    "Design_CV/Drinkle - High Fidelity Prototypes.pdf":
+      "Design_CV/Thumbnail for Drinkle PDF.png",
+    "Design_CV/Storyboard & UI Designs for Book Reservation System.pdf":
+      "Design_CV/Thumbnail for BRS PDF.png"
+  };
+
+  const THEMES = {
+    green: { bg: "#A4B0A1", ink: "#141614", subInk: "rgba(20, 22, 20, 0.75)" },
+    blue: { bg: "#354652", ink: "#F5F5F1", subInk: "rgba(245, 245, 241, 0.76)" },
+    terracotta: { bg: "#D59263", ink: "#141614", subInk: "rgba(20, 22, 20, 0.76)" },
+    stone: { bg: "rgb(200, 195, 183)", ink: "#141614", subInk: "rgba(20, 22, 20, 0.74)" },
+    charcoal: { bg: "#242A26", ink: "#F5F5F1", subInk: "rgba(245, 245, 241, 0.74)" }
+  };
+
   const rawCollections = [
+    // 1. Drinkle UIUX (Green Card)
     {
-      id: "merdeka-hike-2025",
-      category: "Event Branding",
-      title: "Merdeka Hike 2025",
+      id: "uiux-drinkle",
+      category: "UI/UX Prototype",
+      title: "Drinkle — High Fidelity Prototypes",
+      theme: THEMES.green,
       files: [
-        "Design_CV/Merdeka Hike 2025/MH25 Poster v1.png",
-        "Design_CV/Merdeka Hike 2025/MH25 Poster v2.png",
-        "Design_CV/Merdeka Hike 2025/MH25 Banner v1.png",
-        "Design_CV/Merdeka Hike 2025/MH25 Banner v2.png",
-        "Design_CV/Merdeka Hike 2025/Actual Banner on Merdeka Hike 2025 Event.jpeg"
+        "Design_CV/Drinkle - High Fidelity Prototypes.pdf"
       ]
     },
+    // 2. BRS UIUX
+    {
+      id: "uiux-book-reservation",
+      category: "UI/UX Design",
+      title: "Book Reservation Application — Storyboard & UI",
+      theme: THEMES.terracotta,
+      files: [
+        "Design_CV/Storyboard & UI Designs for Book Reservation System.pdf"
+      ]
+    },
+    // 3. 77 BP Fellowship 2026
+    {
+      id: "bp-fellowship-77",
+      category: "Event Collateral",
+      title: "77th World Baden-Powell Fellowship 2026",
+      theme: THEMES.charcoal,
+      files: [
+        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Taste of Malaysia.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Kuih Koci.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Onde - Onde.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Seri Muka.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Kuih Koci Recipe Card.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Onde-Onde Recipe Card v1.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Onde-Onde Recipe Card v2.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Seri Muka Recipe Card Rounded.png",
+        "Design_CV/77th World Baden-Powell Fellowship Event/Seri Muka Recipe Card Squared.png"
+      ]
+    },
+    // 4. National Rover Conference 2026
     {
       id: "nrc-2026",
       category: "Event Branding",
       title: "National Rover Conference (NRC) 2026",
+      theme: THEMES.blue,
       files: [
         "Design_CV/National Rover Conference (NRC) 2026/Banner Design 1.png",
         "Design_CV/National Rover Conference (NRC) 2026/Banner Design - Resize.png",
@@ -52,44 +95,118 @@
         "Design_CV/National Rover Conference (NRC) 2026/Last Page v6.png"
       ]
     },
+    // 5. Merdeka Hike 2025
     {
-      id: "bp-fellowship-77",
-      category: "Event Collateral",
-      title: "77th World Baden-Powell Fellowship",
+      id: "merdeka-hike-2025",
+      category: "Event Branding",
+      title: "Merdeka Hike 2025",
+      theme: THEMES.stone,
       files: [
-        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Taste of Malaysia.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Kuih Koci.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Onde - Onde.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Pamphlet - Seri Muka.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Kuih Koci Recipe Card.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Onde-Onde Recipe Card v1.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Onde-Onde Recipe Card v2.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Seri Muka Recipe Card Rounded.png",
-        "Design_CV/77th World Baden-Powell Fellowship Event/Seri Muka Recipe Card Squared.png"
+        "Design_CV/Merdeka Hike 2025/MH25 Poster v1.png",
+        "Design_CV/Merdeka Hike 2025/MH25 Poster v2.png",
+        "Design_CV/Merdeka Hike 2025/MH25 Banner v1.png",
+        "Design_CV/Merdeka Hike 2025/MH25 Banner v2.png",
+        "Design_CV/Merdeka Hike 2025/Actual Banner on Merdeka Hike 2025 Event.jpeg"
       ]
     },
+    // 6. World Day of Social Justice
     {
-      id: "rover-gathering",
-      category: "Event Poster",
-      title: "Rover Gathering",
+      id: "social-justice-day",
+      category: "Social Media",
+      title: "World Day of Social Justice",
+      theme: THEMES.charcoal,
       files: [
-        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v1.png",
-        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v2.png",
-        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v3.png",
-        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v4.png"
+        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 1.png",
+        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 2.png",
+        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 3.png",
+        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 4.png"
       ]
     },
+    // 7. International Women's Day
+    {
+      id: "social-womens-day",
+      category: "Social Media",
+      title: "International Women’s Day",
+      theme: THEMES.terracotta,
+      files: [
+        "Design_CV/Design Materials for Social Media/International Womens Day 1.png",
+        "Design_CV/Design Materials for Social Media/International Womens Day 2.png",
+        "Design_CV/Design Materials for Social Media/International Womens Day 3.png",
+        "Design_CV/Design Materials for Social Media/International Womens Day 4.png"
+      ]
+    },
+    // 8. Women Who Changed the World
+    {
+      id: "social-women-changed-world",
+      category: "Social Media",
+      title: "Women Who Changed the World",
+      theme: THEMES.green,
+      files: [
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World v1.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World v2.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 1.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 2.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 3.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 4.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 5.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 6.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 7.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 8.png",
+        "Design_CV/Design Materials for Social Media/Women Who Changed the World 9.png"
+      ]
+    },
+    // 9. Working Women in SPKK
+    {
+      id: "social-working-women-spkk",
+      category: "Social Media",
+      title: "Working Women in SPKK",
+      theme: THEMES.charcoal,
+      files: [
+        "Design_CV/Design Materials for Social Media/Working Women in SPKK 1.png",
+        "Design_CV/Design Materials for Social Media/Working Women in SPKK 2.png",
+        "Design_CV/Design Materials for Social Media/Working Women in SPKK 3.png",
+        "Design_CV/Design Materials for Social Media/Working Women in SPKK 4.png",
+        "Design_CV/Design Materials for Social Media/Working Women in SPKK 5.png"
+      ]
+    },
+    // 10. Penang Heritage Day (Blue Card)
+    {
+      id: "social-penang-heritage-day",
+      category: "Social Media",
+      title: "Penang Heritage Day",
+      theme: THEMES.blue,
+      files: [
+        "Design_CV/Design Materials for Social Media/Penang Heritage Day v1.png",
+        "Design_CV/Design Materials for Social Media/Penang Heritage Day v2.png",
+        "Design_CV/Design Materials for Social Media/Penang Heritage Day v3.png"
+      ]
+    },
+    // 11. International Volunteer Day (rgb(200, 195, 183))
+    {
+      id: "social-volunteer-day",
+      category: "Social Media",
+      title: "International Volunteer Day",
+      theme: THEMES.stone,
+      files: [
+        "Design_CV/Design Materials for Social Media/International Volunteer Day 1.png",
+        "Design_CV/Design Materials for Social Media/International Volunteer Day 2.png",
+        "Design_CV/Design Materials for Social Media/International Volunteer Day 3.png",
+        "Design_CV/Design Materials for Social Media/International Volunteer Day 4.png"
+      ]
+    },
+    // 12. Internship Designs (Blue Card + Web Dev Features Offer 3,4,5,6 placed before Merdeka & shown outside)
     {
       id: "internship-2025",
       category: "Internship 2025",
       title: "Designs during Internship 2025",
+      theme: THEMES.blue,
       files: [
-        "Design_CV/Designs during Internship 2025/Merdeka Poster.png",
-        "Design_CV/Designs during Internship 2025/Merdeka Day Story.png",
         "Design_CV/Designs during Internship 2025/Web Development Features Offer - Content with a Story.png",
         "Design_CV/Designs during Internship 2025/Web Development Features Offer - Fast and Secure.png",
         "Design_CV/Designs during Internship 2025/Web Development Features Offer - Optimized in All Screens.png",
         "Design_CV/Designs during Internship 2025/Web Development Features Offer - SEO Friendly.png",
+        "Design_CV/Designs during Internship 2025/Merdeka Poster.png",
+        "Design_CV/Designs during Internship 2025/Merdeka Day Story.png",
         "Design_CV/Designs during Internship 2025/Story Highlight - Coming Soon.png",
         "Design_CV/Designs during Internship 2025/P&M Dark Favicon.png",
         "Design_CV/Designs during Internship 2025/P&M White Favicon.png",
@@ -107,119 +224,47 @@
         "Design_CV/Designs during Internship 2025/Story Video - Something About Us.mp4"
       ]
     },
+    // 13. Rover Gathering
     {
-      id: "social-penang-heritage-day",
-      category: "Social Media",
-      title: "Penang Heritage Day",
+      id: "rover-gathering",
+      category: "Event Poster",
+      title: "Rover Gathering",
+      theme: THEMES.green,
       files: [
-        "Design_CV/Design Materials for Social Media/Penang Heritage Day v1.png",
-        "Design_CV/Design Materials for Social Media/Penang Heritage Day v2.png",
-        "Design_CV/Design Materials for Social Media/Penang Heritage Day v3.png"
+        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v1.png",
+        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v2.png",
+        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v3.png",
+        "Design_CV/POSTER ROVER GATHERING/Rover Gathering v4.png"
       ]
     },
-    {
-      id: "social-volunteer-day",
-      category: "Social Media",
-      title: "International Volunteer Day",
-      files: [
-        "Design_CV/Design Materials for Social Media/International Volunteer Day 1.png",
-        "Design_CV/Design Materials for Social Media/International Volunteer Day 2.png",
-        "Design_CV/Design Materials for Social Media/International Volunteer Day 3.png",
-        "Design_CV/Design Materials for Social Media/International Volunteer Day 4.png"
-      ]
-    },
-    {
-      id: "social-womens-day",
-      category: "Social Media",
-      title: "International Women’s Day",
-      files: [
-        "Design_CV/Design Materials for Social Media/International Womens Day 1.png",
-        "Design_CV/Design Materials for Social Media/International Womens Day 2.png",
-        "Design_CV/Design Materials for Social Media/International Womens Day 3.png",
-        "Design_CV/Design Materials for Social Media/International Womens Day 4.png"
-      ]
-    },
-    {
-      id: "social-justice-day",
-      category: "Social Media",
-      title: "World Day of Social Justice",
-      files: [
-        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 1.png",
-        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 2.png",
-        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 3.png",
-        "Design_CV/Design Materials for Social Media/Word Day of Social Justice 4.png"
-      ]
-    },
-    {
-      id: "social-working-women-spkk",
-      category: "Social Media",
-      title: "Working Women in SPKK",
-      files: [
-        "Design_CV/Design Materials for Social Media/Working Women in SPKK 1.png",
-        "Design_CV/Design Materials for Social Media/Working Women in SPKK 2.png",
-        "Design_CV/Design Materials for Social Media/Working Women in SPKK 3.png",
-        "Design_CV/Design Materials for Social Media/Working Women in SPKK 4.png",
-        "Design_CV/Design Materials for Social Media/Working Women in SPKK 5.png"
-      ]
-    },
-    {
-      id: "social-women-changed-world",
-      category: "Social Media",
-      title: "Women Who Changed the World",
-      files: [
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World v1.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World v2.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 1.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 2.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 3.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 4.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 5.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 6.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 7.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 8.png",
-        "Design_CV/Design Materials for Social Media/Women Who Changed the World 9.png"
-      ]
-    },
-    {
-      id: "uiux-drinkle",
-      category: "UI/UX Prototype",
-      title: "Drinkle — High Fidelity Prototypes",
-      files: [
-        "Design_CV/Drinkle - High Fidelity Prototypes.pdf"
-      ]
-    },
-    {
-      id: "uiux-book-reservation",
-      category: "UI/UX Design",
-      title: "Book Reservation System — Storyboard & UI",
-      files: [
-        "Design_CV/Storyboard & UI Designs for Book Reservation System.pdf"
-      ]
-    },
-    {
-      id: "freelance-youtube-banner",
-      category: "Freelance Design",
-      title: "YouTube Channel Banner",
-      files: [
-        "Design_CV/Freelance Design - YouTube Channel Banner.png"
-      ]
-    },
+    // 14. 21GTS (May Camp 3 posters placed as first 3 & shown outside)
     {
       id: "other-scout-materials",
       category: "Scouting & Community",
       title: "21GTS & Troop Design Materials",
+      theme: THEMES.terracotta,
       files: [
-        "Design_CV/Other Design Materials/AGM Invitation Card 2025.png",
-        "Design_CV/Other Design Materials/HE Award 2025.png",
         "Design_CV/Other Design Materials/May Camp Promoting Poster 1.png",
         "Design_CV/Other Design Materials/May Camp Promoting Poster 2.png",
         "Design_CV/Other Design Materials/May Camp Promoting Poster 3.png",
+        "Design_CV/Other Design Materials/AGM Invitation Card 2025.png",
+        "Design_CV/Other Design Materials/HE Award 2025.png",
         "Design_CV/Other Design Materials/21GTS Chrismast Post 1.png",
         "Design_CV/Other Design Materials/21GTS Chrismast Post 2.png",
         "Design_CV/Other Design Materials/Weekly Activity_Style 1.png",
         "Design_CV/Other Design Materials/Weekly Activity_Style 2.png",
         "Design_CV/Other Design Materials/Weekly Activity_Style 3.png",
         "Design_CV/Other Design Materials/No Activity.png"
+      ]
+    },
+    // 15. YouTube Channel Banner (Blue Card)
+    {
+      id: "freelance-youtube-banner",
+      category: "Freelance Design",
+      title: "YouTube Channel Banner",
+      theme: THEMES.blue,
+      files: [
+        "Design_CV/Freelance Design - YouTube Channel Banner.png"
       ]
     }
   ];
@@ -229,16 +274,20 @@
   const collections = rawCollections.map((col, colIdx) => {
     const mappedItems = col.files.map((rawPath, itemIdx) => {
       totalFiles += 1;
+      const thumbRaw = PDF_THUMBNAILS[rawPath] || null;
       return {
         id: `${col.id}-${itemIdx + 1}`,
         title: cleanTitle(rawPath),
         rawPath: rawPath,
         src: encodeAssetPath(rawPath),
+        thumbSrc: thumbRaw ? encodeAssetPath(thumbRaw) : null,
         mediaType: inferType(rawPath)
       };
     });
 
-    const firstImage = mappedItems.find((m) => m.mediaType === "image") || mappedItems[0];
+    const firstWithVisual =
+      mappedItems.find((m) => m.mediaType === "image" || Boolean(m.thumbSrc)) ||
+      mappedItems[0];
 
     return {
       id: col.id,
@@ -246,7 +295,8 @@
       category: col.category,
       title: col.title,
       count: mappedItems.length,
-      coverItem: firstImage,
+      coverItem: firstWithVisual,
+      theme: col.theme,
       items: mappedItems
     };
   });
