@@ -75,6 +75,7 @@ function TopBar() {
 
       {/* Floating Deep Charcoal Glass Menu Card */}
       <header
+        id="yp-top-menu-header"
         ref={menuRef}
         className={`fixed top-3.5 sm:top-4 left-1/2 -translate-x-1/2 z-[9995] w-[calc(100vw-28px)] max-w-[468px] rounded-[14px] border border-white/15 overflow-hidden font-sans select-none transition-shadow duration-300 ${
           isOpen

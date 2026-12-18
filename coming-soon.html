@@ -94,11 +94,12 @@
   </style>
 </head>
 
-<body class="bg-[#C9CEC7] text-[#161816] selection:bg-[#161816] selection:text-[#C9CEC7] overflow-hidden antialiased">
+<body class="bg-[#C9CEC7] text-[#161816] selection:bg-[#161816] selection:text-[#C9CEC7] overflow-x-hidden antialiased">
   <script src="Home/Preloader.js"></script>
   <div id="root"></div>
 
   <script type="text/babel" src="Home/TopBar.js"></script>
+  <script type="text/babel" src="Home/Footer.js"></script>
   <script type="text/babel">
     const { useEffect } = React;
 
@@ -110,9 +111,10 @@
       }, []);
 
       return (
-        <div className="relative h-screen w-full flex flex-col justify-between pt-4 md:pt-6 pb-6 px-6 sm:px-10 md:px-12 select-none overflow-hidden">
-          {window.TopBar ? <window.TopBar /> : null}
-          <div className="h-14 shrink-0" aria-hidden="true" />
+        <div className="relative w-full min-h-screen flex flex-col justify-between select-none overflow-x-hidden">
+          <div className="relative min-h-screen w-full flex flex-col justify-between pt-4 md:pt-6 pb-6 px-6 sm:px-10 md:px-12">
+            {window.TopBar ? <window.TopBar /> : null}
+            <div className="h-14 shrink-0" aria-hidden="true" />
 
           {/* CENTER STAGE (带淡入浮动动画) */}
           <main className="flex flex-col items-center justify-center my-auto z-10 text-center px-4">
@@ -161,23 +163,10 @@
 
           </main>
 
-          {/* 5. FOOTER */}
-          <footer className="w-full flex justify-between items-center text-xs sm:text-sm font-sans font-medium text-portfolio-dark z-20 px-2 sm:px-4">
-            <a
-              href="index.html"
-              className="group flex items-center gap-1.5 transition-all duration-200 hover:text-black"
-            >
-              <span className="transition-transform duration-200 group-hover:-translate-x-1">←</span>
-              <span className="group-hover:underline underline-offset-4">Back to Home</span>
-            </a>
+          </div>
 
-            <a
-              href="index.html"
-              className="underline underline-offset-4 hover:opacity-80 transition-opacity"
-            >
-              Code by Yunpei
-            </a>
-          </footer>
+          {/* 全站共享新版深色结构化 Footer */}
+          {window.Footer ? <window.Footer /> : null}
 
         </div>
       );

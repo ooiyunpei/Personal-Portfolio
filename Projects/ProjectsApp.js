@@ -775,11 +775,8 @@ function ProjectsPage() {
         </div>
       </main>
 
-      {/* 底部版权 */}
-      <footer className="w-full px-6 sm:px-12 md:px-16 py-4 border-t border-[#0b0c0b]/10 flex justify-between items-center text-xs font-sans font-medium text-[#0b0c0b]/50 shrink-0 mt-16">
-        <span>2026 © Ooi Yun Pei</span>
-        <span>Say Hello!</span>
-      </footer>
+      {/* 全站共享新版深色结构化 Footer */}
+      {window.Footer ? <window.Footer /> : null}
 
       {/* Design CV 合集卡专属黑色遮罩弹窗：支持 Single（一个一个切换）与无框极简 Grid（仅图片 + 下方数字） */}
       {activeCollection && currentModalSlide && (
