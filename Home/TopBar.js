@@ -24,10 +24,10 @@ function TopBar() {
       type: "projects"
     },
     {
-      label: "Experiences",
-      hint: "My journey so far",
-      href: "experiences.html",
-      type: "experiences"
+      label: "Contact",
+      hint: "Let's say hello",
+      href: "contact.html",
+      type: "contact"
     }
   ];
 
@@ -221,7 +221,7 @@ function TopBar() {
                 onClick={() => setIsOpen(false)}
                 className="w-full h-[42px] px-4 rounded-[9px] bg-[#E5E5E0] hover:bg-white text-[#161816] text-[13.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-all duration-200 shadow-sm group/cta"
               >
-                <span>Contact</span>
+                <span>Work with Me</span>
                 <svg
                   aria-hidden="true"
                   className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"

@@ -57,7 +57,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -67,6 +67,7 @@
         extend: {
           fontFamily: {
             anton: ["Anton", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
             jomhuria: ["Jomhuria", "cursive"],
             teachers: ["Teachers", "sans-serif"],
             sans: ["Plus Jakarta Sans", "sans-serif"],
@@ -174,128 +175,79 @@
         <div className="relative w-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
           {/* 全站共享毛玻璃悬浮菜单 */}
           {window.TopBar ? <window.TopBar /> : null}
-          <div className="h-16 md:h-20 shrink-0" aria-hidden="true" />
 
-          {/* 主页面容器 */}
-          <main className="w-full min-h-[calc(100vh-5rem)] flex-1 flex flex-col justify-between md:justify-center px-6 sm:px-12 md:px-16 lg:px-20 max-w-6xl mx-auto overflow-hidden relative">
-            
-            {/* 移动端专用布局 */}
-            <div className="flex md:hidden flex-col h-full w-full justify-between relative">
-              <div className="flex flex-col space-y-4 pt-[2vh] px-1 z-20 shrink-0">
-                <div className="wipe-mask">
-                  <h1 className="wipe-title font-anton text-[12.8vw] tracking-tight uppercase leading-none text-[#0b0c0b]">
-                    LET'S CONNECT
-                  </h1>
-                </div>
+          <main className="w-full flex-1 flex flex-col">
+            {/* 顶部居中标题区 */}
+            <section className="w-full px-6 pt-32 sm:pt-36 md:pt-40 pb-12 sm:pb-16 text-center">
+              <div className="wipe-mask">
+                <h1 className="wipe-title font-anton text-6xl sm:text-7xl md:text-[88px] lg:text-[98px] tracking-tight uppercase leading-none text-[#0b0c0b]">
+                  LET&rsquo;S CONNECT
+                </h1>
+              </div>
+              <p className="fade-float-in mt-4 sm:mt-5 max-w-xl mx-auto font-sans text-base sm:text-lg md:text-[20px] font-normal text-[#0b0c0b]/85 tracking-[-0.01em]">
+                Open to internship opportunities, collaborations, and meaningful projects.
+              </p>
+            </section>
 
-                <p className="fade-float-in font-teachers text-[14px] leading-relaxed text-[#0b0c0b]/85 font-medium w-full max-w-[88vw] pr-2">
-                  I am actively seeking software engineering internship opportunities and open to exciting collaborations. Feel free to send me a message or connect through social channels!
-                </p>
-
-                <div className="fade-float-in pt-0.5">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#7C837A] block mb-1">
-                    LOCATION
-                  </span>
-                  <p className="text-[16px] font-bold text-[#0b0c0b] tracking-tight">
-                    Penang, Malaysia
-                  </p>
-                </div>
-
-                <div className="fade-float-in pt-0.5">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#7C837A] block mb-2">
-                    SOCIALS
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href="mailto:yunpeiooi@gmail.com"
-                      className="h-9 px-5 rounded-full border-[1.8px] border-[#0b0c0b] flex items-center justify-center text-xs font-bold text-[#0b0c0b] active:bg-[#0b0c0b] active:text-[#e3e3df] transition-all shadow-sm"
-                    >
-                      Email
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-9 h-9 rounded-full border-[1.8px] border-[#0b0c0b] flex items-center justify-center text-[#0b0c0b] active:bg-[#0b0c0b] active:text-[#e3e3df] transition-all shadow-sm"
-                      aria-label="LinkedIn"
-                    >
-                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                      </svg>
-                    </a>
-                    <a
-                      href="https://github.com/ooiyunpei"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-9 h-9 rounded-full border-[1.8px] border-[#0b0c0b] flex items-center justify-center text-[#0b0c0b] active:bg-[#0b0c0b] active:text-[#e3e3df] transition-all shadow-sm"
-                      aria-label="GitHub"
-                    >
-                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
+            {/* 全宽双栏边框分隔区：左照片 + 右 Email & Socials */}
+            <section className="w-full border-t border-b border-[#0b0c0b]/65 grid grid-cols-1 md:grid-cols-2">
+              {/* 左栏：全幅个人照片 */}
+              <div className="w-full border-b md:border-b-0 md:border-r border-[#0b0c0b]/65 bg-[#d6d6d0] overflow-hidden">
+                <img
+                  src="images/COMPSCI_INTERN2.JPG"
+                  alt="Ooi Yun Pei"
+                  className="w-full h-full min-h-[340px] sm:min-h-[440px] md:min-h-[500px] max-h-[580px] object-cover object-center block"
+                />
               </div>
 
-              {/* 移动端图片路径对齐 images/Contact/ */}
-              <div className="absolute inset-x-0 bottom-0 h-[48vh] flex items-start justify-center overflow-hidden pointer-events-none z-10">
-                <div className="relative w-[85vw] max-w-[340px] h-[65vh] flex items-start justify-center anxiety-float translate-y-[26%]">
-                  <img
-                    src="images/Contact/Anxiety_ISO.png"
-                    alt="Anxiety Character"
-                    className="w-full h-full object-contain object-top drop-shadow-2xl"
-                    onError={(e) => {
-                      if (!e.target.dataset.triedFallback) {
-                        e.target.dataset.triedFallback = "true";
-                        e.target.src = "images/Home/Anxiety_ISO.png";
-                      }
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* 桌面端布局 */}
-            <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <div className="md:col-span-7 flex flex-col justify-center max-w-xl">
-                <div className="wipe-mask mb-4">
-                  <h1 className="wipe-title font-anton text-6xl lg:text-7xl xl:text-8xl tracking-tight uppercase leading-none text-[#0b0c0b]">
-                    LET'S CONNECT
-                  </h1>
-                </div>
-
-                <p className="fade-float-in font-teachers text-base lg:text-lg text-[#0b0c0b]/85 font-medium leading-relaxed mb-8">
-                  I am actively seeking software engineering internship opportunities and open to exciting collaborations. Feel free to send me a message or connect through social channels!
-                </p>
-
-                <div className="fade-float-in mb-8">
-                  <span className="text-xs uppercase font-bold tracking-wider text-[#7C837A] block mb-1">
-                    Location
-                  </span>
-                  <p className="text-lg lg:text-xl font-bold text-[#0b0c0b] tracking-tight">
-                    Penang, Malaysia
-                  </p>
-                </div>
-
+              {/* 右栏：Email 与 Socials */}
+              <div className="px-8 sm:px-14 md:px-16 lg:px-24 py-14 sm:py-16 flex flex-col justify-center">
+                {/* Email */}
                 <div className="fade-float-in">
-                  <span className="text-xs uppercase font-bold tracking-wider text-[#7C837A] block mb-3">
+                  <span className="block font-mono text-xs sm:text-[13.5px] text-[#0b0c0b]/70 mb-2">
+                    Email
+                  </span>
+                  <a
+                    href="mailto:yunpeiooi@gmail.com"
+                    className="inline-block font-mono text-lg sm:text-[22px] text-[#0b0c0b] underline underline-offset-[5px] decoration-[#0b0c0b]/85 hover:opacity-70 transition-opacity break-all"
+                  >
+                    yunpeiooi@gmail.com
+                  </a>
+                </div>
+
+                {/* Socials */}
+                <div className="fade-float-in mt-10 sm:mt-12">
+                  <span className="block font-mono text-xs sm:text-[13.5px] text-[#0b0c0b]/70 mb-4">
                     Socials
                   </span>
-                  <div className="flex items-center gap-3">
+
+                  <div className="flex flex-col gap-4">
                     <a
-                      href="mailto:yunpeiooi@gmail.com"
-                      className="email-btn h-11 px-4 rounded-xl border border-[#0b0c0b]/50 bg-transparent inline-flex items-center gap-2.5 text-sm font-bold text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-300 shadow-sm group shrink-0"
+                      href="https://github.com/ooiyunpei"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group inline-flex items-center gap-4 self-start"
                     >
-                      <div className="roll-text-container leading-5">
-                        <div className="roll-text-inner">
-                          <span className="h-5 flex items-center">Email Me</span>
-                          <span className="h-5 flex items-center text-xs tracking-tight text-white/95">yunpeiooi@gmail.com</span>
-                        </div>
-                      </div>
-                      <svg className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
+                      <span className="w-11 h-11 bg-[#181918] text-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                        </svg>
+                      </span>
+                      <span className="font-mono text-sm sm:text-[15.5px] text-[#0b0c0b] group-hover:underline underline-offset-4">
+                        GitHub
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-[#0b0c0b]/60 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:-translate-y-0.5 transition-all duration-200"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <line x1="6" y1="18" x2="18" y2="6" />
+                        <polyline points="9 6 18 6 18 15" />
                       </svg>
                     </a>
 
@@ -303,52 +255,51 @@
                       href="https://www.linkedin.com/in/ooi-yun-pei-53b4362b8/"
                       target="_blank"
                       rel="noreferrer"
-                      className="h-11 px-4 rounded-xl border border-[#0b0c0b]/50 bg-transparent inline-flex items-center gap-2.5 text-sm font-bold text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200 shadow-sm shrink-0"
+                      className="group inline-flex items-center gap-4 self-start"
                     >
-                      <span>LinkedIn</span>
-                      <svg className="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                      </svg>
-                    </a>
-
-                    <a
-                      href="https://github.com/ooiyunpei"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="h-11 px-4 rounded-xl border border-[#0b0c0b]/50 bg-transparent inline-flex items-center gap-2.5 text-sm font-bold text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200 shadow-sm shrink-0"
-                    >
-                      <span>GitHub</span>
-                      <svg className="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
-                        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                      <span className="w-11 h-11 bg-[#354652] text-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                        </svg>
+                      </span>
+                      <span className="font-mono text-sm sm:text-[15.5px] text-[#0b0c0b] group-hover:underline underline-offset-4">
+                        LinkedIn
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-[#0b0c0b]/60 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:-translate-y-0.5 transition-all duration-200"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <line x1="6" y1="18" x2="18" y2="6" />
+                        <polyline points="9 6 18 6 18 15" />
                       </svg>
                     </a>
                   </div>
                 </div>
-              </div>
 
-              {/* 桌面端图片路径对齐 images/Contact/ */}
-              <div className="md:col-span-5 flex items-center justify-center fade-float-in">
-                <div className="relative w-full max-w-[320px] lg:max-w-[380px] h-[52vh] flex items-center justify-center">
-                  <img
-                    src="images/Contact/Anxiety_ISO.png"
-                    alt="Anxiety Character"
-                    className="w-full h-full object-contain object-center drop-shadow-2xl anxiety-float"
-                    onError={(e) => {
-                      if (!e.target.dataset.triedFallback) {
-                        e.target.dataset.triedFallback = "true";
-                        e.target.src = "images/Home/Anxiety_ISO.png";
-                      }
-                    }}
-                  />
+                {/* Location */}
+                <div className="fade-float-in mt-10 sm:mt-12">
+                  <span className="block font-mono text-xs sm:text-[13.5px] text-[#0b0c0b]/70 mb-2">
+                    Location
+                  </span>
+                  <p className="font-mono text-lg sm:text-[21px] text-[#0b0c0b]">
+                    Penang, Malaysia
+                  </p>
                 </div>
               </div>
-            </div>
+            </section>
 
+            {/* 底部留白过渡到 Footer */}
+            <div className="h-20 sm:h-28 shrink-0" aria-hidden="true" />
           </main>
 
           {/* 全站共享新版深色结构化 Footer */}
           {window.Footer ? <window.Footer /> : null}
-
         </div>
       );
     }
