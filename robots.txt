@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /coming-soon.html
+Disallow: /volunteering.html
 
 Sitemap: https://yunpeiooi.my/sitemap.xml
