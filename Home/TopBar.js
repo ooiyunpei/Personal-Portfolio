@@ -196,15 +196,16 @@ function TopBar() {
                         </span>
                         <svg
                           aria-hidden="true"
-                          className="w-3.5 h-3.5 text-white/95 shrink-0 transition-transform duration-200 group-hover/row:rotate-90"
-                          viewBox="0 0 16 16"
+                          className="w-3.5 h-3.5 text-white/95 shrink-0 transition-transform duration-200 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5"
+                          viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="1.9"
+                          strokeWidth="2.1"
                           strokeLinecap="round"
+                          strokeLinejoin="round"
                         >
-                          <line x1="8" y1="2.5" x2="8" y2="13.5" />
-                          <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                          <line x1="6" y1="18" x2="18" y2="6" />
+                          <polyline points="9 6 18 6 18 15" />
                         </svg>
                       </span>
                     </a>
