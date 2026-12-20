@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="min-h-full">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
+  <title>404 Not Found | Ooi Yun Pei</title>
+  <meta name="description" content="We couldn't find the page you were looking for." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#e3e3df" />
+  <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
+  <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            anton: ["Anton", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18 (Production) & Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    @keyframes marquee404 {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .animate-404-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee404 22s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes coneFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .cone-float {
+      animation: coneFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
+  <div id="root" class="min-h-screen">
+    <main class="sr-only">
+      <h1>404 Not Found</h1>
+      <p>We couldn't find the page you were looking for.</p>
+      <a href="index.html">Back to Home</a>
+    </main>
+  </div>
+
+  <script type="text/babel" src="Home/TopBar.js"></script>
+  <script type="text/babel">
+    function NotFoundPage() {
+      return (
+        <div className="relative w-full h-screen min-h-[600px] flex flex-col bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-hidden">
+          {/* 共享悬浮顶部菜单 */}
+          {window.TopBar ? <window.TopBar /> : null}
+
+          {/* 404 主视觉区：上方留出充裕空间，整体按红框比例落到中下位置 */}
+          <main className="relative w-full flex-1 flex flex-col items-center justify-end pb-9 sm:pb-12 md:pb-14 pt-32 overflow-hidden">
+            {/* 无限循环滚动的 404 NOT FOUND 巨型背景字 + 前景路障 Cone */}
+            <div className="relative w-full flex flex-col items-center justify-center">
+              {/* 背景无限跑马灯 */}
+              <div
+                aria-hidden="true"
+                className="w-full overflow-hidden pointer-events-none select-none"
+              >
+                <div className="animate-404-marquee">
+                  {[0, 1].map((trackIdx) => (
+                    <div key={trackIdx} className="flex items-center shrink-0">
+                      {[0, 1, 2].map((repIdx) => (
+                        <span
+                          key={repIdx}
+                          className="font-anton text-[76px] sm:text-[116px] md:text-[144px] lg:text-[166px] uppercase leading-[0.9] tracking-tight text-[#0b0c0b] whitespace-nowrap pr-12 sm:pr-18 md:pr-24"
+                        >
+                          404 NOT FOUND
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 前景居中路障 Cone（压在 404 NOT FOUND 下半部分前方） */}
+              <div className="relative z-10 -mt-[52px] sm:-mt-[84px] md:-mt-[104px] lg:-mt-[118px] flex justify-center pointer-events-none">
+                <img
+                  src="images/404%20Cone.png"
+                  alt="404 Traffic Cone"
+                  draggable="false"
+                  className="cone-float w-[155px] sm:w-[200px] md:w-[235px] lg:w-[255px] h-auto object-contain drop-shadow-[0_16px_24px_rgba(11,12,11,0.16)]"
+                />
+              </div>
+            </div>
+
+            {/* 提示语 + 返回首页黑色胶囊按钮 */}
+            <div className="relative z-10 mt-5 sm:mt-6 px-6 text-center flex flex-col items-center">
+              <h1 className="font-sans text-base sm:text-lg md:text-[21px] font-medium tracking-[-0.015em] text-[#0b0c0b]">
+                We couldn&rsquo;t find the page you were looking for.
+              </h1>
+
+              <a
+                href="index.html"
+                className="mt-5 inline-flex items-center justify-center px-8 py-2.5 rounded-full bg-[#0b0c0b] hover:bg-[#232523] text-white text-xs sm:text-[14px] font-medium tracking-[-0.01em] shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+              >
+                Back to Home
+              </a>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<NotFoundPage />);
+  </script>
+</body>
+
+</html>
