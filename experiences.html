@@ -552,7 +552,34 @@
               <div className="w-full border-t border-b border-[#0b0c0b]/60 overflow-hidden">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px">
                   {visibleVisuals.map((col) => {
-                    const slides = col.items.filter((it) => it.mediaType === "image" || Boolean(it.thumbSrc)).slice(0, 3);
+                    const allVisuals = col.items.filter((it) => it.mediaType === "image" || Boolean(it.thumbSrc));
+                    const findByTitle = (kw) => allVisuals.find((it) => it.title.toLowerCase().includes(kw.toLowerCase()));
+                    let slides = allVisuals.slice(0, 3);
+                    let rotateThirdVertical = false;
+
+                    if (col.id === "nrc-2026") {
+                      slides = [
+                        findByTitle("Front Page v4"),
+                        findByTitle("Front Page v5"),
+                        findByTitle("Last Page v6")
+                      ].filter(Boolean);
+                    } else if (col.id === "bp-fellowship-77") {
+                      slides = allVisuals.filter((it) => it.title.toLowerCase().includes("recipe card")).slice(0, 3);
+                    } else if (col.id === "merdeka-hike-2025") {
+                      slides = [
+                        findByTitle("MH25 Poster v1"),
+                        findByTitle("MH25 Poster v2"),
+                        findByTitle("MH25 Banner v1")
+                      ].filter(Boolean);
+                      rotateThirdVertical = true;
+                    } else if (col.id === "social-penang-heritage") {
+                      slides = [
+                        findByTitle("Penang Heritage Day v3"),
+                        findByTitle("Penang Heritage Day v1"),
+                        findByTitle("Penang Heritage Day v2")
+                      ].filter(Boolean);
+                    }
+
                     const getThumb = (s) => s.thumbSrc || s.src;
 
                     return (
@@ -596,8 +623,14 @@
                         ) : (
                           <div className="relative w-full flex-1 pointer-events-none">
                             {slides[2] && (
-                              <div className="absolute right-[26%] -bottom-10 w-[48%] min-h-[78%] rounded-t-[4px] overflow-hidden bg-white border border-[#0b0c0b]/25 shadow-md -rotate-[16deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[20deg] group-hover:-translate-x-3 group-hover:-translate-y-2">
-                                <img src={getThumb(slides[2])} alt="" loading="lazy" decoding="async" className="w-full h-auto block" />
+                              <div className="absolute right-[26%] -bottom-10 w-[48%] min-h-[78%] rounded-t-[4px] overflow-hidden bg-white border border-[#0b0c0b]/25 shadow-md -rotate-[16deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[20deg] group-hover:-translate-x-3 group-hover:-translate-y-2 flex items-center justify-center">
+                                <img
+                                  src={getThumb(slides[2])}
+                                  alt=""
+                                  loading="lazy"
+                                  decoding="async"
+                                  className={rotateThirdVertical ? "h-[115%] w-auto max-w-none -rotate-90 object-cover block" : "w-full h-auto block"}
+                                />
                               </div>
                             )}
                             {slides[1] && (
