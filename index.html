@@ -11,7 +11,7 @@
     content="Ooi Yun Pei, Yun Pei, Software Engineer Malaysia, Software Engineering Intern Penang, Web Developer Penang, UI/UX Designer Malaysia, INTI International College Penang, Coventry University, Roblox Developer, Frontend Developer" />
   <meta name="author" content="Ooi Yun Pei" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#C9CEC7" />
+  <meta name="theme-color" content="#e3e3df" />
   <link rel="canonical" href="https://yunpeiooi.my/" />
   <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
   <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
@@ -36,8 +36,8 @@
     content="Building scalable web applications, corporate websites, UI/UX systems, and interactive digital experiences in Penang, Malaysia." />
   <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
 
-  <!-- Preload Hero LCP Portrait -->
-  <link rel="preload" as="image" href="images/Home/Yunpei_Hero.png" fetchpriority="high" />
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="images/TEACHING_AWARD2.JPG" fetchpriority="high" />
 
   <!-- Structured Data (Schema.org JSON-LD) -->
   <script type="application/ld+json">
@@ -109,7 +109,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
@@ -120,274 +120,915 @@
         extend: {
           fontFamily: {
             anton: ["Anton", "sans-serif"],
-            jomhuria: ["Jomhuria", "cursive"],
-            teachers: ["Teachers", "sans-serif"],
-            sans: ["Plus Jakarta Sans", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+            sans: ["Plus Jakarta Sans", "sans-serif"]
           },
           colors: {
             portfolio: {
-              bg: "#C9CEC7",
-              sage: "#95A493",
+              bg: "#e3e3df",
               dark: "#0b0c0b",
               card: "#161816",
-              inactive: "#7C837A",
-              darkBrown: "#4A3525",
-              darkBrownHover: "#362417",
-              lightBg: "#e3e3df",
+              accent: "#F48434"
             }
           }
         }
       }
-    }
+    };
   </script>
 
-  <!-- React 18 (Production), Babel & Lucide CDN -->
+  <!-- React 18 (Production) & Babel CDN -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- 引入拆分出的全套组件与数据 -->
+  <!-- Shared Components -->
   <script type="text/babel" src="Home/TopBar.js"></script>
-  <script type="text/babel" src="Home/Hero.js"></script>
-  <script type="text/babel" src="Home/About.js"></script>
-  <script type="text/babel" src="Home/Education.js"></script>
-  <script type="text/babel" src="Home/Help.js"></script>
-  <script src="Home/projectsData.js"></script>
-  <script type="text/babel" src="Home/Projects.js"></script>
-  <script src="Home/testimonialsData.js"></script>
-  <script type="text/babel" src="Home/Testimonials.js"></script>
   <script type="text/babel" src="Home/Footer.js"></script>
 
   <style>
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
+    /* Hero 照片缓缓缩放落位 */
+    @keyframes heroPhotoReveal {
+      0% {
+        transform: scale(1.07);
+      }
 
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @keyframes cursorBlink {
-
-      0%,
       100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
+        transform: scale(1);
       }
     }
 
-    .animate-cursor {
-      animation: cursorBlink 0.9s infinite;
+    .hero-photo-animate {
+      animation: heroPhotoReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform;
     }
 
+    /* Masked Line Reveal */
     .wipe-mask {
       display: block;
       overflow: hidden;
-      padding-bottom: 0.08em;
+      padding-bottom: 0.06em;
     }
 
-    .wipe-title {
-      display: inline-block;
-      transform: translateY(105%);
+    @keyframes heroWipeUp {
+      0% {
+        transform: translateY(108%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-wipe-line {
+      display: block;
+      transform: translateY(108%);
       opacity: 0;
-      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      animation: heroWipeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
     }
 
-    .wipe-title.visible {
-      transform: translateY(0) !important;
-      opacity: 1 !important;
+    @keyframes heroCardIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .apple-float {
+    .hero-status-card {
       opacity: 0;
-      transform: translateY(35px);
-      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: heroCardIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+      will-change: transform, opacity;
+    }
+
+    /* 滚动触发：线条从左到右缓缓画出 + 内容顺滑浮现（使用 data-drawn 避免重渲染丢失） */
+    .draw-line-h {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .draw-line-h[data-drawn="true"] {
+      transform: scaleX(1);
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
-    .apple-float.visible {
-      opacity: 1 !important;
-      transform: translateY(0) !important;
+    .scroll-reveal[data-drawn="true"] {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    @keyframes arrowDrawOnce {
-      0% {
-        transform: scaleX(0);
-        opacity: 0;
+    /* 底部黑色 CTA 悬浮作品轻柔漂浮动画 */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
       }
 
-      100% {
-        transform: scaleX(1);
-        opacity: 1;
-      }
-    }
-
-    .animate-arrow-draw {
-      animation: arrowDrawOnce 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transform-origin: left center;
-    }
-
-    @keyframes arrowHeadGlideOnce {
-      0% {
-        transform: translateX(-16px);
-        opacity: 0;
-      }
-
-      100% {
-        transform: translateX(0);
-        opacity: 1;
+      50% {
+        transform: translateY(-9px);
       }
     }
 
-    .animate-arrow-head-once {
-      animation: arrowHeadGlideOnce 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes floatSlowAlt {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(9px);
+      }
+    }
+
+    .cta-float-a {
+      animation: floatSlow 5.6s ease-in-out infinite;
+    }
+
+    .cta-float-b {
+      animation: floatSlowAlt 6.4s ease-in-out infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .featured-cursor-zone,
+      .featured-cursor-zone * {
+        cursor: none !important;
+      }
     }
   </style>
 </head>
 
-<body class="bg-[#C9CEC7] text-[#161816] selection:bg-[#161816] selection:text-[#C9CEC7] overflow-x-hidden antialiased">
+<body class="bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] overflow-x-hidden antialiased">
   <script src="Home/Preloader.js"></script>
   <div id="root">
-    <!-- Pre-hydration semantic HTML for search engine crawlers (replaced automatically when React mounts) -->
+    <!-- Pre-hydration semantic HTML for search engine crawlers -->
     <main class="sr-only">
-      <h1>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</h1>
-      <p>Bachelor of Science with Honours in Software Engineering student at INTI International College Penang (in
-        collaboration with Coventry University), active Rover Scout leader, full-stack web developer, UI/UX designer,
-        and Roblox developer based in Penang, Malaysia.</p>
+      <h1>Ooi Yun Pei — Make Every Idea Matter</h1>
+      <p>Software Engineering student at INTI International College Penang (Coventry University), web developer, UI/UX
+        designer, and creative maker based in Penang, Malaysia.</p>
       <nav aria-label="Primary">
         <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="projects.html">Projects</a>
-        <a href="experiences.html">Experiences</a>
-        <a href="volunteering.html">Volunteering</a>
         <a href="contact.html">Contact</a>
-        <a href="OOI%20YUN%20PEI_RESUME_2026.pdf">View Resume (PDF)</a>
       </nav>
-      <section>
-        <h2>Education</h2>
-        <ul>
-          <li>Bachelor of Science in Software Engineering (Hons) — INTI International College Penang &amp; Coventry
-            University (2025 — Present)</li>
-          <li>Diploma in Computer Science — INTI International College Penang (2023 — 2025)</li>
-        </ul>
-      </section>
-      <section>
-        <h2>Featured Projects</h2>
-        <ul>
-          <li><a href="https://genesistech.com.my">Genesis Tech Solutions — Corporate Website &amp; CMS</a></li>
-          <li><a href="https://presmat.com">Presgrave &amp; Matthews — Law Firm Platform</a></li>
-          <li>Food Ordering System — Web Application &amp; Dashboard</li>
-          <li><a href="https://github.com/Sxmen07/StepCare">StepCare — Healthcare System</a></li>
-          <li><a href="https://www.roblox.com/games/2496924882/Laser-Tag">Laser Tag — Multiplayer Roblox Game</a></li>
-        </ul>
-      </section>
     </main>
   </div>
-  <noscript>
-    <div style="padding:2rem;font-family:sans-serif;">
-      <h1>Ooi Yun Pei — Software Engineer &amp; UI/UX Designer</h1>
-      <p>Software Engineering student at INTI International College Penang. View my <a
-          href="projects.html">Projects</a>, <a href="experiences.html">Experiences</a>, <a
-          href="OOI%20YUN%20PEI_RESUME_2026.pdf">Resume (PDF)</a>, or <a href="mailto:yunpeiooi@gmail.com">email
-          yunpeiooi@gmail.com</a>.</p>
-    </div>
-  </noscript>
 
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
-    function App() {
-      const [eduVisible, setEduVisible] = useState(false);
-      const [aboutScrollOffset, setAboutScrollOffset] = useState(0);
+    const SERVICES_LIST = [
+      {
+        num: "(1)",
+        title: "WEB DESIGN",
+        desc: "A custom design website, no templates.",
+        imgs: ["images/Projects/cards_bg/StepCare.png", "images/Projects/cards_bg/G.png"]
+      },
+      {
+        num: "(2)",
+        title: "E-COMMERCE",
+        desc: "Reliable platforms like WordPress, Wix or Squarespace etc. A site you can run yourself.",
+        imgs: ["images/Projects/cards_bg/Presmat1.png", "images/Projects/cards_bg/Burger1.png"]
+      },
+      {
+        num: "(3)",
+        title: "VISUALS & MULTIMEDIA",
+        desc: "Custom visuals & graphics for events, marketing or any use case.",
+        imgs: [
+          "Design_CV/Thumbnail%20for%20Drinkle%20PDF.png",
+          "Design_CV/77th%20World%20Baden-Powell%20Fellowship%20Event/Pamphlet%20-%20Taste%20of%20Malaysia.png"
+        ]
+      }
+    ];
 
-      const educationRef = useRef(null);
-      const aboutRef = useRef(null);
+    const FEATURED_PROJECTS = [
+      {
+        id: "genesis",
+        tag: "IT SOLUTION · WEBSITE REVAMP · WORDPRESS",
+        title: "GENESIS TECH SOLUTION",
+        img: "images/Projects/cards_bg/G.png",
+        href: "https://genesistech.com.my",
+        external: true
+      },
+      {
+        id: "presmat",
+        tag: "LEGAL FIRM · WEBSITE REVAMP · WORDPRESS",
+        title: "PRESGRAVE & MATTHEWS",
+        img: "images/Projects/cards_bg/Presmat1.png",
+        href: "https://presmat.com",
+        external: true
+      },
+      {
+        id: "cheezburg",
+        tag: "COLLEGE PROJECT",
+        title: "CHEEZBURG",
+        img: "images/Projects/cards_bg/Burger1.png",
+        href: "projects.html",
+        external: false
+      },
+      {
+        id: "lasertag",
+        tag: "ROBLOX PROJECT",
+        title: "LASER TAG",
+        img: "images/Projects/cards_bg/LaserTag.png",
+        href: "https://www.roblox.com/games/2496924882/Laser-Tag",
+        external: true
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: "How much does a website cost?",
+        a: "Projects typically start from RM1,000. Every project begins with a conversation and written scope that gives you an exact price, a timeline and a plan you keep."
+      },
+      {
+        q: "How long it takes to complete?",
+        a: "Most websites take between 2 to 4 weeks from kickoff to launch, depending on page count, custom animations, and content readiness."
+      },
+      {
+        q: "Can I run my website myself?",
+        a: "Yes — whether built on WordPress, Wix, or a custom codebase, I provide a clean handover and walkthrough so you can easily update text and media anytime."
+      },
+      {
+        q: "Can I revamp my current website from a builder?",
+        a: "Yes! I can redesign, optimize, or rebuild your existing site from popular website builders for a cleaner look, smoother animations, and faster performance.",
+        showBuilders: true
+      },
+      {
+        q: "Where do you work?",
+        a: "I am based in Penang, Malaysia, and collaborate with clients and teams both locally and remotely across Malaysia and worldwide."
+      }
+    ];
+
+    const CTA_COLLAGE_CARDS = [
+      {
+        src: "images/Projects/cards_bg/Presmat1.png",
+        alt: "Presgrave & Matthews",
+        pos: "top-[9%] left-[5%] w-[138px] lg:w-[162px] h-[176px] lg:h-[204px]",
+        opacity: "opacity-75",
+        depth: 1.45
+      },
+      {
+        src: "images/Projects/cards_bg/StepCare.png",
+        alt: "StepCare",
+        pos: "top-[7%] left-[28%] w-[148px] lg:w-[172px] h-[92px] lg:h-[108px]",
+        opacity: "opacity-45",
+        depth: -0.9
+      },
+      {
+        src: "images/Projects/cards_bg/LaserTag.png",
+        alt: "Laser Tag",
+        pos: "top-[8%] right-[24%] w-[152px] lg:w-[178px] h-[94px] lg:h-[110px]",
+        opacity: "opacity-65",
+        depth: 1.15
+      },
+      {
+        src: "images/Home/Q_Yunpei.jpg",
+        alt: "Yunpei Avatar",
+        pos: "top-[12%] right-[5%] w-[124px] lg:w-[146px] h-[124px] lg:h-[146px]",
+        opacity: "opacity-50",
+        depth: -1.1
+      },
+      {
+        src: "Design_CV/Thumbnail%20for%20Drinkle%20PDF.png",
+        alt: "Drinkle UI/UX",
+        pos: "bottom-[9%] left-[7%] w-[162px] lg:w-[192px] h-[102px] lg:h-[120px]",
+        opacity: "opacity-70",
+        depth: 1.55
+      },
+      {
+        src: "images/Projects/cards_bg/Burger1.png",
+        alt: "CheezBurg",
+        pos: "bottom-[7%] left-[32%] w-[114px] lg:w-[132px] h-[114px] lg:h-[132px]",
+        opacity: "opacity-45",
+        depth: -0.85
+      },
+      {
+        src: "Design_CV/Thumbnail%20for%20BRS%20PDF.png",
+        alt: "Book Reservation System",
+        pos: "bottom-[9%] right-[27%] w-[154px] lg:w-[180px] h-[96px] lg:h-[112px]",
+        opacity: "opacity-60",
+        depth: 1.05
+      },
+      {
+        src: "images/Projects/cards_bg/G.png",
+        alt: "Genesis Tech Solution",
+        pos: "bottom-[8%] right-[5%] w-[138px] lg:w-[162px] h-[164px] lg:h-[192px]",
+        opacity: "opacity-75",
+        depth: 1.6
+      }
+    ];
+
+    function HomePage() {
+      const [openFaq, setOpenFaq] = useState(0);
+      const [showProjectCursor, setShowProjectCursor] = useState(false);
+      const cursorRef = useRef(null);
+      const mousePos = useRef({ x: -120, y: -120 });
+      const smoothPos = useRef({ x: -120, y: -120 });
+
+      // Great Things 3D 球体空间视差 Refs
+      const ctaSectionRef = useRef(null);
+      const ctaCardRefs = useRef([]);
+      const ctaTarget = useRef({ x: 0, y: 0 });
+      const ctaCurrent = useRef({ x: 0, y: 0 });
 
       useEffect(() => {
-        if (window.location.hash === "#about") {
-          const hashTimer = setTimeout(() => {
-            const aboutEl = document.getElementById("about");
-            if (aboutEl) {
-              aboutEl.scrollIntoView({ behavior: "smooth" });
-            }
-          }, 120);
-          return () => clearTimeout(hashTimer);
-        }
-      }, []);
-
-      useEffect(() => {
-        const checkVisibility = () => {
-          if (educationRef.current) {
-            const rect = educationRef.current.getBoundingClientRect();
-            if (rect.top <= window.innerHeight * 0.85) {
-              setEduVisible(true);
-            }
+        let rafId = null;
+        const onMove = (e) => {
+          mousePos.current.x = e.clientX;
+          mousePos.current.y = e.clientY;
+        };
+        const animate = () => {
+          smoothPos.current.x += (mousePos.current.x - smoothPos.current.x) * 0.22;
+          smoothPos.current.y += (mousePos.current.y - smoothPos.current.y) * 0.22;
+          if (cursorRef.current) {
+            cursorRef.current.style.transform = `translate3d(${smoothPos.current.x}px, ${smoothPos.current.y}px, 0) translate(-50%, -50%)`;
           }
 
-          if (aboutRef.current) {
-            const rect = aboutRef.current.getBoundingClientRect();
-            const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-            setAboutScrollOffset(Math.max(-15, Math.min(15, (progress - 0.5) * 30)));
-          }
-
-          const targets = document.querySelectorAll(".wipe-title:not(.visible), .apple-float:not(.visible)");
-          const windowHeight = window.innerHeight;
-          targets.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < windowHeight * 0.95) {
-              el.classList.add("visible");
-            }
+          // 球体空间视差平滑插值
+          ctaCurrent.current.x += (ctaTarget.current.x - ctaCurrent.current.x) * 0.08;
+          ctaCurrent.current.y += (ctaTarget.current.y - ctaCurrent.current.y) * 0.08;
+          const cx = ctaCurrent.current.x;
+          const cy = ctaCurrent.current.y;
+          CTA_COLLAGE_CARDS.forEach((card, idx) => {
+            const el = ctaCardRefs.current[idx];
+            if (!el) return;
+            const d = card.depth;
+            const tx = cx * d * 24;
+            const ty = cy * d * 18;
+            const ry = cx * d * 5.5;
+            const rx = -cy * d * 5.5;
+            el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${(d * 18).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
           });
+
+          rafId = requestAnimationFrame(animate);
         };
-
-        window.addEventListener("scroll", checkVisibility, { passive: true });
-        const initTimer = setTimeout(checkVisibility, 200);
-        const secondTimer = setTimeout(checkVisibility, 800);
-
+        window.addEventListener("mousemove", onMove, { passive: true });
+        rafId = requestAnimationFrame(animate);
         return () => {
-          window.removeEventListener("scroll", checkVisibility);
-          clearTimeout(initTimer);
-          clearTimeout(secondTimer);
+          window.removeEventListener("mousemove", onMove);
+          if (rafId) cancelAnimationFrame(rafId);
         };
-    }, []);
-
-    useEffect(() => {
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
       }, []);
 
-    const handleScrollToTop = (e) => {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      if (window.location.hash) {
-        window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+      const handleCtaMouseMove = (e) => {
+        if (!ctaSectionRef.current) return;
+        const rect = ctaSectionRef.current.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        ctaTarget.current.x = Math.max(-1, Math.min(1, nx));
+        ctaTarget.current.y = Math.max(-1, Math.min(1, ny));
+      };
 
-    return (
-      <div className="relative w-full bg-portfolio-bg text-portfolio-dark font-sans">
-        <TopBar />
-        <Hero />
-        <About aboutRef={aboutRef} aboutScrollOffset={aboutScrollOffset} />
-        <Education educationRef={educationRef} eduVisible={eduVisible} />
-        <Help />
-        <Projects />
-        <Testimonials />
-        <Footer handleScrollToTop={handleScrollToTop} />
-      </div>
-    );
+      const handleCtaMouseLeave = () => {
+        ctaTarget.current.x = 0;
+        ctaTarget.current.y = 0;
+      };
+
+      useEffect(() => {
+        const targets = document.querySelectorAll(".draw-line-h, .scroll-reveal");
+        if (!targets.length) return;
+
+        if (!("IntersectionObserver" in window)) {
+          targets.forEach((el) => {
+            el.dataset.drawn = "true";
+          });
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.dataset.drawn = "true";
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+        );
+
+        targets.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div className="relative w-full min-h-screen flex flex-col bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
+          {/* Featured Projects 专属跟随白色圆形 ↗ 光标（加大尺寸） */}
+          <div
+            ref={cursorRef}
+            aria-hidden="true"
+            className={`hidden md:flex fixed top-0 left-0 z-[9998] pointer-events-none w-24 h-24 rounded-full bg-white text-[#0b0c0b] items-center justify-center shadow-[0_14px_34px_rgba(0,0,0,0.3)] transition-opacity duration-200 ${
+              showProjectCursor ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ willChange: "transform, opacity" }}
+          >
+            <svg
+              className="w-8 h-8"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="6" y1="18" x2="18" y2="6" />
+              <polyline points="9 6 18 6 18 15" />
+            </svg>
+          </div>
+
+          {/* 共享悬浮顶部菜单 */}
+          {window.TopBar ? <window.TopBar /> : null}
+
+          {/* =========================================================
+              SECTION 1: ROUNDED FRAMED HERO
+             ========================================================= */}
+          <section className="w-full p-2.5 sm:p-4 md:p-5">
+            <div className="relative w-full h-[calc(100vh-20px)] sm:h-[calc(100vh-32px)] min-h-[600px] max-h-[980px] rounded-[18px] sm:rounded-[22px] overflow-hidden bg-[#161816] shadow-sm">
+              {/* 背景全幅照片 */}
+              <img
+                src="images/TEACHING_AWARD2.JPG"
+                alt="Ooi Yun Pei receiving Certificate of Appreciation"
+                className="hero-photo-animate absolute inset-0 w-full h-full object-cover object-center"
+              />
+
+              {/* 柔和暗角确保白色文字与状态卡清晰可读 */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(11,12,11,0.18) 0%, rgba(11,12,11,0.12) 45%, rgba(11,12,11,0.68) 100%)"
+                }}
+              />
+
+              {/* 底部左右内容：左大标题 + 右 CURRENT STATUS 毛玻璃卡片 */}
+              <div className="relative z-10 h-full w-full px-6 sm:px-10 md:px-14 pb-7 sm:pb-10 md:pb-12 flex flex-col md:flex-row md:items-end justify-end md:justify-between gap-6">
+                {/* 左下大标题 */}
+                <h1 className="font-sans font-normal text-5xl sm:text-7xl md:text-[82px] lg:text-[96px] leading-[1.03] tracking-[-0.03em] text-white">
+                  <span className="wipe-mask">
+                    <span className="hero-wipe-line" style={{ animationDelay: "0.08s" }}>
+                      Make Every
+                    </span>
+                  </span>
+                  <span className="wipe-mask">
+                    <span className="hero-wipe-line" style={{ animationDelay: "0.22s" }}>
+                      Idea Matter<span className="text-[#F48434]">.</span>
+                    </span>
+                  </span>
+                </h1>
+
+                {/* 右下 CURRENT STATUS 状态卡片 */}
+                <a
+                  href="contact.html"
+                  className="hero-status-card group self-start md:self-end rounded-[14px] bg-[#161816]/75 hover:bg-[#161816]/90 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 flex items-center gap-4 shadow-xl transition-colors duration-200 max-w-[335px]"
+                >
+                  <div className="min-w-0 flex flex-col justify-between h-[84px] sm:h-[94px] py-0.5">
+                    <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-white/65">
+                      CURRENT STATUS
+                    </span>
+                    <p className="font-sans text-xs sm:text-[13.5px] leading-snug text-white/95 font-normal max-w-[155px]">
+                      Currently seeking internship opportunity.
+                    </p>
+                  </div>
+                  <div className="w-[84px] h-[84px] sm:w-[94px] sm:h-[94px] rounded-[10px] overflow-hidden shrink-0 bg-[#f2ede4]">
+                    <img
+                      src="images/Home/Q_Yunpei.jpg"
+                      alt="Ooi Yun Pei illustrated avatar"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <main className="w-full flex-1">
+            {/* =========================================================
+                SECTION 2: WHO I AM — CREATIVE THINKERS AND MAKER.
+               ========================================================= */}
+            <section className="w-full px-6 py-32 sm:py-40 md:py-48 text-center">
+              <div className="max-w-[960px] mx-auto">
+                <span className="scroll-reveal block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#0b0c0b]/75">
+                  WHO I AM
+                </span>
+
+                <h2
+                  className="scroll-reveal mt-6 sm:mt-8 font-anton text-5xl sm:text-6xl md:text-[76px] lg:text-[86px] uppercase leading-none tracking-tight text-[#0b0c0b]"
+                  style={{ transitionDelay: "70ms" }}
+                >
+                  CREATIVE THINKERS AND MAKER<span className="text-[#F48434]">.</span>
+                </h2>
+
+                <p
+                  className="scroll-reveal mt-12 sm:mt-14 max-w-[820px] mx-auto font-sans text-lg sm:text-xl md:text-[23px] tracking-[0.01em] text-[#0b0c0b]/90 font-normal"
+                  style={{ transitionDelay: "140ms", lineHeight: 2.35 }}
+                >
+                  I’m Ooi Yun Pei — a Software Engineering student at INTI International College Penang
+                  (Coventry University) who bridges clean frontend development with thoughtful UI/UX design.
+                  From responsive corporate websites to interactive experiences and community leadership, I turn
+                  ideas into meaningful digital work.
+                </p>
+
+                <div className="scroll-reveal mt-14 sm:mt-16 flex justify-center" style={{ transitionDelay: "200ms" }}>
+                  <a
+                    href="about.html"
+                    className="group inline-flex items-center gap-2 px-7 py-3 border border-[#0b0c0b]/75 text-xs sm:text-sm font-medium text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200"
+                  >
+                    <span>About Me</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            {/* =========================================================
+                SECTION 3: SERVICES — WHAT I DO.
+               ========================================================= */}
+            <section className="w-full pt-8 sm:pt-12 pb-16 sm:pb-24">
+              <div className="scroll-reveal px-6 sm:px-12 md:px-16 pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                <div>
+                  <span className="block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/75 mb-2">
+                    SERVICES
+                  </span>
+                  <h2 className="font-anton text-5xl sm:text-6xl md:text-[78px] lg:text-[86px] uppercase leading-none tracking-tight text-[#0b0c0b]">
+                    WHAT I DO<span className="text-[#F48434]">.</span>
+                  </h2>
+                </div>
+
+                <p className="max-w-[440px] font-sans text-sm sm:text-[17px] leading-relaxed text-[#0b0c0b]/85">
+                  Focused on clean interfaces, fast-loading websites, and visual storytelling tailored to your brand and goals.
+                </p>
+              </div>
+
+              <div className="w-full px-6 sm:px-12 md:px-16">
+                <div className="draw-line-h h-px w-full bg-[#0b0c0b]/65" />
+
+                {SERVICES_LIST.map((srv, idx) => (
+                  <div key={srv.num}>
+                    <div
+                      className="scroll-reveal py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-6 hover:bg-[#0b0c0b]/[0.025] transition-colors duration-200"
+                      style={{ transitionDelay: `${idx * 70}ms` }}
+                    >
+                      {/* 序号 + 大标题 */}
+                      <div className="lg:col-span-5 flex items-baseline gap-6 sm:gap-10">
+                        <span className="font-mono text-sm sm:text-[16px] text-[#0b0c0b]/75 shrink-0">
+                          {srv.num}
+                        </span>
+                        <h3 className="font-anton text-3xl sm:text-4xl md:text-[44px] uppercase tracking-tight leading-none text-[#0b0c0b]">
+                          {srv.title}
+                        </h3>
+                      </div>
+
+                      {/* 中间简介 */}
+                      <p className="lg:col-span-3 font-sans text-sm sm:text-[17px] leading-relaxed text-[#0b0c0b]/85 max-w-[340px]">
+                        {srv.desc}
+                      </p>
+
+                      {/* 右侧双作品预览图 */}
+                      <div className="lg:col-span-4 flex items-center lg:justify-end gap-4 sm:gap-5">
+                        {srv.imgs.map((imgSrc, iIdx) => (
+                          <div
+                            key={iIdx}
+                            className="w-[140px] sm:w-[168px] h-[76px] sm:h-[90px] border border-[#0b0c0b]/40 bg-[#d8d8d2] overflow-hidden"
+                          >
+                            <img
+                              src={imgSrc}
+                              alt={`${srv.title} sample ${iIdx + 1}`}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div
+                      className="draw-line-h h-px w-full bg-[#0b0c0b]/65"
+                      style={{ transitionDelay: `${idx * 75}ms` }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* =========================================================
+                SECTION 4: MY WORK — FEATURED PROJECTS.
+               ========================================================= */}
+            <section className="w-full pt-12 sm:pt-16">
+              <div className="draw-line-h h-px w-full bg-[#0b0c0b]/35" />
+
+              <div className="scroll-reveal px-6 sm:px-12 md:px-16 pt-16 sm:pt-24 pb-8 sm:pb-10 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <span className="block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/75 mb-2">
+                    MY WORK
+                  </span>
+                  <h2 className="font-anton text-5xl sm:text-6xl md:text-[78px] lg:text-[86px] uppercase leading-none tracking-tight text-[#0b0c0b]">
+                    FEATURED PROJECTS<span className="text-[#F48434]">.</span>
+                  </h2>
+                </div>
+
+                <a
+                  href="projects.html"
+                  className="group inline-flex items-center gap-1.5 font-sans text-sm sm:text-[15.5px] font-medium text-[#0b0c0b] underline underline-offset-4 hover:opacity-70 transition-opacity"
+                >
+                  <span>All Projects</span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                </a>
+              </div>
+
+              {/* 4 列全幅竖版作品海报（Hover 时光标变成白色圆形 ↗） */}
+              <div
+                onMouseEnter={() => setShowProjectCursor(true)}
+                onMouseLeave={() => setShowProjectCursor(false)}
+                className="scroll-reveal featured-cursor-zone grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#0b0c0b]/25"
+              >
+                {FEATURED_PROJECTS.map((proj) => {
+                  const isShortTitle = proj.id === "cheezburg" || proj.id === "lasertag";
+                  return (
+                    <a
+                      key={proj.id}
+                      href={proj.href}
+                      target={proj.external ? "_blank" : undefined}
+                      rel={proj.external ? "noreferrer" : undefined}
+                      className="group relative aspect-[3/4.1] overflow-hidden bg-[#161816] border-b sm:border-b-0 sm:border-r border-[#0b0c0b]/20 last:border-r-0 flex flex-col justify-between p-6 text-center text-white"
+                    >
+                      {/* 背景图 */}
+                      <img
+                        src={proj.img}
+                        alt={proj.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+
+                      {/* 上下深色渐变遮罩确保白字清晰 */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-90"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(11,12,11,0.58) 0%, rgba(11,12,11,0.16) 45%, rgba(11,12,11,0.8) 100%)"
+                        }}
+                      />
+
+                      {/* 顶部标签（与 MY WORK 一致的无衬线粗体大写风格） */}
+                      <span className="relative z-10 font-sans text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-white/95 leading-snug max-w-[230px] mx-auto">
+                        {proj.tag}
+                      </span>
+
+                      {/* 底部：VIEW PROJECT ↗ 留在最底部，标题放大并微调下移 */}
+                      <div className="relative z-10">
+                        <h3
+                          className={`font-anton uppercase tracking-tight leading-none text-white drop-shadow-sm mb-5 sm:mb-6 ${
+                            isShortTitle
+                              ? "text-4xl sm:text-5xl md:text-[48px] lg:text-[52px]"
+                              : "text-3xl sm:text-4xl md:text-[38px] lg:text-[41px]"
+                          }`}
+                        >
+                          {proj.title}
+                        </h3>
+                        <span className="inline-flex items-center gap-1.5 font-sans text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-white/90 group-hover:text-white transition-colors">
+                          <span>VIEW PROJECT</span>
+                          <svg
+                            aria-hidden="true"
+                            className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <line x1="6" y1="18" x2="18" y2="6" />
+                            <polyline points="9 6 18 6 18 15" />
+                          </svg>
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* =========================================================
+                SECTION 5: FAQ — GOOD QUESTIONS.（与上方 FEATURED PROJECTS 左边线对齐 + 整体放大）
+               ========================================================= */}
+            <section className="w-full px-6 sm:px-12 md:px-16 py-28 sm:py-36 md:py-44">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                {/* 左侧大标题 + Something Else? 邮箱框 */}
+                <div className="scroll-reveal lg:col-span-5">
+                  <span className="block font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/75 mb-3">
+                    FAQ
+                  </span>
+                  <h2 className="font-anton text-6xl sm:text-7xl md:text-[86px] lg:text-[94px] uppercase leading-[1.02] tracking-tight text-[#0b0c0b]">
+                    <span className="block">GOOD</span>
+                    <span className="block">QUESTIONS<span className="text-[#F48434]">.</span></span>
+                  </h2>
+
+                  <div className="mt-8 sm:mt-10">
+                    <p className="font-sans text-base sm:text-[18px] font-normal text-[#0b0c0b]/85">
+                      Something Else?
+                    </p>
+                    <a
+                      href="mailto:yunpeiooi@gmail.com"
+                      className="group mt-3 inline-flex items-center gap-3.5 px-5 py-3.5 border border-[#0b0c0b]/75 text-sm sm:text-[16px] font-medium text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        className="w-5 h-5 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                      <span>yunpeiooi@gmail.com</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* 右侧交互手风琴 */}
+                <div className="scroll-reveal lg:col-span-7 w-full">
+                  <div className="draw-line-h h-px w-full bg-[#0b0c0b]/25" />
+                  {FAQ_ITEMS.map((item, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div key={item.q} className="border-b border-[#0b0c0b]/25">
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                          aria-expanded={isOpen}
+                          className="w-full py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                        >
+                          <span className="font-sans text-lg sm:text-[21px] font-medium text-[#0b0c0b] group-hover:opacity-75 transition-opacity">
+                            {item.q}
+                          </span>
+                          <svg
+                            aria-hidden="true"
+                            className={`w-5 h-5 text-[#0b0c0b]/70 shrink-0 transition-transform duration-300 ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <polyline points="6 9 12 15 18 9" />
+                          </svg>
+                        </button>
+
+                        <div
+                          style={{
+                            display: "grid",
+                            gridTemplateRows: isOpen ? "1fr" : "0fr",
+                            transition: "grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1)"
+                          }}
+                        >
+                          <div className="overflow-hidden">
+                            <div className="pb-7 pr-6 max-w-[660px]">
+                              <p className="font-sans text-base sm:text-[17px] leading-relaxed text-[#0b0c0b]/75">
+                                {item.a}
+                              </p>
+                              {item.showBuilders && (
+                                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                                  {/* WordPress */}
+                                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#0b0c0b]/20 bg-[#deded9]/70 text-xs font-semibold text-[#0b0c0b]">
+                                    <svg className="w-4 h-4 fill-current text-[#21759b]" viewBox="0 0 24 24" aria-hidden="true">
+                                      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-8.5 10a8.46 8.46 0 0 1 .78-3.54l4.3 11.78A8.5 8.5 0 0 1 3.5 12zm8.5 8.5a8.58 8.58 0 0 1-2.4-.35l2.55-7.4 2.61 7.15a.67.67 0 0 0 .06.12 8.43 8.43 0 0 1-2.82.48zm1.17-12.48c.51-.03.97-.08.97-.08.46-.05.4-.72-.05-.7 0 0-1.38.11-2.27.11-.84 0-2.24-.11-2.24-.11-.46-.02-.51.67-.05.7 0 0 .43.05.89.08l1.32 3.62-1.86 5.57-3.09-9.19c.51-.03.97-.08.97-.08.46-.05.4-.72-.05-.7 0 0-1.38.11-2.27.11-.16 0-.35 0-.54-.01A8.5 8.5 0 0 1 17.8 6.45a2.12 2.12 0 0 0-1.85 2.09c0 .97.56 1.79 1.16 2.76.45.79.98 1.8.98 3.26 0 1.01-.39 2.19-.9 3.82l-1.18 3.94-3.28-9.76z" />
+                                    </svg>
+                                    <span>WordPress</span>
+                                  </span>
+                                  {/* Wix */}
+                                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#0b0c0b]/20 bg-[#deded9]/70 text-xs font-semibold text-[#0b0c0b]">
+                                    <img src="images/Projects/icons/Wix.png" alt="Wix" className="w-4 h-4 object-contain" />
+                                    <span>Wix</span>
+                                  </span>
+                                  {/* Squarespace */}
+                                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#0b0c0b]/20 bg-[#deded9]/70 text-xs font-semibold text-[#0b0c0b]">
+                                    <svg className="w-4 h-4 fill-current text-[#0b0c0b]" viewBox="0 0 24 24" aria-hidden="true">
+                                      <path d="M21.4 7.7a5.1 5.1 0 0 0-7.2 0l-5.6 5.6a1.7 1.7 0 0 1-2.4-2.4l4.8-4.8a.9.9 0 0 0-1.3-1.3L4.9 9.6a3.5 3.5 0 0 0 5 5l5.6-5.6a3.3 3.3 0 0 1 4.7 4.7l-5.6 5.6a3.3 3.3 0 0 1-4.7 0 .9.9 0 0 0-1.3 1.3 5.1 5.1 0 0 0 7.2 0l5.6-5.6a5.1 5.1 0 0 0 0-7.3z" />
+                                    </svg>
+                                    <span>Squarespace</span>
+                                  </span>
+                                  {/* Framer */}
+                                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#0b0c0b]/20 bg-[#deded9]/70 text-xs font-semibold text-[#0b0c0b]">
+                                    <img src="images/Projects/icons/Framer.png" alt="Framer" className="w-4 h-4 object-contain" />
+                                    <span>Framer</span>
+                                  </span>
+                                  {/* Google Sites */}
+                                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#0b0c0b]/20 bg-[#deded9]/70 text-xs font-semibold text-[#0b0c0b]">
+                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                      <rect x="3" y="3" width="18" height="18" rx="3" fill="#4285F4" />
+                                      <rect x="6.5" y="7" width="11" height="2.4" rx="1" fill="#FFFFFF" />
+                                      <rect x="6.5" y="11" width="6.5" height="6" rx="1" fill="#FFFFFF" />
+                                      <rect x="14.5" y="11" width="3" height="6" rx="1" fill="#DBEAFE" />
+                                    </svg>
+                                    <span>Google Sites</span>
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            {/* =========================================================
+                SECTION 6: DARK COLLAGE CTA — GREAT THINGS BEGINS TOGETHER.
+               ========================================================= */}
+            <section
+              ref={ctaSectionRef}
+              onMouseMove={handleCtaMouseMove}
+              onMouseLeave={handleCtaMouseLeave}
+              className="relative w-full min-h-[600px] sm:min-h-[680px] md:min-h-[740px] flex items-center justify-center bg-[#0b0c0b] text-white py-28 sm:py-36 overflow-hidden"
+              style={{ perspective: "1100px" }}
+            >
+              {/* 四周 3D 球体环形分布作品缩略图（absolute inset-0 铺满整个区块，按景深随鼠标视差移动） */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute inset-0 pointer-events-none"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {CTA_COLLAGE_CARDS.map((card, cIdx) => (
+                  <div
+                    key={cIdx}
+                    ref={(el) => {
+                      ctaCardRefs.current[cIdx] = el;
+                    }}
+                    className={`absolute ${card.pos} ${card.opacity} overflow-hidden rounded-[6px] shadow-[0_20px_44px_rgba(0,0,0,0.55)] ring-1 ring-white/10`}
+                    style={{ willChange: "transform" }}
+                  >
+                    <img
+                      src={card.src}
+                      alt={card.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* 居中主标语与双 CTA 按钮 */}
+              <div className="relative z-10 max-w-[780px] mx-auto px-6 text-center">
+                <h2 className="scroll-reveal font-anton text-5xl sm:text-7xl md:text-[82px] uppercase leading-[1.04] tracking-tight text-white">
+                  <span className="block">GREAT THINGS</span>
+                  <span className="block">BEGINS TOGETHER<span className="text-[#F48434]">.</span></span>
+                </h2>
+
+                <div
+                  className="scroll-reveal mt-10 flex flex-wrap items-center justify-center gap-4"
+                  style={{ transitionDelay: "120ms" }}
+                >
+                  <a
+                    href="contact.html"
+                    className="px-8 py-4 bg-[#F48434] hover:bg-[#ff9447] text-[#0b0c0b] font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+                  >
+                    START A PROJECT
+                  </a>
+
+                  <a
+                    href="projects.html"
+                    className="group inline-flex items-center gap-2 px-8 py-4 border border-white/55 hover:border-white hover:bg-white hover:text-[#0b0c0b] text-white font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <span>EXPLORE THE WORK</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          {/* 全站共享新版深色结构化 Footer */}
+          {window.Footer ? <window.Footer /> : null}
+        </div>
+      );
     }
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    ReactDOM.createRoot(document.getElementById("root")).render(<HomePage />);
   </script>
 </body>
 
