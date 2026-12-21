@@ -50,6 +50,48 @@
       }
     }
 
+    .wipe-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    @keyframes wipeUpIn {
+      0% {
+        transform: translateY(105%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .wipe-title {
+      display: inline-block;
+      transform: translateY(105%);
+      opacity: 0;
+      animation: wipeUpIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fadeUpIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up-in {
+      opacity: 0;
+      animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: opacity, transform;
+    }
+
     .draw-line-h {
       transform: scaleX(0);
       transform-origin: left center;
@@ -442,16 +484,18 @@
                ========================================================= */}
             <section className="w-full pt-32 sm:pt-36 md:pt-40">
               <div className="px-6 text-center pb-10 sm:pb-12">
-                <span className="block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#0b0c0b]/75 mb-2">
+                <span className="fade-up-in block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#0b0c0b]/75 mb-2">
                   MY WORK
                 </span>
-                <h1 className="font-anton text-6xl sm:text-7xl md:text-[88px] lg:text-[96px] uppercase leading-none tracking-tight text-[#0b0c0b]">
-                  PROJECTS<span className="text-[#F48434]">.</span>
-                </h1>
+                <div className="wipe-mask">
+                  <h1 className="wipe-title font-anton text-6xl sm:text-7xl md:text-[88px] lg:text-[96px] uppercase leading-none tracking-tight text-[#0b0c0b]">
+                    PROJECTS<span className="text-[#F48434]">.</span>
+                  </h1>
+                </div>
               </div>
 
               {/* Filter 条（整体居中 + 深灰底白字选中/Hover） */}
-              <div className="w-full border-t border-b border-[#0b0c0b]/60 px-6 sm:px-12 md:px-16 py-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <div className="fade-up-in w-full border-t border-b border-[#0b0c0b]/60 px-6 sm:px-12 md:px-16 py-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4" style={{ animationDelay: "120ms" }}>
                 <span className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b0c0b]/80">
                   FILTER
                 </span>
@@ -487,7 +531,7 @@
                 onMouseLeave={() => setShowPosterCursor(false)}
                 className="poster-cursor-zone grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-[#0b0c0b]/30"
               >
-                {visibleProjects.map((proj) => {
+                {visibleProjects.map((proj, pIdx) => {
                   const Tag = proj.deployed && proj.href ? "a" : "div";
                   return (
                     <Tag
@@ -495,7 +539,8 @@
                       href={proj.deployed && proj.href ? proj.href : undefined}
                       target={proj.deployed && proj.href ? "_blank" : undefined}
                       rel={proj.deployed && proj.href ? "noreferrer" : undefined}
-                      className="group relative aspect-[3/3.45] overflow-hidden bg-[#161816] border-b border-r border-[#0b0c0b]/25 flex flex-col justify-between p-6 sm:p-8 text-center text-white"
+                      style={{ transitionDelay: `${(pIdx % 3) * 75}ms` }}
+                      className="scroll-reveal group relative aspect-[3/3.45] overflow-hidden bg-[#161816] border-b border-r border-[#0b0c0b]/25 flex flex-col justify-between p-6 sm:p-8 text-center text-white"
                     >
                       <img
                         src={proj.img}
@@ -626,8 +671,8 @@
 
                     if (col.id === "nrc-2026") {
                       slides = [
-                        findByTitle("Front Page v4"),
                         findByTitle("Front Page v5"),
+                        findByTitle("Front Page v4"),
                         findByTitle("Last Page v6")
                       ].filter(Boolean);
                     } else if (col.id === "bp-fellowship-77") {
@@ -661,7 +706,7 @@
                             openCollection(col);
                           }
                         }}
-                        className="group relative aspect-square border-b border-r border-[#0b0c0b]/55 flex flex-col justify-between overflow-hidden cursor-pointer hover:bg-[#dadad4]/60 transition-colors duration-300"
+                        className="scroll-reveal group relative aspect-square border-b border-r border-[#0b0c0b]/55 flex flex-col justify-between overflow-hidden cursor-pointer hover:bg-[#dadad4]/60 transition-colors duration-300"
                       >
                         <div className="relative z-10 p-6 sm:p-8 pb-0">
                           <span className="block font-sans text-sm sm:text-[15px] font-medium text-[#0b0c0b]/65">
@@ -672,10 +717,10 @@
                           </h3>
                         </div>
 
-                        {/* PDF / 单图卡片：按设计图在下方铺整块横向矩形框；多图卡片：右下角逆时针微倾扇形叠放 */}
+                        {/* PDF / 单图卡片：加白边横向框；多图卡片：右下角逆时针微倾扇形叠放（带白边） */}
                         {slides.length === 1 || (col.items[0] && col.items[0].mediaType === "pdf") ? (
                           <div className="w-full px-6 sm:px-8 pb-6 sm:pb-8 pt-6 mt-auto">
-                            <div className="w-full aspect-[16/10] border border-[#0b0c0b]/45 bg-white overflow-hidden shadow-sm">
+                            <div className="w-full aspect-[16/10] p-1.5 sm:p-2 bg-white border border-[#0b0c0b]/35 overflow-hidden shadow-sm">
                               {slides[0] && (
                                 <img
                                   src={getThumb(slides[0])}
@@ -690,7 +735,7 @@
                         ) : (
                           <div className="relative w-full flex-1 pointer-events-none">
                             {slides[2] && (
-                              <div className="absolute right-[26%] -bottom-10 w-[48%] min-h-[78%] rounded-t-[4px] overflow-hidden bg-white border border-[#0b0c0b]/25 shadow-md -rotate-[16deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[20deg] group-hover:-translate-x-3 group-hover:-translate-y-2 flex items-center justify-center">
+                              <div className="absolute right-[26%] -bottom-10 w-[48%] min-h-[78%] p-1.5 bg-white rounded-t-[4px] overflow-hidden border border-[#0b0c0b]/20 shadow-md -rotate-[16deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[20deg] group-hover:-translate-x-3 group-hover:-translate-y-2 flex items-start justify-center">
                                 <img
                                   src={getThumb(slides[2])}
                                   alt=""
@@ -701,12 +746,12 @@
                               </div>
                             )}
                             {slides[1] && (
-                              <div className="absolute right-[10%] -bottom-8 w-[52%] min-h-[84%] rounded-t-[4px] overflow-hidden bg-white border border-[#0b0c0b]/25 shadow-md -rotate-[10deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[13deg] group-hover:-translate-y-3">
+                              <div className="absolute right-[10%] -bottom-8 w-[52%] min-h-[84%] p-1.5 bg-white rounded-t-[4px] overflow-hidden border border-[#0b0c0b]/20 shadow-md -rotate-[10deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[13deg] group-hover:-translate-y-3">
                                 <img src={getThumb(slides[1])} alt="" loading="lazy" decoding="async" className="w-full h-auto block" />
                               </div>
                             )}
                             {slides[0] && (
-                              <div className="absolute -right-[7%] -bottom-6 w-[56%] min-h-[90%] rounded-t-[4px] overflow-hidden bg-white border border-[#0b0c0b]/30 shadow-lg -rotate-[4deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[6deg] group-hover:translate-x-1 group-hover:-translate-y-4">
+                              <div className="absolute -right-[7%] -bottom-6 w-[56%] min-h-[90%] p-1.5 bg-white rounded-t-[4px] overflow-hidden border border-[#0b0c0b]/25 shadow-lg -rotate-[4deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[6deg] group-hover:translate-x-1 group-hover:-translate-y-4">
                                 <img src={getThumb(slides[0])} alt={col.title} loading="lazy" decoding="async" className="w-full h-auto block" />
                               </div>
                             )}
