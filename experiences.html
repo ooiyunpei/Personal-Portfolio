@@ -103,7 +103,8 @@
       { id: "personal", label: "Personal Projects." },
       { id: "wordpress", label: "WordPress" },
       { id: "wix", label: "Wix" },
-      { id: "framer", label: "Framer" }
+      { id: "framer", label: "Framer" },
+      { id: "google-sites", label: "Google Sites" }
     ];
 
     const PROJECTS_V2 = [
@@ -187,6 +188,24 @@
         href: null,
         deployed: false,
         filters: ["personal"]
+      },
+      {
+        id: "yp-digital-art",
+        title: "YP'S DIGITAL ART JOURNEY",
+        tag: "PERSONAL PROJECT · WIX",
+        img: "images/Home/Q_Yunpei.jpg",
+        href: null,
+        deployed: false,
+        filters: ["personal", "wix"]
+      },
+      {
+        id: "yunpei-scout",
+        title: "YUNPEI'S SCOUT JOURNEY",
+        tag: "PERSONAL PROJECT · GOOGLE SITES",
+        img: "images/Home/ABT_SEC_D4P.jpeg",
+        href: null,
+        deployed: false,
+        filters: ["personal", "google-sites"]
       }
     ];
 
@@ -394,12 +413,12 @@
                 </h1>
               </div>
 
-              {/* Filter 条 */}
-              <div className="w-full border-t border-b border-[#0b0c0b]/60 px-6 sm:px-12 md:px-16 py-4 flex flex-wrap items-center gap-3 sm:gap-4">
-                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b0c0b]/80 mr-2">
+              {/* Filter 条（整体居中 + 深灰底白字选中/Hover） */}
+              <div className="w-full border-t border-b border-[#0b0c0b]/60 px-6 sm:px-12 md:px-16 py-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b0c0b]/80">
                   FILTER
                 </span>
-                <div role="tablist" aria-label="Filter projects" className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <div role="tablist" aria-label="Filter projects" className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                   {FILTER_TABS.map((tab) => {
                     const isActive = activeFilter === tab.id;
                     return (
@@ -412,10 +431,10 @@
                           setActiveFilter(tab.id);
                           setShowAllProjects(false);
                         }}
-                        className={`h-[36px] sm:h-[40px] px-4 sm:px-5 min-w-[96px] sm:min-w-[118px] text-xs sm:text-[13px] tracking-[-0.01em] transition-all duration-200 cursor-pointer ${
+                        className={`h-[36px] sm:h-[40px] px-4 sm:px-5 min-w-[96px] sm:min-w-[114px] text-xs sm:text-[13px] tracking-[-0.01em] transition-all duration-200 cursor-pointer ${
                           isActive
-                            ? "bg-[#141514] text-[#F48434] border border-[#141514] font-semibold"
-                            : "bg-transparent text-[#0b0c0b] border border-[#0b0c0b]/45 hover:border-[#0b0c0b] font-medium"
+                            ? "bg-[#2B2D2B] text-white border border-[#2B2D2B] font-semibold"
+                            : "bg-transparent text-[#0b0c0b] border border-[#0b0c0b]/45 hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] font-medium"
                         }`}
                       >
                         {tab.label}
@@ -479,17 +498,23 @@
                 })}
               </div>
 
-              {/* MORE ARCHIVES 按钮 */}
-              <div className="py-12 sm:py-14 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllProjects((prev) => !prev)}
-                  className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200 cursor-pointer"
-                >
-                  <span>{showAllProjects ? "SHOW LESS" : "MORE ARCHIVES"}</span>
-                  <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                </button>
-              </div>
+              {/* MORE ARCHIVES (剩余数量) 按钮 */}
+              {filteredProjects.length > 9 && (
+                <div className="py-12 sm:py-14 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllProjects((prev) => !prev)}
+                    className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200 cursor-pointer"
+                  >
+                    <span>
+                      {showAllProjects
+                        ? "SHOW LESS"
+                        : `MORE ARCHIVES (${filteredProjects.length - 9})`}
+                    </span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </button>
+                </div>
+              )}
             </section>
 
             {/* =========================================================
@@ -656,9 +681,13 @@
                   <button
                     type="button"
                     onClick={() => setShowAllVisuals((prev) => !prev)}
-                    className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b0c0b] hover:bg-[#0b0c0b] hover:text-[#e3e3df] transition-all duration-200 cursor-pointer"
+                    className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200 cursor-pointer"
                   >
-                    <span>{showAllVisuals ? "SHOW LESS" : "MORE ARCHIVES"}</span>
+                    <span>
+                      {showAllVisuals
+                        ? "SHOW LESS"
+                        : `MORE ARCHIVES (${designCollections.length - 9})`}
+                    </span>
                     <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                   </button>
                 </div>
