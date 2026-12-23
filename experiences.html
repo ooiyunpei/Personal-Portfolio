@@ -1,19 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" class="min-h-full">
+<html lang="en" class="h-full">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects 2.0 Prototype | Ooi Yun Pei</title>
+  <title>Projects (Archived Layout) | Ooi Yun Pei</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#e3e3df" />
   <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
+  <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ooi Yun Pei Portfolio" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:url" content="https://yunpeiooi.my/projects.html" />
+  <meta property="og:title" content="Projects &amp; Design Portfolio | Ooi Yun Pei" />
+  <meta property="og:description"
+    content="Curated collection of corporate websites, web applications, Roblox games, UI/UX prototypes, and visual design works by Ooi Yun Pei." />
+  <meta property="og:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projects &amp; Design Portfolio | Ooi Yun Pei" />
+  <meta name="twitter:description"
+    content="Curated collection of corporate websites, web applications, Roblox games, UI/UX prototypes, and visual design works by Ooi Yun Pei." />
+  <meta name="twitter:image" content="https://yunpeiooi.my/images/og-cover.jpg" />
+
+  <!-- Structured Data (CollectionPage + BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://yunpeiooi.my/projects.html#webpage",
+        "url": "https://yunpeiooi.my/projects.html",
+        "name": "Projects & Design Portfolio | Ooi Yun Pei",
+        "description": "Web applications, client solutions, Roblox games, UI/UX prototypes, and graphic design works by Ooi Yun Pei.",
+        "isPartOf": { "@id": "https://yunpeiooi.my/#website" },
+        "author": { "@id": "https://yunpeiooi.my/#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yunpeiooi.my/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://yunpeiooi.my/projects.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Devicon 图标库 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Jomhuria&family=Teachers:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
@@ -24,12 +72,23 @@
         extend: {
           fontFamily: {
             anton: ["Anton", "sans-serif"],
-            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
-            sans: ["Plus Jakarta Sans", "sans-serif"]
+            jomhuria: ["Jomhuria", "cursive"],
+            teachers: ["Teachers", "sans-serif"],
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+          },
+          colors: {
+            portfolio: {
+              bg: "#e3e3df",
+              sage: "#95A493",
+              dark: "#0b0c0b",
+              card: "#161816",
+              inactive: "#7C837A",
+              darkBrown: "#4A3525",
+            }
           }
         }
       }
-    };
+    }
   </script>
 
   <!-- React 18 (Production) & Babel CDN -->
@@ -37,955 +96,212 @@
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-  <!-- Data & Shared Components -->
-  <script src="Projects/designCvData.js"></script>
-  <script type="text/babel" src="Home/TopBar.js"></script>
-  <script type="text/babel" src="Home/Footer.js"></script>
-
   <style>
-    @media (hover: hover) and (pointer: fine) {
-      .poster-cursor-zone,
-      .poster-cursor-zone * {
-        cursor: none !important;
-      }
-    }
-
+    /* 标题动效 */
     .wipe-mask {
       display: block;
       overflow: hidden;
-      padding-bottom: 0.06em;
-    }
-
-    @keyframes wipeUpIn {
-      0% {
-        transform: translateY(105%);
-        opacity: 0;
-      }
-      100% {
-        transform: translateY(0);
-        opacity: 1;
-      }
+      padding-bottom: 0.08em;
     }
 
     .wipe-title {
       display: inline-block;
       transform: translateY(105%);
       opacity: 0;
-      animation: wipeUpIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: wipeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
     }
 
-    @keyframes fadeUpIn {
+    @keyframes wipeUp {
+      0% {
+        transform: translateY(105%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .fade-float-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: floatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatIn {
+      0% {
+        transform: translateY(16px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* 三行跑马灯无缝动画 */
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes scrollRight {
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: scrollLeft 32s linear infinite;
+    }
+
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: scrollRight 32s linear infinite;
+    }
+
+    .animate-marquee-left-fast {
+      display: flex;
+      width: max-content;
+      animation: scrollLeft 28s linear infinite;
+    }
+
+    .animate-marquee-left:hover,
+    .animate-marquee-right:hover,
+    .animate-marquee-left-fast:hover {
+      animation-play-state: paused;
+    }
+
+    /* 边缘遮罩 */
+    .mask-gradient-full {
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+    /* 卡片立柱工程网格图案 */
+    .pillar-card-pattern {
+      background-color: #deded9;
+      background-image:
+        radial-gradient(rgba(11, 12, 11, 0.22) 0.8px, transparent 0.8px),
+        linear-gradient(to right, rgba(11, 12, 11, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 12, 11, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px, 32px 32px, 32px 32px;
+    }
+
+    .pillar-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(11, 12, 11, 0.55);
+      box-shadow: 0 20px 35px -10px rgba(11, 12, 11, 0.12);
+    }
+
+    /* V2 阶梯浮入动效 (切换 Category 或 List/Grid 时顺滑重放) */
+    @keyframes v2StaggerUp {
       0% {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(22px);
       }
       100% {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
-    .fade-up-in {
+    .v2-stagger-item {
       opacity: 0;
-      animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      will-change: opacity, transform;
+      animation: v2StaggerUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
     }
 
-    .draw-line-h {
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+    /* 在项目图片区域隐藏原生鼠标，让自定义圆点丝滑变形为 View / Deploying Soon 圆球 */
+    @media (hover: hover) and (pointer: fine) {
+      .project-cursor-zone,
+      .project-cursor-zone * {
+        cursor: none !important;
+      }
     }
 
-    .draw-line-h[data-drawn="true"] {
-      transform: scaleX(1);
+    /* 暗色弹窗专属极简无白底滚动条 */
+    .dark-modal-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.26) transparent;
     }
-
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-
-    .scroll-reveal[data-drawn="true"] {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     .dark-modal-scroll::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
+      height: 6px;
     }
     .dark-modal-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 9999px;
+      background: transparent;
     }
     .dark-modal-scroll::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.24);
       border-radius: 9999px;
     }
     .dark-modal-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.44);
+    }
+    .dark-modal-scroll::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
     }
   </style>
 </head>
 
-<body class="min-h-screen bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
-  <div id="root" class="min-h-screen"></div>
+<body
+  class="min-h-full bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
+  <script src="Home/Preloader.js"></script>
+  <div id="root" class="min-h-full">
+    <main class="sr-only">
+      <h1>Projects &amp; Design Portfolio — Ooi Yun Pei</h1>
+      <p>A curated collection of web applications, client solutions, Roblox games, UI/UX prototypes, and visual design
+        works built by Ooi Yun Pei.</p>
+      <ul>
+        <li><a href="https://genesistech.com.my">Genesis Tech Solutions — Official Corporate Website Revamp</a></li>
+        <li><a href="https://presmat.com">Presgrave &amp; Matthews — Law Firm Website Redesign</a></li>
+        <li>Food Ordering System — College Web Application</li>
+        <li><a href="https://yunpeiooi.my">Personal Portfolio — React &amp; Tailwind CSS</a></li>
+        <li><a href="https://github.com/Sxmen07/StepCare">StepCare — Healthcare Provider System</a></li>
+        <li><a href="https://www.roblox.com/games/2496924882/Laser-Tag">Laser Tag — Multiplayer Roblox Arena Game</a>
+        </li>
+      </ul>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </main>
+  </div>
 
+  <!-- 按顺序引入拆分出的数据和组件 -->
+  <script src="Projects/projectsData.js"></script>
+  <script src="Projects/designCvData.js"></script>
+  <script type="text/babel" src="Home/TopBar.js"></script>
+  <script type="text/babel" src="Home/Footer.js"></script>
+  <script type="text/babel" src="Projects/ProjectsApp.js"></script>
+
+  <!-- 执行挂载 -->
   <script type="text/babel">
-    const { useState, useEffect, useRef } = React;
-
-    const FILTER_TABS = [
-      { id: "all", label: "All Work." },
-      { id: "client", label: "Client Project." },
-      { id: "college", label: "College Project." },
-      { id: "personal", label: "Personal Projects." },
-      { id: "wordpress", label: "WordPress" },
-      { id: "wix", label: "Wix" },
-      { id: "framer", label: "Framer" },
-      { id: "google-sites", label: "Google Sites" }
-    ];
-
-    const PROJECTS_V2 = [
-      {
-        id: "genesis",
-        title: "GENESIS TECH SOLUTION",
-        tag: "OFFICIAL WEBSITE · WEBSITE REVAMP · WORDPRESS",
-        img: "images/Projects/cards_bg/G.png",
-        href: "https://genesistech.com.my",
-        deployed: true,
-        filters: ["client", "wordpress"]
-      },
-      {
-        id: "presmat",
-        title: "PRESGRAVE & MATTHEWS",
-        tag: "LEGAL FIRM · WEBSITE REVAMP · WORDPRESS",
-        img: "images/Projects/cards_bg/Presmat1.png",
-        href: "https://presmat.com",
-        deployed: true,
-        filters: ["client", "wordpress"]
-      },
-      {
-        id: "cheezburg",
-        title: "CHEEZBURG",
-        tag: "COLLEGE PROJECT",
-        img: "images/Projects/cards_bg/Burger1.png",
-        href: null,
-        deployed: false,
-        filters: ["college"]
-      },
-      {
-        id: "stepcare",
-        title: "STEPCARE",
-        tag: "HEALTHCARE WEB APP · COLLEGE PROJECT",
-        img: "images/Projects/cards_bg/StepCare.png",
-        href: "https://github.com/Sxmen07/StepCare",
-        deployed: true,
-        filters: ["college"]
-      },
-      {
-        id: "lasertag",
-        title: "LASER TAG",
-        tag: "ROBLOX EXPERIENCE · PERSONAL PROJECT",
-        img: "images/Projects/cards_bg/LaserTag.png",
-        href: "https://www.roblox.com/games/2496924882/Laser-Tag",
-        deployed: true,
-        filters: ["personal"]
-      },
-      {
-        id: "21gts",
-        title: "KUMPULAN 21GTS",
-        tag: "SCOUTING · WEBSITE REVAMP",
-        img: "images/Projects/cards_bg/2.png",
-        href: "https://hengeescouts.org",
-        deployed: true,
-        filters: ["client", "wordpress"]
-      },
-      {
-        id: "junyi",
-        title: "JUNYI'S PORTFOLIO",
-        tag: "PERSONAL PORTFOLIO · FRAMER",
-        img: "images/Projects/cards_bg/Presmat2.png",
-        href: null,
-        deployed: false,
-        filters: ["client", "framer"]
-      },
-      {
-        id: "unitrack",
-        title: "UNITRACK",
-        tag: "ACADEMIC WEB PLATFORM · COLLEGE PROJECT",
-        img: "images/Projects/cards_bg/Presmat1.png",
-        href: null,
-        deployed: false,
-        filters: ["college"]
-      },
-      {
-        id: "death-calc",
-        title: "DEATH CALCULATOR",
-        tag: "INTERACTIVE WEB APP · PERSONAL PROJECT",
-        img: "images/Projects/cards_bg/Presmat1.png",
-        href: null,
-        deployed: false,
-        filters: ["personal"]
-      },
-      {
-        id: "yp-digital-art",
-        title: "YP'S DIGITAL ART JOURNEY",
-        tag: "PERSONAL PROJECT · WIX",
-        img: "images/Home/Q_Yunpei.jpg",
-        href: null,
-        deployed: false,
-        filters: ["personal", "wix"]
-      },
-      {
-        id: "yunpei-scout",
-        title: "YUNPEI'S SCOUT JOURNEY",
-        tag: "PERSONAL PROJECT · GOOGLE SITES",
-        img: "images/Home/ABT_SEC_D4P.jpeg",
-        href: null,
-        deployed: false,
-        filters: ["personal", "google-sites"]
-      }
-    ];
-
-    const ONGOING_WORK = [
-      { name: "Heng Ee Scouts", type: "Website Revamp", progress: 80, eta: "Ships Jan 2027" },
-      { name: "Anonymous Designer", type: "Personal Portfolio", progress: 20, eta: "Ships Feb 2027" }
-    ];
-
-    const CTA_COLLAGE_CARDS = [
-      {
-        src: "images/Projects/cards_bg/Presmat1.png",
-        alt: "Presgrave & Matthews",
-        pos: "top-[9%] left-[5%] w-[138px] lg:w-[162px] h-[176px] lg:h-[204px]",
-        opacity: "opacity-75",
-        depth: 1.45
-      },
-      {
-        src: "images/Projects/cards_bg/StepCare.png",
-        alt: "StepCare",
-        pos: "top-[7%] left-[28%] w-[148px] lg:w-[172px] h-[92px] lg:h-[108px]",
-        opacity: "opacity-45",
-        depth: -0.9
-      },
-      {
-        src: "images/Projects/cards_bg/LaserTag.png",
-        alt: "Laser Tag",
-        pos: "top-[8%] right-[24%] w-[152px] lg:w-[178px] h-[94px] lg:h-[110px]",
-        opacity: "opacity-65",
-        depth: 1.15
-      },
-      {
-        src: "images/Home/Q_Yunpei.jpg",
-        alt: "Yunpei Avatar",
-        pos: "top-[12%] right-[5%] w-[124px] lg:w-[146px] h-[124px] lg:h-[146px]",
-        opacity: "opacity-50",
-        depth: -1.1
-      },
-      {
-        src: "Design_CV/Thumbnail%20for%20Drinkle%20PDF.png",
-        alt: "Drinkle UI/UX",
-        pos: "bottom-[9%] left-[7%] w-[162px] lg:w-[192px] h-[102px] lg:h-[120px]",
-        opacity: "opacity-70",
-        depth: 1.55
-      },
-      {
-        src: "images/Projects/cards_bg/Burger1.png",
-        alt: "CheezBurg",
-        pos: "bottom-[7%] left-[32%] w-[114px] lg:w-[132px] h-[114px] lg:h-[132px]",
-        opacity: "opacity-45",
-        depth: -0.85
-      },
-      {
-        src: "Design_CV/Thumbnail%20for%20BRS%20PDF.png",
-        alt: "Book Reservation System",
-        pos: "bottom-[9%] right-[27%] w-[154px] lg:w-[180px] h-[96px] lg:h-[112px]",
-        opacity: "opacity-60",
-        depth: 1.05
-      },
-      {
-        src: "images/Projects/cards_bg/G.png",
-        alt: "Genesis Tech Solution",
-        pos: "bottom-[8%] right-[5%] w-[138px] lg:w-[162px] h-[164px] lg:h-[192px]",
-        opacity: "opacity-75",
-        depth: 1.6
-      }
-    ];
-
-    function ProjectsV2Prototype() {
-      const [activeFilter, setActiveFilter] = useState("all");
-      const [showAllProjects, setShowAllProjects] = useState(false);
-      const [showAllVisuals, setShowAllVisuals] = useState(false);
-      const [showPosterCursor, setShowPosterCursor] = useState(false);
-
-      // Visual Design Modal State
-      const [activeCol, setActiveCol] = useState(null);
-      const [modalView, setModalView] = useState("grid");
-      const [slideIdx, setSlideIdx] = useState(0);
-
-      const cursorRef = useRef(null);
-      const mousePos = useRef({ x: -120, y: -120 });
-      const smoothPos = useRef({ x: -120, y: -120 });
-
-      const ctaSectionRef = useRef(null);
-      const ctaCardRefs = useRef([]);
-      const ctaTarget = useRef({ x: 0, y: 0 });
-      const ctaCurrent = useRef({ x: 0, y: 0 });
-
-      const rawCollections = window.designCvCollections || [];
-      const VISUAL_ORDER = [
-        "bp-fellowship-77",
-        "nrc-2026",
-        "merdeka-hike-2025",
-        "social-justice-day",
-        "other-scout-materials",
-        "social-penang-heritage-day",
-        "social-womens-day",
-        "social-women-changed-world",
-        "social-working-women-spkk",
-        "social-volunteer-day",
-        "internship-2025",
-        "rover-gathering",
-        "freelance-youtube-banner",
-        "uiux-drinkle",
-        "uiux-book-reservation"
-      ];
-      const designCollections = [...rawCollections].sort((a, b) => {
-        const ia = VISUAL_ORDER.indexOf(a.id);
-        const ib = VISUAL_ORDER.indexOf(b.id);
-        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-      });
-      const filteredProjects =
-        activeFilter === "all"
-          ? PROJECTS_V2
-          : PROJECTS_V2.filter((p) => p.filters.includes(activeFilter));
-      const visibleProjects = showAllProjects ? filteredProjects : filteredProjects.slice(0, 9);
-      const visibleVisuals = showAllVisuals ? designCollections : designCollections.slice(0, 9);
-
-      useEffect(() => {
-        let rafId = null;
-        const onMove = (e) => {
-          mousePos.current.x = e.clientX;
-          mousePos.current.y = e.clientY;
-        };
-        const animate = () => {
-          smoothPos.current.x += (mousePos.current.x - smoothPos.current.x) * 0.22;
-          smoothPos.current.y += (mousePos.current.y - smoothPos.current.y) * 0.22;
-          if (cursorRef.current) {
-            cursorRef.current.style.transform = `translate3d(${smoothPos.current.x}px, ${smoothPos.current.y}px, 0) translate(-50%, -50%)`;
-          }
-
-          ctaCurrent.current.x += (ctaTarget.current.x - ctaCurrent.current.x) * 0.08;
-          ctaCurrent.current.y += (ctaTarget.current.y - ctaCurrent.current.y) * 0.08;
-          const cx = ctaCurrent.current.x;
-          const cy = ctaCurrent.current.y;
-          CTA_COLLAGE_CARDS.forEach((card, idx) => {
-            const el = ctaCardRefs.current[idx];
-            if (!el) return;
-            const d = card.depth;
-            el.style.transform = `translate3d(${(cx * d * 24).toFixed(2)}px, ${(cy * d * 18).toFixed(2)}px, ${(d * 18).toFixed(1)}px) rotateY(${(cx * d * 5.5).toFixed(2)}deg) rotateX(${(-cy * d * 5.5).toFixed(2)}deg)`;
-          });
-
-          rafId = requestAnimationFrame(animate);
-        };
-        window.addEventListener("mousemove", onMove, { passive: true });
-        rafId = requestAnimationFrame(animate);
-        return () => {
-          window.removeEventListener("mousemove", onMove);
-          if (rafId) cancelAnimationFrame(rafId);
-        };
-      }, []);
-
-      useEffect(() => {
-        const targets = document.querySelectorAll(".draw-line-h, .scroll-reveal");
-        if (!targets.length) return;
-        if (!("IntersectionObserver" in window)) {
-          targets.forEach((el) => { el.dataset.drawn = "true"; });
-          return;
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.dataset.drawn = "true";
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
-        );
-        targets.forEach((el) => observer.observe(el));
-        return () => observer.disconnect();
-      }, [activeFilter, showAllVisuals]);
-
-      useEffect(() => {
-        const onKey = (e) => {
-          if (e.key === "Escape") setActiveCol(null);
-          if (activeCol && activeCol.items.length > 1 && modalView === "single") {
-            if (e.key === "ArrowLeft") {
-              setSlideIdx((prev) => (prev - 1 + activeCol.items.length) % activeCol.items.length);
-            } else if (e.key === "ArrowRight") {
-              setSlideIdx((prev) => (prev + 1) % activeCol.items.length);
-            }
-          }
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-      }, [activeCol, modalView]);
-
-      const openCollection = (col) => {
-        setActiveCol(col);
-        setSlideIdx(0);
-        setModalView(col.items.length > 1 ? "grid" : "single");
-      };
-
-      const handleCtaMouseMove = (e) => {
-        if (!ctaSectionRef.current) return;
-        const rect = ctaSectionRef.current.getBoundingClientRect();
-        ctaTarget.current.x = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
-        ctaTarget.current.y = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
-      };
-
-      const currentSlide = activeCol ? activeCol.items[slideIdx] || activeCol.items[0] : null;
-      const prevSlide =
-        activeCol && activeCol.items.length > 1
-          ? activeCol.items[(slideIdx - 1 + activeCol.items.length) % activeCol.items.length]
-          : null;
-      const nextSlide =
-        activeCol && activeCol.items.length > 1
-          ? activeCol.items[(slideIdx + 1) % activeCol.items.length]
-          : null;
-
-      return (
-        <div className="relative w-full min-h-screen flex flex-col bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
-          {/* 白色圆形 ↗ 跟随光标 */}
-          <div
-            ref={cursorRef}
-            aria-hidden="true"
-            className={`hidden md:flex fixed top-0 left-0 z-[9998] pointer-events-none w-24 h-24 rounded-full bg-white text-[#0b0c0b] items-center justify-center shadow-[0_14px_34px_rgba(0,0,0,0.3)] transition-opacity duration-200 ${
-              showPosterCursor ? "opacity-100" : "opacity-0"
-            }`}
-            style={{ willChange: "transform, opacity" }}
-          >
-            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="6" y1="18" x2="18" y2="6" />
-              <polyline points="9 6 18 6 18 15" />
-            </svg>
-          </div>
-
-          {window.TopBar ? <window.TopBar /> : null}
-
-          <main className="w-full flex-1">
-            {/* =========================================================
-                SECTION 1: MY WORK / PROJECTS. + FILTER BAR + 3-COL POSTER GRID
-               ========================================================= */}
-            <section className="w-full pt-32 sm:pt-36 md:pt-40">
-              <div className="px-6 text-center pb-10 sm:pb-12">
-                <span className="fade-up-in block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#0b0c0b]/75 mb-2">
-                  MY WORK
-                </span>
-                <div className="wipe-mask">
-                  <h1 className="wipe-title font-anton text-6xl sm:text-7xl md:text-[88px] lg:text-[96px] uppercase leading-none tracking-tight text-[#0b0c0b]">
-                    PROJECTS<span className="text-[#F48434]">.</span>
-                  </h1>
-                </div>
-              </div>
-
-              {/* Filter 条（整体居中 + 深灰底白字选中/Hover） */}
-              <div className="fade-up-in w-full border-t border-b border-[#0b0c0b]/60 px-6 sm:px-12 md:px-16 py-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4" style={{ animationDelay: "120ms" }}>
-                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b0c0b]/80">
-                  FILTER
-                </span>
-                <div role="tablist" aria-label="Filter projects" className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                  {FILTER_TABS.map((tab) => {
-                    const isActive = activeFilter === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => {
-                          setActiveFilter(tab.id);
-                          setShowAllProjects(false);
-                        }}
-                        className={`h-[36px] sm:h-[40px] px-4 sm:px-5 min-w-[96px] sm:min-w-[114px] text-xs sm:text-[13px] tracking-[-0.01em] transition-all duration-200 cursor-pointer ${
-                          isActive
-                            ? "bg-[#2B2D2B] text-white border border-[#2B2D2B] font-semibold"
-                            : "bg-transparent text-[#0b0c0b] border border-[#0b0c0b]/45 hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] font-medium"
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 3 列全幅竖版作品海报网格 */}
-              <div
-                onMouseEnter={() => setShowPosterCursor(true)}
-                onMouseLeave={() => setShowPosterCursor(false)}
-                className="poster-cursor-zone grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-[#0b0c0b]/30"
-              >
-                {visibleProjects.map((proj, pIdx) => {
-                  const Tag = proj.deployed && proj.href ? "a" : "div";
-                  return (
-                    <Tag
-                      key={proj.id}
-                      href={proj.deployed && proj.href ? proj.href : undefined}
-                      target={proj.deployed && proj.href ? "_blank" : undefined}
-                      rel={proj.deployed && proj.href ? "noreferrer" : undefined}
-                      style={{ transitionDelay: `${(pIdx % 3) * 75}ms` }}
-                      className="scroll-reveal group relative aspect-[3/3.45] overflow-hidden bg-[#161816] border-b border-r border-[#0b0c0b]/25 flex flex-col justify-between p-6 sm:p-8 text-center text-white"
-                    >
-                      <img
-                        src={proj.img}
-                        alt={proj.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0"
-                        style={{
-                          background:
-                            "linear-gradient(180deg, rgba(11,12,11,0.58) 0%, rgba(11,12,11,0.18) 45%, rgba(11,12,11,0.82) 100%)"
-                        }}
-                      />
-                      <span className="relative z-10 font-sans text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-white/95 leading-snug max-w-[260px] mx-auto">
-                        {proj.tag}
-                      </span>
-
-                      <div className="relative z-10">
-                        <h2 className="font-anton text-3xl sm:text-4xl md:text-[42px] uppercase tracking-tight leading-none text-white drop-shadow-sm mb-4">
-                          {proj.title}
-                        </h2>
-                        <span className="inline-flex items-center gap-1.5 font-sans text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-white/90">
-                          <span>{proj.deployed ? "VISIT SITE" : "DEPLOYING SOON"}</span>
-                          {proj.deployed && (
-                            <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <line x1="6" y1="18" x2="18" y2="6" />
-                              <polyline points="9 6 18 6 18 15" />
-                            </svg>
-                          )}
-                        </span>
-                      </div>
-                    </Tag>
-                  );
-                })}
-              </div>
-
-              {/* MORE ARCHIVES (剩余数量) 按钮 */}
-              {filteredProjects.length > 9 && (
-                <div className="py-12 sm:py-14 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setShowAllProjects((prev) => !prev)}
-                    className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200 cursor-pointer"
-                  >
-                    <span>
-                      {showAllProjects
-                        ? "SHOW LESS"
-                        : `MORE ARCHIVES (${filteredProjects.length - 9})`}
-                    </span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                  </button>
-                </div>
-              )}
-            </section>
-
-            {/* =========================================================
-                SECTION 2: CURRENTLY WORKING / WORK IN PROGRESS.
-               ========================================================= */}
-            <section className="w-full px-6 sm:px-12 md:px-16 pt-10 sm:pt-16 pb-20 sm:pb-28">
-              <div className="scroll-reveal mb-8 sm:mb-10">
-                <span className="block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/75 mb-2">
-                  CURRENTLY WORKING
-                </span>
-                <h2 className="font-anton text-5xl sm:text-6xl md:text-[74px] uppercase leading-none tracking-tight text-[#0b0c0b]">
-                  WORK IN PROGRESS<span className="text-[#F48434]">.</span>
-                </h2>
-              </div>
-
-              <div className="scroll-reveal w-full border border-[#0b0c0b]/60">
-                {ONGOING_WORK.map((item, idx) => (
-                  <div
-                    key={item.name}
-                    className={`px-6 sm:px-10 md:px-12 py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 ${
-                      idx > 0 ? "border-t border-[#0b0c0b]/35" : ""
-                    }`}
-                  >
-                    <div className="md:col-span-3 font-sans text-lg sm:text-[21px] font-bold text-[#0b0c0b]">
-                      {item.name}
-                    </div>
-                    <div className="md:col-span-3 font-sans text-sm sm:text-[16px] text-[#0b0c0b]/85">
-                      {item.type}
-                    </div>
-                    <div className="md:col-span-4 w-full max-w-[340px]">
-                      <div className="flex items-center justify-between text-xs font-medium text-[#0b0c0b]/75 mb-2">
-                        <span>Progress</span>
-                        <span className="font-bold text-[#0b0c0b]">{item.progress}%</span>
-                      </div>
-                      <div className="w-full h-[6px] rounded-full bg-[#0b0c0b]/15 overflow-hidden">
-                        <div className="h-full rounded-full bg-[#2a2d2b]" style={{ width: `${item.progress}%` }} />
-                      </div>
-                    </div>
-                    <div className="md:col-span-2 md:text-right font-sans text-sm sm:text-[16px] text-[#0b0c0b]/85 whitespace-nowrap">
-                      {item.eta}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* =========================================================
-                SECTION 3: WORK BEYOND THE CODE / VISUAL DESIGNS. (3-Col Square Fan Grid)
-               ========================================================= */}
-            <section className="w-full pt-8 sm:pt-12">
-              <div className="scroll-reveal px-6 sm:px-12 md:px-16 pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span className="block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/75 mb-2">
-                    WORK BEYOND THE CODE
-                  </span>
-                  <h2 className="font-anton text-5xl sm:text-6xl md:text-[74px] uppercase leading-none tracking-tight text-[#0b0c0b]">
-                    VISUAL DESIGNS<span className="text-[#F48434]">.</span>
-                  </h2>
-                </div>
-                <p className="font-sans text-sm sm:text-[15.5px] font-medium text-[#0b0c0b]/75 sm:pb-1">
-                  Click any collection card to browse the designs inside.
-                </p>
-              </div>
-
-              <div className="w-full border-t border-b border-[#0b0c0b]/60 overflow-hidden">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px">
-                  {visibleVisuals.map((col) => {
-                    const allVisuals = col.items.filter((it) => it.mediaType === "image" || Boolean(it.thumbSrc));
-                    const findByTitle = (kw) => allVisuals.find((it) => it.title.toLowerCase().includes(kw.toLowerCase()));
-                    let slides = allVisuals.slice(0, 3);
-                    let rotateThirdVertical = false;
-
-                    if (col.id === "nrc-2026") {
-                      slides = [
-                        findByTitle("Front Page v5"),
-                        findByTitle("Front Page v4"),
-                        findByTitle("Last Page v6")
-                      ].filter(Boolean);
-                    } else if (col.id === "bp-fellowship-77") {
-                      slides = allVisuals.filter((it) => it.title.toLowerCase().includes("recipe card")).slice(0, 3);
-                    } else if (col.id === "merdeka-hike-2025") {
-                      slides = [
-                        findByTitle("MH25 Poster v1"),
-                        findByTitle("MH25 Poster v2"),
-                        findByTitle("MH25 Banner v1")
-                      ].filter(Boolean);
-                      rotateThirdVertical = true;
-                    } else if (col.id === "social-penang-heritage-day") {
-                      slides = [
-                        findByTitle("Penang Heritage Day v3"),
-                        findByTitle("Penang Heritage Day v1"),
-                        findByTitle("Penang Heritage Day v2")
-                      ].filter(Boolean);
-                    }
-
-                    const getThumb = (s) => s.thumbSrc || s.src;
-
-                    return (
-                      <div
-                        key={col.id}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() => openCollection(col)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            openCollection(col);
-                          }
-                        }}
-                        className="scroll-reveal group relative aspect-square border-b border-r border-[#0b0c0b]/55 flex flex-col justify-between overflow-hidden cursor-pointer hover:bg-[#dadad4]/60 transition-colors duration-300"
-                      >
-                        <div className="relative z-10 p-6 sm:p-8 pb-0">
-                          <span className="block font-sans text-sm sm:text-[15px] font-medium text-[#0b0c0b]/65">
-                            {col.category}
-                          </span>
-                          <h3 className="mt-1.5 font-sans text-xl sm:text-[26px] font-semibold tracking-[-0.015em] text-[#0b0c0b] leading-snug">
-                            {col.title}
-                          </h3>
-                        </div>
-
-                        {/* PDF / 单图卡片：加白边横向框；多图卡片：右下角逆时针微倾扇形叠放（带白边） */}
-                        {slides.length === 1 || (col.items[0] && col.items[0].mediaType === "pdf") ? (
-                          <div className="w-full px-6 sm:px-8 pb-6 sm:pb-8 pt-6 mt-auto">
-                            <div className="w-full aspect-[16/10] p-1.5 sm:p-2 bg-white border border-[#0b0c0b]/35 overflow-hidden shadow-sm">
-                              {slides[0] && (
-                                <img
-                                  src={getThumb(slides[0])}
-                                  alt={col.title}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                                />
-                              )}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="relative w-full flex-1 pointer-events-none">
-                            {slides[2] && (
-                              <div className="absolute right-[26%] -bottom-10 w-[48%] min-h-[78%] p-1.5 bg-white rounded-t-[4px] overflow-hidden border border-[#0b0c0b]/20 shadow-md -rotate-[16deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[20deg] group-hover:-translate-x-3 group-hover:-translate-y-2 flex items-start justify-center">
-                                <img
-                                  src={getThumb(slides[2])}
-                                  alt=""
-                                  loading="lazy"
-                                  decoding="async"
-                                  className={rotateThirdVertical ? "h-[115%] w-auto max-w-none -rotate-90 object-cover block" : "w-full h-auto block"}
-                                />
-                              </div>
-                            )}
-                            {slides[1] && (
-                              <div className="absolute right-[10%] -bottom-8 w-[52%] min-h-[84%] p-1.5 bg-white rounded-t-[4px] overflow-hidden border border-[#0b0c0b]/20 shadow-md -rotate-[10deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[13deg] group-hover:-translate-y-3">
-                                <img src={getThumb(slides[1])} alt="" loading="lazy" decoding="async" className="w-full h-auto block" />
-                              </div>
-                            )}
-                            {slides[0] && (
-                              <div className="absolute -right-[7%] -bottom-6 w-[56%] min-h-[90%] p-1.5 bg-white rounded-t-[4px] overflow-hidden border border-[#0b0c0b]/25 shadow-lg -rotate-[4deg] origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-[6deg] group-hover:translate-x-1 group-hover:-translate-y-4">
-                                <img src={getThumb(slides[0])} alt={col.title} loading="lazy" decoding="async" className="w-full h-auto block" />
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {designCollections.length > 9 && (
-                <div className="py-12 sm:py-14 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setShowAllVisuals((prev) => !prev)}
-                    className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200 cursor-pointer"
-                  >
-                    <span>
-                      {showAllVisuals
-                        ? "SHOW LESS"
-                        : `MORE ARCHIVES (${designCollections.length - 9})`}
-                    </span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                  </button>
-                </div>
-              )}
-            </section>
-
-            {/* =========================================================
-                SECTION 4: DARK 3D PARALLAX CTA — GREAT THINGS BEGINS TOGETHER.
-               ========================================================= */}
-            <section
-              ref={ctaSectionRef}
-              onMouseMove={handleCtaMouseMove}
-              onMouseLeave={() => { ctaTarget.current.x = 0; ctaTarget.current.y = 0; }}
-              className="relative w-full min-h-[600px] sm:min-h-[680px] md:min-h-[740px] flex items-center justify-center bg-[#0b0c0b] text-white py-28 sm:py-36 overflow-hidden"
-              style={{ perspective: "1100px" }}
-            >
-              <div aria-hidden="true" className="hidden md:block absolute inset-0 pointer-events-none" style={{ transformStyle: "preserve-3d" }}>
-                {CTA_COLLAGE_CARDS.map((card, cIdx) => (
-                  <div
-                    key={cIdx}
-                    ref={(el) => { ctaCardRefs.current[cIdx] = el; }}
-                    className={`absolute ${card.pos} ${card.opacity} overflow-hidden rounded-[6px] shadow-[0_20px_44px_rgba(0,0,0,0.55)] ring-1 ring-white/10`}
-                    style={{ willChange: "transform" }}
-                  >
-                    <img src={card.src} alt={card.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                  </div>
-                ))}
-              </div>
-
-              <div className="relative z-10 max-w-[780px] mx-auto px-6 text-center">
-                <h2 className="scroll-reveal font-anton text-5xl sm:text-7xl md:text-[82px] uppercase leading-[1.04] tracking-tight text-white">
-                  <span className="block">GREAT THINGS</span>
-                  <span className="block">BEGINS TOGETHER<span className="text-[#F48434]">.</span></span>
-                </h2>
-
-                <div className="scroll-reveal mt-10 flex flex-wrap items-center justify-center gap-4">
-                  <a
-                    href="contact.html"
-                    className="px-8 py-4 bg-[#F48434] hover:bg-[#ff9447] text-[#0b0c0b] font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
-                  >
-                    START A PROJECT
-                  </a>
-                  <a
-                    href="projects.html"
-                    className="group inline-flex items-center gap-2 px-8 py-4 border border-white/55 hover:border-white hover:bg-white hover:text-[#0b0c0b] text-white font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5"
-                  >
-                    <span>EXPLORE THE WORK</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                  </a>
-                </div>
-              </div>
-            </section>
-          </main>
-
-          {window.Footer ? <window.Footer /> : null}
-
-          {/* Visual Design 合集弹窗（加宽画布 + Single 模式左右隐约露出前后一张） */}
-          {activeCol && currentSlide && (
-            <div
-              onClick={() => setActiveCol(null)}
-              className="fixed inset-0 z-[10050] bg-black/85 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 md:px-10 select-none"
-              style={{ backgroundColor: "rgba(10, 11, 10, 0.93)" }}
-            >
-              <div onClick={(e) => e.stopPropagation()} className="w-full max-w-[1480px] mx-auto flex items-center justify-between gap-4 text-white shrink-0">
-                <div className="min-w-0">
-                  <span className="block text-[11px] font-mono uppercase tracking-wider text-white/60">
-                    {activeCol.category} ({slideIdx + 1} / {activeCol.items.length})
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold truncate">
-                    {modalView === "grid" ? `${activeCol.title} — All ${activeCol.items.length} Designs` : currentSlide.title}
-                  </h3>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {activeCol.items.length > 1 && (
-                    <div className="inline-flex items-center p-1 rounded-full bg-white/10 border border-white/15">
-                      <button
-                        type="button"
-                        onClick={() => setModalView("single")}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                          modalView === "single" ? "bg-white text-[#0b0c0b]" : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        Single
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setModalView("grid")}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                          modalView === "grid" ? "bg-white text-[#0b0c0b]" : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        Grid
-                      </button>
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setActiveCol(null)}
-                    aria-label="Close modal"
-                    className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              {modalView === "grid" ? (
-                <div onClick={(e) => e.stopPropagation()} className="dark-modal-scroll flex-1 w-full max-w-[1480px] mx-auto my-5 overflow-y-auto px-2">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-7 sm:gap-9 py-4">
-                    {activeCol.items.map((sl, i) => (
-                      <button
-                        key={sl.id}
-                        type="button"
-                        onClick={() => { setSlideIdx(i); setModalView("single"); }}
-                        className="group/tile flex flex-col items-center gap-2.5 bg-transparent border-0 cursor-pointer"
-                      >
-                        <div className="w-full aspect-[4/3] flex items-center justify-center">
-                          <img
-                            src={sl.thumbSrc || sl.src}
-                            alt={sl.title}
-                            loading="lazy"
-                            className="max-w-full max-h-full object-contain rounded-md shadow-xl transition-transform duration-300 group-hover/tile:scale-105"
-                          />
-                        </div>
-                        <span className="text-xs font-mono text-white/75">{i + 1}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div onClick={(e) => e.stopPropagation()} className="relative flex-1 w-full max-w-[1480px] mx-auto my-4 flex items-center justify-center overflow-hidden">
-                  {/* 上一张隐约预览（放在主图后方左侧，点击可切换） */}
-                  {prevSlide && (
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((prev) => (prev - 1 + activeCol.items.length) % activeCol.items.length)}
-                      aria-label="Previous design"
-                      className="hidden md:flex absolute left-[8%] lg:left-[12%] z-10 max-w-[32%] max-h-[68vh] items-center justify-center opacity-25 scale-[0.86] hover:opacity-45 hover:scale-[0.89] transition-all duration-300 cursor-pointer bg-transparent border-0 p-0"
-                    >
-                      <img
-                        src={prevSlide.thumbSrc || prevSlide.src}
-                        alt={prevSlide.title}
-                        className="max-w-full max-h-[66vh] object-contain rounded-lg shadow-2xl"
-                      />
-                    </button>
-                  )}
-
-                  {/* 下一张隐约预览（放在主图后方右侧，点击可切换） */}
-                  {nextSlide && (
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % activeCol.items.length)}
-                      aria-label="Next design"
-                      className="hidden md:flex absolute right-[8%] lg:right-[12%] z-10 max-w-[32%] max-h-[68vh] items-center justify-center opacity-25 scale-[0.86] hover:opacity-45 hover:scale-[0.89] transition-all duration-300 cursor-pointer bg-transparent border-0 p-0"
-                    >
-                      <img
-                        src={nextSlide.thumbSrc || nextSlide.src}
-                        alt={nextSlide.title}
-                        className="max-w-full max-h-[66vh] object-contain rounded-lg shadow-2xl"
-                      />
-                    </button>
-                  )}
-
-                  {/* 左切换箭头 */}
-                  {activeCol.items.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((prev) => (prev - 1 + activeCol.items.length) % activeCol.items.length)}
-                      aria-label="Previous"
-                      className="absolute left-2 sm:left-4 z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl flex items-center justify-center cursor-pointer transition-colors"
-                    >
-                      ‹
-                    </button>
-                  )}
-
-                  {/* 当前主图（前景居中，最高层级） */}
-                  <div className="relative z-20 flex items-center justify-center max-w-[82%] md:max-w-[66%] max-h-[80vh]">
-                    {currentSlide.mediaType === "pdf" ? (
-                      <iframe src={currentSlide.src} title={currentSlide.title} className="w-[82vw] max-w-[1100px] h-[78vh] rounded-lg bg-white shadow-2xl" />
-                    ) : currentSlide.mediaType === "video" ? (
-                      <video src={currentSlide.src} controls className="max-w-full max-h-[80vh] rounded-lg bg-black shadow-2xl" />
-                    ) : (
-                      <img src={currentSlide.src} alt={currentSlide.title} className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-[0_24px_60px_rgba(0,0,0,0.65)]" />
-                    )}
-                  </div>
-
-                  {/* 右切换箭头 */}
-                  {activeCol.items.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % activeCol.items.length)}
-                      aria-label="Next"
-                      className="absolute right-2 sm:right-4 z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl flex items-center justify-center cursor-pointer transition-colors"
-                    >
-                      ›
-                    </button>
-                  )}
-                </div>
-              )}
-
-              <div className="text-center text-[11px] font-mono text-white/45 shrink-0">
-                Click side previews or use ← / → keys to browse · Press Esc to close
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    ReactDOM.createRoot(document.getElementById("root")).render(<ProjectsV2Prototype />);
+    ReactDOM.createRoot(document.getElementById('root')).render(<window.ProjectsPage />);
   </script>
 </body>
 
