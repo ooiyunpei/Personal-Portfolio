@@ -2,6 +2,65 @@
 // Site-wide "Y [4 photos] P" expanding preloader with 0% -> 100% counter that shrinks & morphs directly into the Top Menu.
 // Triggers once per browser session across the site (pass ?preloader=1 in URL anytime to force-preview).
 (function () {
+  // Site-wide custom scrollbar: smooth RGB fade between light (#e3e3df) and dark (#161816) sections, thumb stays brand orange (#F48434)
+  if (typeof document !== "undefined" && !document.getElementById("yp-scrollbar-style")) {
+    var sbStyle = document.createElement("style");
+    sbStyle.id = "yp-scrollbar-style";
+    sbStyle.textContent =
+      ":root { --yp-sb-track: #e3e3df; }\n" +
+      "html { scrollbar-width: thin; scrollbar-color: #F48434 var(--yp-sb-track); }\n" +
+      "::-webkit-scrollbar { width: 10px; height: 10px; }\n" +
+      "::-webkit-scrollbar-track { background: var(--yp-sb-track); }\n" +
+      "::-webkit-scrollbar-thumb { background: #F48434; border-radius: 9999px; border: 2px solid var(--yp-sb-track); }\n" +
+      "::-webkit-scrollbar-thumb:hover { background: #e06f20; }\n";
+    (document.head || document.documentElement).appendChild(sbStyle);
+
+    var sbCurrent = 0; // 0 = light (#e3e3df), 1 = dark (#161816)
+    var sbTarget = 0;
+    var sbAnimRaf = null;
+
+    var renderSbColor = function () {
+      sbCurrent += (sbTarget - sbCurrent) * 0.14;
+      if (Math.abs(sbTarget - sbCurrent) < 0.008) {
+        sbCurrent = sbTarget;
+      }
+      var r = Math.round(227 + (22 - 227) * sbCurrent);
+      var g = Math.round(227 + (24 - 227) * sbCurrent);
+      var b = Math.round(223 + (22 - 223) * sbCurrent);
+      document.documentElement.style.setProperty("--yp-sb-track", "rgb(" + r + "," + g + "," + b + ")");
+      if (sbCurrent !== sbTarget) {
+        sbAnimRaf = requestAnimationFrame(renderSbColor);
+      } else {
+        sbAnimRaf = null;
+      }
+    };
+
+    var updateScrollbarTheme = function () {
+      var vh = window.innerHeight || 800;
+      var probeY = vh * 0.55;
+      var darkSections = document.querySelectorAll("footer, section.bg-\\[\\#0b0c0b\\], section.bg-\\[\\#070807\\]");
+      var isDarkInView = false;
+      for (var i = 0; i < darkSections.length; i++) {
+        var rect = darkSections[i].getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          isDarkInView = true;
+          break;
+        }
+      }
+      var nextTarget = isDarkInView ? 1 : 0;
+      if (nextTarget !== sbTarget) {
+        sbTarget = nextTarget;
+        if (sbAnimRaf === null) {
+          sbAnimRaf = requestAnimationFrame(renderSbColor);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", updateScrollbarTheme, { passive: true });
+    window.addEventListener("resize", updateScrollbarTheme);
+    setTimeout(updateScrollbarTheme, 600);
+  }
+
   var STORAGE_KEY = "yp_site_preloader_v2";
   var PHOTOS = [
     "images/ABT_SEC_D4P.jpeg",
