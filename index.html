@@ -408,6 +408,57 @@
       "images/Design_CV/Thumbnail%20for%20Drinkle%20PDF.png"
     ];
 
+    const HERO_COLLAGE_ITEMS = [
+      {
+        id: "presmat",
+        src: "images/cards_bg/Presmat1.png",
+        bg: "bg-[#d8d8d2]",
+        desktopPos: "top-[7%] left-[2%] w-[37%] aspect-[3/3.25]",
+        mobilePos: "top-0 left-[2%] w-[44%] aspect-[4/4.3]",
+        baseZ: 1
+      },
+      {
+        id: "jy",
+        src: "images/cards_bg/JY_Portfolio.jpeg",
+        bg: "bg-[#d8d8d2]",
+        desktopPos: "bottom-[6%] left-[-2%] w-[45%] aspect-[16/10]",
+        mobilePos: "bottom-[1%] left-0 w-[52%] aspect-[16/11]",
+        baseZ: 2
+      },
+      {
+        id: "genesis",
+        src: "images/cards_bg/G.png",
+        bg: "bg-[#2b89d8]",
+        desktopPos: "bottom-[8%] right-[7%] w-[34%] aspect-[1/1.02]",
+        mobilePos: "bottom-[6%] right-[1%] w-[42%] aspect-[4/4.5]",
+        baseZ: 2
+      },
+      {
+        id: "burger",
+        src: "images/cards_bg/Burger1.png",
+        bg: "bg-[#f6d64a]",
+        desktopPos: "top-[30%] left-[22%] w-[33%] aspect-[1/1.05]",
+        mobilePos: "top-[36%] left-[8%] w-[41%] aspect-square",
+        baseZ: 3
+      },
+      {
+        id: "lasertag",
+        src: "images/cards_bg/LaserTag.png",
+        bg: "bg-[#87c7e8]",
+        desktopPos: "top-[15%] right-[20%] w-[35%] aspect-[1/1.05]",
+        mobilePos: "top-[25%] left-[31%] w-[43%] aspect-square",
+        baseZ: 4
+      },
+      {
+        id: "qyunpei",
+        src: "images/Q_Yunpei.jpg",
+        bg: "bg-[#f2ede4]",
+        desktopPos: "top-[-3%] right-[1%] w-[35%] aspect-[3/3.55]",
+        mobilePos: "top-[5%] right-[1%] w-[46%] aspect-[4/4.3]",
+        baseZ: 5
+      }
+    ];
+
     const CTA_COLLAGE_CARDS = [
       {
         src: "images/cards_bg/Presmat1.png",
@@ -479,6 +530,114 @@
       const heroTrailLastPos = useRef({ x: -999, y: -999 });
       const heroTrailIdx = useRef(0);
       const heroTrailId = useRef(0);
+
+      // Hero 拼贴卡片物理拖拽 + 甩动惯性 + 边框轻弹（默认偏移 0,0，拖起自动置顶）
+      const [cardOffsets, setCardOffsets] = useState({});
+      const [cardZ, setCardZ] = useState({});
+      const [draggingId, setDraggingId] = useState(null);
+      const heroFrameRef = useRef(null);
+      const dragRef = useRef(null);
+      const topZRef = useRef(10);
+      const physicsRafRef = useRef({});
+
+      const startCardDrag = (id, e) => {
+        e.preventDefault();
+        if (physicsRafRef.current[id]) {
+          cancelAnimationFrame(physicsRafRef.current[id]);
+          delete physicsRafRef.current[id];
+        }
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const cur = cardOffsets[id] || { x: 0, y: 0, rot: 0 };
+        topZRef.current += 1;
+        setCardZ((prev) => ({ ...prev, [id]: topZRef.current }));
+        setDraggingId(id);
+        dragRef.current = {
+          id,
+          el: e.currentTarget,
+          startX: e.clientX,
+          startY: e.clientY,
+          lastX: e.clientX,
+          lastY: e.clientY,
+          lastTime: performance.now(),
+          vx: 0,
+          vy: 0,
+          originX: cur.x,
+          originY: cur.y,
+          curX: cur.x,
+          curY: cur.y
+        };
+      };
+
+      const moveCardDrag = (e) => {
+        const d = dragRef.current;
+        if (!d) return;
+        const now = performance.now();
+        const dt = Math.max(8, now - d.lastTime);
+        const stepX = e.clientX - d.lastX;
+        const stepY = e.clientY - d.lastY;
+        d.vx = d.vx * 0.45 + (stepX / dt) * 16 * 0.55;
+        d.vy = d.vy * 0.45 + (stepY / dt) * 16 * 0.55;
+        d.lastX = e.clientX;
+        d.lastY = e.clientY;
+        d.lastTime = now;
+
+        const dx = d.originX + (e.clientX - d.startX);
+        const dy = d.originY + (e.clientY - d.startY);
+        const rot = Math.max(-10, Math.min(10, d.vx * 0.45));
+        d.curX = dx;
+        d.curY = dy;
+        setCardOffsets((prev) => ({ ...prev, [d.id]: { x: dx, y: dy, rot } }));
+      };
+
+      const endCardDrag = () => {
+        const d = dragRef.current;
+        if (!d) return;
+        dragRef.current = null;
+        setDraggingId(null);
+
+        const { id, el } = d;
+        let x = d.curX;
+        let y = d.curY;
+        let vx = Math.max(-36, Math.min(36, d.vx));
+        let vy = Math.max(-36, Math.min(36, d.vy));
+
+        // 计算相对 Hero 外框的可活动边界，甩到边缘时柔和回弹不丢出画面
+        const frameRect = heroFrameRef.current ? heroFrameRef.current.getBoundingClientRect() : null;
+        const elRect = el ? el.getBoundingClientRect() : null;
+        const baseLeft = elRect ? elRect.left - x : 0;
+        const baseTop = elRect ? elRect.top - y : 0;
+        const elW = elRect ? elRect.width : 0;
+        const elH = elRect ? elRect.height : 0;
+
+        const minX = frameRect && elRect ? frameRect.left - baseLeft + 6 : -9999;
+        const maxX = frameRect && elRect ? frameRect.right - (baseLeft + elW) - 6 : 9999;
+        const minY = frameRect && elRect ? frameRect.top - baseTop + 6 : -9999;
+        const maxY = frameRect && elRect ? frameRect.bottom - (baseTop + elH) - 6 : 9999;
+
+        const step = () => {
+          vx *= 0.935;
+          vy *= 0.935;
+          x += vx;
+          y += vy;
+
+          if (x < minX) { x = minX; vx = -vx * 0.52; }
+          else if (x > maxX) { x = maxX; vx = -vx * 0.52; }
+          if (y < minY) { y = minY; vy = -vy * 0.52; }
+          else if (y > maxY) { y = maxY; vy = -vy * 0.52; }
+
+          const rot = Math.max(-9, Math.min(9, vx * 0.38));
+          setCardOffsets((prev) => ({ ...prev, [id]: { x, y, rot } }));
+
+          if (Math.hypot(vx, vy) > 0.25) {
+            physicsRafRef.current[id] = requestAnimationFrame(step);
+          } else {
+            delete physicsRafRef.current[id];
+            setCardOffsets((prev) => ({ ...prev, [id]: { x, y, rot: 0 } }));
+          }
+        };
+
+        physicsRafRef.current[id] = requestAnimationFrame(step);
+      };
 
       // Great Things 3D 球体空间视差 Refs
       const ctaSectionRef = useRef(null);
@@ -618,46 +777,114 @@
               SECTION 1: FIXED OVERLAPPING COLLAGE HERO — YUNPEI'S PORTFOLIO.
              ========================================================= */}
           <section className="w-full p-3 sm:p-5 md:p-6 bg-[#e3e3df]">
-            <div className="relative w-full h-[calc(100vh-24px)] sm:h-[calc(100vh-40px)] md:h-[calc(100vh-48px)] min-h-[620px] max-h-[960px] border border-[#0b0c0b]/60 bg-[#e3e3df] overflow-hidden">
-              {/* 右侧固定层次拼贴作品群（6 张细边框卡片交错叠放） */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none hidden md:block absolute top-14 sm:top-16 right-6 lg:right-12 bottom-6 w-[50%] max-w-[660px] z-10"
-              >
-                {/* 1. 左上：Presgrave & Matthews（与下方 JY_Portfolio 留出空隙） */}
-                <div className="absolute top-[7%] left-[2%] w-[37%] aspect-[3/3.25] border border-[#0b0c0b]/60 bg-[#d8d8d2] overflow-hidden shadow-sm z-[1]">
-                  <img src="images/cards_bg/Presmat1.png" alt="" className="w-full h-full object-cover" />
+            <div
+              ref={heroFrameRef}
+              className="relative w-full min-h-[calc(100vh-24px)] lg:h-[calc(100vh-48px)] lg:min-h-[620px] lg:max-h-[960px] border border-[#0b0c0b]/60 bg-[#e3e3df] overflow-hidden"
+            >
+              {/* 手机端 (<768px) 与平板端 (768px-1023px) 专属竖版布局 */}
+              <div className="lg:hidden relative z-20 w-full px-5 sm:px-8 pt-24 sm:pt-28 pb-6 sm:pb-8 flex flex-col justify-between gap-8 min-h-[calc(100vh-26px)]">
+                {/* 上方居中 6 图交错拼贴（支持自由拖拽） */}
+                <div className="relative w-full max-w-[350px] md:max-w-[440px] mx-auto aspect-[4/4.4]">
+                  {HERO_COLLAGE_ITEMS.map((item) => {
+                    const pos = cardOffsets[item.id] || { x: 0, y: 0, rot: 0 };
+                    const z = cardZ[item.id] || item.baseZ;
+                    const isDragging = draggingId === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        onPointerDown={(e) => startCardDrag(item.id, e)}
+                        onPointerMove={moveCardDrag}
+                        onPointerUp={endCardDrag}
+                        onPointerCancel={endCardDrag}
+                        className={`absolute ${item.mobilePos} ${item.bg} border border-[#0b0c0b]/60 overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none ${
+                          isDragging ? "shadow-2xl" : "shadow-md"
+                        }`}
+                        style={{
+                          zIndex: z,
+                          transform: `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${pos.rot || 0}deg) scale(${isDragging ? 1.04 : 1})`,
+                          willChange: "transform"
+                        }}
+                      >
+                        <img src={item.src} alt="" draggable={false} className="w-full h-full object-cover pointer-events-none" />
+                      </div>
+                    );
+                  })}
                 </div>
 
-                {/* 2. 左下：JY_Portfolio（略微上移并左移） */}
-                <div className="absolute bottom-[6%] left-[-2%] w-[45%] aspect-[16/10] border border-[#0b0c0b]/60 bg-[#d8d8d2] overflow-hidden shadow-sm z-[2]">
-                  <img src="images/cards_bg/JY_Portfolio.jpeg" alt="" className="w-full h-full object-cover" />
-                </div>
+                {/* 底部区：手机端为 状态卡在上 + 标题在下；平板端为 左标题 + 右状态卡 */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                  {/* 标题：手机端 order-2（下方），平板端 order-1（左下） */}
+                  <h1 className="order-2 md:order-1 font-anton uppercase text-[56px] sm:text-[68px] md:text-[78px] leading-[0.98] tracking-[0.06em] text-[#0b0c0b]">
+                    <span className="wipe-mask">
+                      <span className="hero-wipe-line" style={{ animationDelay: "0.08s" }}>
+                        YUNPEI&rsquo;S
+                      </span>
+                    </span>
+                    <span className="wipe-mask">
+                      <span className="hero-wipe-line" style={{ animationDelay: "0.22s" }}>
+                        PORTFOLIO<span className="text-[#F48434]">.</span>
+                      </span>
+                    </span>
+                  </h1>
 
-                {/* 3. 右下：Genesis Tech Solution（上移并保持与上方 Q_Yunpei 的空隙） */}
-                <div className="absolute bottom-[13%] right-[1%] w-[34%] aspect-[1/1.02] border border-[#0b0c0b]/60 bg-[#2b89d8] overflow-hidden shadow-sm z-[2]">
-                  <img src="images/cards_bg/G.png" alt="" className="w-full h-full object-cover" />
-                </div>
-
-                {/* 4. 中间偏左：CheezBurg */}
-                <div className="absolute top-[30%] left-[22%] w-[33%] aspect-[1/1.05] border border-[#0b0c0b]/60 bg-[#f6d64a] overflow-hidden shadow-md z-[3]">
-                  <img src="images/cards_bg/Burger1.png" alt="" className="w-full h-full object-cover" />
-                </div>
-
-                {/* 5. 中上偏右：Laser Tag */}
-                <div className="absolute top-[15%] right-[20%] w-[35%] aspect-[1/1.05] border border-[#0b0c0b]/60 bg-[#87c7e8] overflow-hidden shadow-md z-[4]">
-                  <img src="images/cards_bg/LaserTag.png" alt="" className="w-full h-full object-cover" />
-                </div>
-
-                {/* 6. 右上最顶层：Q_Yunpei（略微上移） */}
-                <div className="absolute top-[-3%] right-[1%] w-[35%] aspect-[3/3.55] border border-[#0b0c0b]/60 bg-[#f2ede4] overflow-hidden shadow-md z-[5]">
-                  <img src="images/Q_Yunpei.jpg" alt="" className="w-full h-full object-cover" />
+                  {/* 状态卡（左头像右文字）：手机端 order-1（标题上方），平板端 order-2（右下） */}
+                  <a
+                    href="contact.html"
+                    className="order-1 md:order-2 hero-status-card group self-start md:self-end rounded-[14px] backdrop-blur-md border border-white/15 p-3 flex items-center gap-3.5 shadow-lg max-w-[295px] shrink-0"
+                    style={{ backgroundColor: "rgba(92, 94, 90, 0.78)" }}
+                  >
+                    <div className="w-[72px] h-[72px] rounded-[10px] overflow-hidden shrink-0 bg-[#f2ede4]">
+                      <img
+                        src="images/Q_Yunpei.jpg"
+                        alt="Ooi Yun Pei illustrated avatar"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 flex flex-col justify-center gap-1">
+                      <span className="font-mono text-[9.5px] tracking-[0.12em] uppercase text-white/80">
+                        CURRENT STATUS
+                      </span>
+                      <p className="font-sans text-[13px] leading-snug text-white font-normal">
+                        Looking for internship opportunities.
+                      </p>
+                    </div>
+                  </a>
                 </div>
               </div>
 
-              {/* 前景内容：左下 WELCOME / YUNPEI'S PORTFOLIO. + 右下 CURRENT STATUS 卡片 */}
-              <div className="relative z-20 h-full w-full px-6 sm:px-10 md:px-14 pt-28 sm:pt-32 pb-5 sm:pb-6 md:pb-7 flex flex-col md:flex-row md:items-end justify-end md:justify-between gap-6">
-                <div>
+              {/* 桌面端 (>=1024px)：右侧固定层次拼贴作品群（支持自由拖拽，拖起自动置顶） */}
+              <div
+                className="hidden lg:block absolute top-14 sm:top-16 right-6 lg:right-12 bottom-6 w-[50%] max-w-[660px] z-[25] pointer-events-none"
+              >
+                {HERO_COLLAGE_ITEMS.map((item) => {
+                  const pos = cardOffsets[item.id] || { x: 0, y: 0, rot: 0 };
+                  const z = cardZ[item.id] || item.baseZ;
+                  const isDragging = draggingId === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      onPointerDown={(e) => startCardDrag(item.id, e)}
+                      onPointerMove={moveCardDrag}
+                      onPointerUp={endCardDrag}
+                      onPointerCancel={endCardDrag}
+                      className={`pointer-events-auto absolute ${item.desktopPos} ${item.bg} border border-[#0b0c0b]/60 overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none ${
+                        isDragging ? "shadow-2xl" : "shadow-md"
+                      }`}
+                      style={{
+                        zIndex: z,
+                        transform: `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${pos.rot || 0}deg) scale(${isDragging ? 1.04 : 1})`,
+                        willChange: "transform"
+                      }}
+                    >
+                      <img src={item.src} alt="" draggable={false} className="w-full h-full object-cover pointer-events-none" />
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* 桌面端前景内容：左下 WELCOME / YUNPEI'S PORTFOLIO.（不拦截指针，拖到文字后仍可抓回）+ 右下 CURRENT STATUS 卡片 */}
+              <div className="hidden lg:flex relative z-30 pointer-events-none h-full w-full px-6 sm:px-10 md:px-14 pt-28 sm:pt-32 pb-5 sm:pb-6 md:pb-7 flex-row items-end justify-between gap-6">
+                <div className="pointer-events-none">
                   <span
                     className="block text-[11px] sm:text-xs font-semibold uppercase text-[#0b0c0b]/80 mb-3 sm:mb-4"
                     style={{ fontFamily: "'Google Sans Flex', 'Plus Jakarta Sans', sans-serif", letterSpacing: "0.22em" }}
@@ -681,7 +908,7 @@
                 {/* 右下 CURRENT STATUS 状态卡片 */}
                 <a
                   href="contact.html"
-                  className="hero-status-card group self-start md:self-end rounded-[14px] backdrop-blur-md border border-white/15 p-3.5 sm:p-4 flex items-center gap-4 shadow-xl transition-opacity duration-200 hover:opacity-95 max-w-[335px]"
+                  className="hero-status-card pointer-events-auto group self-start md:self-end rounded-[14px] backdrop-blur-md border border-white/15 p-3.5 sm:p-4 flex items-center gap-4 shadow-xl transition-opacity duration-200 hover:opacity-95 max-w-[335px]"
                   style={{ backgroundColor: "rgba(38, 40, 38, 0.78)" }}
                 >
                   <div className="min-w-0 flex flex-col justify-between h-[84px] sm:h-[94px] py-0.5">
