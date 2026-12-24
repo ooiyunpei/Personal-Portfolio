@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="min-h-full">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications &amp; Qualifications | Ooi Yun Pei</title>
+  <meta name="description"
+    content="Academic qualifications, technical certifications, and leadership credentials earned by Ooi Yun Pei in Software Engineering, Computer Science, and community service." />
+  <meta name="author" content="Ooi Yun Pei" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#e3e3df" />
+  <link rel="canonical" href="https://yunpeiooi.my/certifications.html" />
+  <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
+  <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ooi Yun Pei Portfolio" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:url" content="https://yunpeiooi.my/certifications.html" />
+  <meta property="og:title" content="Certifications &amp; Qualifications | Ooi Yun Pei" />
+  <meta property="og:description"
+    content="Academic qualifications, technical certifications, and leadership credentials earned by Ooi Yun Pei." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            anton: ["Anton", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18 (Production) & Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    .wipe-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .wipe-title {
+      display: inline-block;
+      transform: translateY(105%);
+      opacity: 0;
+      animation: wipeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes wipeUp {
+      0% { transform: translateY(105%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .fade-up-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUpIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fadeUpIn {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal[data-drawn="true"] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#e3e3df] text-[#0b0c0b] selection:bg-[#0b0c0b] selection:text-[#e3e3df] antialiased overflow-x-hidden">
+  <script src="Home/Preloader.js"></script>
+  <div id="root" class="min-h-screen">
+    <main class="sr-only">
+      <h1>Certifications &amp; Qualifications — Ooi Yun Pei</h1>
+      <p>Academic qualifications, technical certifications, and leadership credentials earned by Ooi Yun Pei.</p>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </main>
+  </div>
+
+  <script type="text/babel" src="Home/TopBar.js"></script>
+  <script type="text/babel" src="Home/Footer.js"></script>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const CERT_FILTERS = [
+      { id: "all", label: "All." },
+      { id: "education", label: "Education" },
+      { id: "technical", label: "Technical" },
+      { id: "leadership", label: "Leadership" }
+    ];
+
+    const CERTIFICATIONS_DATA = [
+      {
+        id: "diploma-cs",
+        title: "Diploma in Computer Science",
+        description: "Completed foundational and applied computer science coursework covering full-stack web development, databases, and software engineering principles.",
+        type: "Education",
+        category: "education",
+        obtained: "2025",
+        issuedBy: "INTI International College Penang",
+        image: null,
+        credentialUrl: null
+      },
+      {
+        id: "bsc-se",
+        title: "BSc (Hons) in Software Engineering",
+        description: "Dual-award honours degree programme focused on scalable frontend architecture, software design, and human-centered UI/UX systems.",
+        type: "Education",
+        category: "education",
+        obtained: "2025 – Present",
+        issuedBy: "INTI International College Penang · Coventry University",
+        image: null,
+        credentialUrl: null
+      },
+      {
+        id: "compsci-internship",
+        title: "Computer Science Industrial Training",
+        description: "Hands-on software and web revamp internship delivering responsive WordPress and custom front-end solutions for live business clients.",
+        type: "Technical",
+        category: "technical",
+        obtained: "2025",
+        issuedBy: "Genesis Tech Solution",
+        image: null,
+        credentialUrl: null
+      },
+      {
+        id: "rover-scout-leader",
+        title: "Assistant Scout Master Warrant",
+        description: "Recognized youth leadership and programme management credential supporting troop operations, event branding, and community initiatives.",
+        type: "Leadership",
+        category: "leadership",
+        obtained: "2024",
+        issuedBy: "Persekutuan Pengakap Malaysia (21GTS)",
+        image: null,
+        credentialUrl: null
+      },
+      {
+        id: "tzu-chi-tutor",
+        title: "Community Education Appreciation",
+        description: "Awarded for dedicated volunteer tutoring and academic mentorship in community education programmes.",
+        type: "Leadership",
+        category: "leadership",
+        obtained: "2025",
+        issuedBy: "Tzu Chi Education Community Service",
+        image: "images/TEACHING_AWARD2.JPG",
+        credentialUrl: null
+      },
+      {
+        id: "web-uiux",
+        title: "Responsive Web & UI/UX Foundations",
+        description: "Practical certification in modern responsive layouts, semantic HTML/CSS, JavaScript interactivity, and Figma prototyping workflows.",
+        type: "Technical",
+        category: "technical",
+        obtained: "2024",
+        issuedBy: "Self-Directed & Coursework",
+        image: null,
+        credentialUrl: null
+      },
+      {
+        id: "nrc-committee",
+        title: "National Rover Conference Media & Outreach",
+        description: "Contributed visual identity, event banners, and official publication design for national-level Rover Scout conference.",
+        type: "Leadership",
+        category: "leadership",
+        obtained: "2026",
+        issuedBy: "National Rover Scout Secretariat",
+        image: null,
+        credentialUrl: null
+      },
+      {
+        id: "bp-fellowship",
+        title: "77th World Baden-Powell Fellowship Event",
+        description: "Designed official cultural pamphlets and recipe cards showcasing Malaysian heritage for international delegates.",
+        type: "Leadership",
+        category: "leadership",
+        obtained: "2026",
+        issuedBy: "World Scout Foundation · Malaysia",
+        image: null,
+        credentialUrl: null
+      }
+    ];
+
+    function CertificationsPage() {
+      const [activeFilter, setActiveFilter] = useState("all");
+      const [showAll, setShowAll] = useState(false);
+
+      const filtered =
+        activeFilter === "all"
+          ? CERTIFICATIONS_DATA
+          : CERTIFICATIONS_DATA.filter((c) => c.category === activeFilter);
+
+      const visibleCerts = showAll ? filtered : filtered.slice(0, 2);
+      const remainingCount = Math.max(0, filtered.length - 2);
+
+      useEffect(() => {
+        const targets = document.querySelectorAll(".scroll-reveal");
+        if (!targets.length) return;
+        if (!("IntersectionObserver" in window)) {
+          targets.forEach((el) => { el.dataset.drawn = "true"; });
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.dataset.drawn = "true";
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+      }, [activeFilter, showAll]);
+
+      return (
+        <div className="relative w-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
+          {window.TopBar ? <window.TopBar /> : null}
+
+          <main className="w-full flex-1 pb-24 sm:pb-32">
+            {/* 顶部居中标题 */}
+            <section className="w-full px-6 pt-32 sm:pt-36 md:pt-40 pb-8 sm:pb-10 text-center">
+              <span className="fade-up-in block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#0b0c0b]/75 mb-2">
+                QUALIFICATIONS
+              </span>
+              <div className="wipe-mask">
+                <h1 className="wipe-title font-anton text-6xl sm:text-7xl md:text-[88px] lg:text-[96px] uppercase leading-none tracking-tight text-[#0b0c0b]">
+                  CERTIFICATIONS<span className="text-[#F48434]">.</span>
+                </h1>
+              </div>
+            </section>
+
+            {/* Filter 独立外框 */}
+            <div className="fade-up-in w-full max-w-[1160px] mx-auto px-6 sm:px-10 pb-8 sm:pb-10" style={{ animationDelay: "120ms" }}>
+              <div className="w-full border border-[#0b0c0b]/65 px-5 sm:px-8 py-4 flex flex-wrap items-center gap-3 sm:gap-5 bg-[#e3e3df]">
+                <span className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/85 mr-1 sm:mr-2">
+                  FILTER
+                </span>
+                <div role="tablist" aria-label="Filter certifications" className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                  {CERT_FILTERS.map((tab) => {
+                    const isActive = activeFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => {
+                          setActiveFilter(tab.id);
+                          setShowAll(false);
+                        }}
+                        className={`h-[36px] sm:h-[40px] px-5 sm:px-6 min-w-[100px] sm:min-w-[126px] text-xs sm:text-[13.5px] tracking-[-0.01em] transition-all duration-200 cursor-pointer ${
+                          isActive
+                            ? "bg-[#2B2D2B] text-white border border-[#2B2D2B] font-semibold"
+                            : "bg-transparent text-[#0b0c0b] border border-[#0b0c0b]/50 hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] font-medium"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* 证书外框列表 */}
+            <section className="w-full max-w-[1160px] mx-auto px-6 sm:px-10">
+              <div className="w-full border border-[#0b0c0b]/65 p-6 sm:p-10 md:p-14 flex flex-col gap-12 sm:gap-16">
+                {visibleCerts.map((cert, idx) => (
+                  <article
+                    key={cert.id}
+                    className="scroll-reveal grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 md:gap-12 items-center"
+                    style={{ transitionDelay: `${idx * 70}ms` }}
+                  >
+                    {/* 左侧证书预览框 */}
+                    <div className="md:col-span-6">
+                      <div className="w-full aspect-[4/3] border border-[#0b0c0b]/55 bg-[#dcdcd6]/55 overflow-hidden flex items-center justify-center">
+                        {cert.image ? (
+                          <img
+                            src={cert.image}
+                            alt={cert.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="px-6 text-center">
+                            <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#0b0c0b]/45 mb-2">
+                              CERTIFICATE PREVIEW
+                            </span>
+                            <span className="font-sans text-sm font-medium text-[#0b0c0b]/65">
+                              {cert.title}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* 右侧证书信息与表格 */}
+                    <div className="md:col-span-6 flex flex-col items-start">
+                      <h2 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[#0b0c0b] leading-snug">
+                        {cert.title}
+                      </h2>
+                      <p className="mt-2 font-sans text-sm sm:text-[15.5px] leading-relaxed text-[#0b0c0b]/80">
+                        {cert.description}
+                      </p>
+
+                      {/* 3 行元数据边框表格 */}
+                      <div className="mt-5 w-full max-w-[440px] border border-[#0b0c0b]/65 text-xs sm:text-[13.5px]">
+                        <div className="grid grid-cols-[105px_1fr] border-b border-[#0b0c0b]/65">
+                          <span className="px-3 py-2 font-medium text-[#0b0c0b]/80 border-r border-[#0b0c0b]/65">
+                            Type:
+                          </span>
+                          <span className="px-3 py-2 text-[#0b0c0b]">
+                            {cert.type}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-[105px_1fr] border-b border-[#0b0c0b]/65">
+                          <span className="px-3 py-2 font-medium text-[#0b0c0b]/80 border-r border-[#0b0c0b]/65">
+                            Obtained:
+                          </span>
+                          <span className="px-3 py-2 text-[#0b0c0b]">
+                            {cert.obtained}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-[105px_1fr]">
+                          <span className="px-3 py-2 font-medium text-[#0b0c0b]/80 border-r border-[#0b0c0b]/65">
+                            Issued by:
+                          </span>
+                          <span className="px-3 py-2 text-[#0b0c0b]">
+                            {cert.issuedBy}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* View Credentials 按钮 */}
+                      {cert.credentialUrl ? (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group mt-6 inline-flex items-center gap-2 px-5 py-2.5 border border-[#0b0c0b]/65 font-sans text-xs sm:text-[13px] font-medium text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200"
+                        >
+                          <span>View Credentials</span>
+                          <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                        </a>
+                      ) : (
+                        <span
+                          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 border border-[#0b0c0b]/45 font-sans text-xs sm:text-[13px] font-medium text-[#0b0c0b]/70"
+                        >
+                          <span>View Credentials</span>
+                          <span>→</span>
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {/* More Archives 按钮 */}
+              {remainingCount > 0 && (
+                <div className="mt-10 sm:mt-12 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAll((prev) => !prev)}
+                    className="group inline-flex items-center gap-2 px-8 py-3.5 border border-[#0b0c0b]/70 font-sans text-xs sm:text-[13.5px] font-medium text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200 cursor-pointer"
+                  >
+                    <span>{showAll ? "Show Less" : `More Archives (${remainingCount})`}</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </button>
+                </div>
+              )}
+            </section>
+          </main>
+
+          {window.Footer ? <window.Footer /> : null}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<CertificationsPage />);
+  </script>
+</body>
+
+</html>
