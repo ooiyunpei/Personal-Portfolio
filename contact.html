@@ -197,19 +197,20 @@
               </p>
             </section>
 
-            {/* 全宽双栏边框分隔区：左照片 + 右 Email & Socials */}
-            <section className="w-full border-t border-b border-[#0b0c0b]/65 grid grid-cols-1 md:grid-cols-2">
-              {/* 左栏：全幅个人照片 */}
-              <div className="w-full border-b md:border-b-0 md:border-r border-[#0b0c0b]/65 bg-[#d6d6d0] overflow-hidden">
-                <img
-                  src="images/COMPSCI_INTERN2.JPG"
-                  alt="Ooi Yun Pei"
-                  className="w-full h-full min-h-[340px] sm:min-h-[440px] md:min-h-[500px] max-h-[580px] object-cover object-center block"
-                />
-              </div>
+            {/* 双栏边框分隔区（与下方 Work in Progress 左右对齐） */}
+            <section className="w-full px-6 sm:px-12 md:px-16">
+              <div className="w-full border border-[#0b0c0b]/65 grid grid-cols-1 md:grid-cols-2">
+                {/* 左栏：全幅个人照片 */}
+                <div className="w-full border-b md:border-b-0 md:border-r border-[#0b0c0b]/65 bg-[#d6d6d0] overflow-hidden">
+                  <img
+                    src="images/COMPSCI_INTERN2.JPG"
+                    alt="Ooi Yun Pei"
+                    className="w-full h-full min-h-[340px] sm:min-h-[440px] md:min-h-[500px] max-h-[580px] object-cover object-center block"
+                  />
+                </div>
 
-              {/* 右栏：Email 与 Socials */}
-              <div className="px-8 sm:px-14 md:px-16 lg:px-24 py-14 sm:py-16 flex flex-col justify-center">
+                {/* 右栏：Email 与 Socials */}
+                <div className="px-8 sm:px-14 md:px-16 lg:px-24 py-14 sm:py-16 flex flex-col justify-center">
                 {/* Email */}
                 <div className="fade-float-in">
                   <span className="block font-mono text-xs sm:text-[13.5px] text-[#0b0c0b]/70 mb-2">
@@ -332,6 +333,7 @@
                     Penang, Malaysia
                   </p>
                 </div>
+              </div>
               </div>
             </section>
 
