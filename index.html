@@ -1110,8 +1110,8 @@
                         <h3
                           className={`font-anton uppercase tracking-tight leading-none text-white drop-shadow-sm mb-5 sm:mb-6 ${
                             isShortTitle
-                              ? "text-4xl sm:text-5xl md:text-[48px] lg:text-[52px]"
-                              : "text-3xl sm:text-4xl md:text-[38px] lg:text-[41px]"
+                              ? "text-[60px] sm:text-5xl md:text-[48px] lg:text-[52px]"
+                              : "text-[46px] sm:text-4xl md:text-[38px] lg:text-[41px]"
                           }`}
                         >
                           {proj.title}
@@ -1282,6 +1282,22 @@
               className="relative w-full min-h-[600px] sm:min-h-[680px] md:min-h-[740px] flex items-center justify-center bg-[#0b0c0b] text-white py-28 sm:py-36 overflow-hidden"
               style={{ perspective: "1100px" }}
             >
+              {/* 手机端静态背景作品缩略图（不做 3D 互动，仅展示氛围） */}
+              <div aria-hidden="true" className="md:hidden absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="absolute top-[6%] left-[4%] w-[96px] h-[116px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/cards_bg/Presmat1.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute top-[7%] right-[5%] w-[112px] h-[74px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/cards_bg/LaserTag.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute bottom-[7%] left-[5%] w-[114px] h-[74px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/Design_CV/Thumbnail%20for%20Drinkle%20PDF.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute bottom-[6%] right-[4%] w-[96px] h-[112px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/cards_bg/G.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+              </div>
+
               {/* 四周 3D 球体环形分布作品缩略图（absolute inset-0 铺满整个区块，按景深随鼠标视差移动） */}
               <div
                 aria-hidden="true"

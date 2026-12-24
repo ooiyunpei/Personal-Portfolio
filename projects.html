@@ -569,8 +569,8 @@
                 </div>
               </div>
 
-              {/* Filter 条（独立居中外框 + FILTER 置于框内左侧 + 深灰底白字选中/Hover） */}
-              <div className="fade-up-in w-full px-4 sm:px-8 md:px-12 pb-6 sm:pb-8 flex justify-center" style={{ animationDelay: "120ms" }}>
+              {/* Filter 条（桌面/平板端：独立居中外框；手机端隐藏，改用底部悬浮横滑窗口） */}
+              <div className="fade-up-in hidden md:flex w-full px-4 sm:px-8 md:px-12 pb-6 sm:pb-8 justify-center" style={{ animationDelay: "120ms" }}>
                 <div className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 border border-[#0b0c0b]/70 px-4 sm:px-5 py-3 sm:py-3.5 bg-[#e3e3df]">
                   <span className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b0c0b]/85 px-2 sm:px-2.5">
                     FILTER
@@ -652,10 +652,10 @@
                         <h2
                           className={`font-anton uppercase tracking-tight leading-none text-white drop-shadow-sm mb-4 ${
                             proj.title.length <= 10
-                              ? "text-5xl sm:text-6xl md:text-[60px] lg:text-[66px]"
+                              ? "text-[58px] sm:text-6xl md:text-[60px] lg:text-[66px]"
                               : proj.title.length <= 17
-                              ? "text-4xl sm:text-5xl md:text-[50px] lg:text-[56px]"
-                              : "text-3xl sm:text-4xl md:text-[40px] lg:text-[44px]"
+                              ? "text-[48px] sm:text-5xl md:text-[50px] lg:text-[56px]"
+                              : "text-[42px] sm:text-4xl md:text-[40px] lg:text-[44px]"
                           }`}
                         >
                           {proj.title}
@@ -900,6 +900,22 @@
               className="relative w-full min-h-[600px] sm:min-h-[680px] md:min-h-[740px] flex items-center justify-center bg-[#0b0c0b] text-white py-28 sm:py-36 overflow-hidden"
               style={{ perspective: "1100px" }}
             >
+              {/* 手机端静态背景作品缩略图（不做 3D 互动，仅展示氛围） */}
+              <div aria-hidden="true" className="md:hidden absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="absolute top-[6%] left-[4%] w-[96px] h-[116px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/cards_bg/Presmat1.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute top-[7%] right-[5%] w-[112px] h-[74px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/cards_bg/LaserTag.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute bottom-[7%] left-[5%] w-[114px] h-[74px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/Design_CV/Thumbnail%20for%20Drinkle%20PDF.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute bottom-[6%] right-[4%] w-[96px] h-[112px] opacity-45 overflow-hidden rounded-[6px] ring-1 ring-white/10">
+                  <img src="images/cards_bg/G.png" alt="" loading="lazy" className="w-full h-full object-cover" />
+                </div>
+              </div>
+
               <div aria-hidden="true" className="hidden md:block absolute inset-0 pointer-events-none" style={{ transformStyle: "preserve-3d" }}>
                 {CTA_COLLAGE_CARDS.map((card, cIdx) => (
                   <div
@@ -939,6 +955,39 @@
           </main>
 
           {window.Footer ? <window.Footer /> : null}
+
+          {/* 手机端专属底部悬浮横滑 Filter 窗口 */}
+          <div className="md:hidden fixed bottom-4 inset-x-3 z-[80] rounded-[12px] bg-[#161816]/85 backdrop-blur-md border border-white/15 p-2 shadow-[0_14px_34px_rgba(0,0,0,0.4)]">
+            <div
+              role="tablist"
+              aria-label="Filter projects mobile"
+              className="flex items-center gap-2 overflow-x-auto"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {FILTER_TABS.map((tab) => {
+                const isActive = activeFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setActiveFilter(tab.id);
+                      setShowAllProjects(false);
+                    }}
+                    className={`shrink-0 h-[40px] px-5 text-[13px] tracking-[-0.01em] transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-[#F48434] text-[#0b0c0b] font-semibold"
+                        : "bg-[#e3e3df] text-[#0b0c0b] font-medium"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           {/* Visual Design 合集弹窗（加宽画布 + Single 模式左右隐约露出前后一张） */}
           {activeCol && currentSlide && (
