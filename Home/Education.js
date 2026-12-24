@@ -42,14 +42,14 @@ function Education({ educationRef, eduVisible }) {
 
           <div className="flex items-center justify-between sm:justify-start gap-4 sm:gap-6 shrink-0 max-w-full bg-white/5 backdrop-blur-md px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl border border-white/10 lg:ml-auto">
             <img
-              src="images/Home/INTI_Logo.png"
+              src="images/INTI_Logo.png"
               alt="INTI International College Penang"
               className="h-6 sm:h-8 md:h-10 max-w-[120px] sm:max-w-none w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
               onError={(e) => { e.target.style.display = 'none'; }}
             />
             <div className="h-5 sm:h-6 w-px bg-white/20" />
             <img
-              src="images/Home/CU_LOGO.png"
+              src="images/CU_LOGO.png"
               alt="Coventry University"
               className="h-6 sm:h-8 md:h-10 max-w-[120px] sm:max-w-none w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
               onError={(e) => { e.target.style.display = 'none'; }}

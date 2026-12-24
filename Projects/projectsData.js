@@ -15,7 +15,7 @@ window.projectsList = [
     gridTitle: "Personal Portfolio",
     gridMeta: "Personal Portfolio",
     year: "2026",
-    bgImage: "images/Projects/cards_bg/Me1.png",
+    bgImage: "images/cards_bg/Me1.png",
     link: "https://yunpeiooi.my",
     deployed: true
   },
@@ -27,7 +27,7 @@ window.projectsList = [
     gridTitle: "StepCare",
     gridMeta: "Healthcare Web App",
     year: "2026",
-    bgImage: "images/Projects/cards_bg/StepCare.png",
+    bgImage: "images/cards_bg/StepCare.png",
     link: "https://github.com/Sxmen07/StepCare",
     deployed: true
   },
@@ -51,7 +51,7 @@ window.projectsList = [
     gridTitle: "CheezBurg",
     gridMeta: "Food Ordering Web App",
     year: "2025",
-    bgImage: "images/Projects/cards_bg/Burger1.png",
+    bgImage: "images/cards_bg/Burger1.png",
     link: null,
     deployed: false
   },
@@ -63,7 +63,7 @@ window.projectsList = [
     gridTitle: "Presgrave & Matthews",
     gridMeta: "Website Development",
     year: "2025",
-    bgImage: "images/Projects/cards_bg/Presmat1.png",
+    bgImage: "images/cards_bg/Presmat1.png",
     link: "https://presmat.com",
     deployed: true
   },
@@ -75,7 +75,7 @@ window.projectsList = [
     gridTitle: "Genesis Tech Solutions",
     gridMeta: "Website Revamp",
     year: "2025",
-    bgImage: "images/Projects/cards_bg/G.png",
+    bgImage: "images/cards_bg/G.png",
     link: "https://genesistech.com.my",
     deployed: true
   },
@@ -87,7 +87,7 @@ window.projectsList = [
     gridTitle: "Laser Tag",
     gridMeta: "Roblox Experience",
     year: "2025",
-    bgImage: "images/Projects/cards_bg/LaserTag.png",
+    bgImage: "images/cards_bg/LaserTag.png",
     link: "https://www.roblox.com/games/2496924882/Laser-Tag",
     deployed: true
   }

@@ -25,11 +25,11 @@ function About({ aboutRef, aboutScrollOffset }) {
             style={{ transform: `translateY(${aboutScrollOffset * 0.3}px)` }}
           >
             <img
-              src="images/Home/ABT_SEC_PIC.jpeg"
+              src="images/ABT_SEC_PIC.jpeg"
               alt="Ooi Yun Pei portrait"
               loading="lazy"
               className="w-full h-full object-cover object-[54%_20%] scale-[1.12] hover:scale-[1.18] transition-transform duration-700 ease-out"
-              onError={(e) => { e.target.src = "images/Home/Yunpei_Profile.JPEG"; }}
+              onError={(e) => { e.target.src = "images/Yunpei_Profile.JPEG"; }}
             />
           </div>
 
@@ -38,11 +38,11 @@ function About({ aboutRef, aboutScrollOffset }) {
             style={{ transform: `translateY(${aboutScrollOffset * 0.6}px)` }}
           >
             <img
-              src="images/Home/ABT_SEC_TUTOR.jpeg"
+              src="images/ABT_SEC_TUTOR.jpeg"
               alt="Ooi Yun Pei volunteering as a student tutor"
               loading="lazy"
               className="w-full h-full object-cover object-[center_60%] hover:scale-105 transition-transform duration-700 ease-out"
-              onError={(e) => { e.target.src = "images/Home/Yunpei_Profile.JPEG"; }}
+              onError={(e) => { e.target.src = "images/Yunpei_Profile.JPEG"; }}
             />
           </div>
 
@@ -51,11 +51,11 @@ function About({ aboutRef, aboutScrollOffset }) {
             style={{ transform: `translateY(${aboutScrollOffset}px)` }}
           >
             <img
-              src="images/Home/ABT_SEC_D4P.jpeg"
+              src="images/ABT_SEC_D4P.jpeg"
               alt="Ooi Yun Pei participating in Scouting community service"
               loading="lazy"
               className="w-full h-full object-cover object-[center_35%] hover:scale-105 transition-transform duration-700 ease-out"
-              onError={(e) => { e.target.src = "images/Home/Yunpei_Hero.png"; }}
+              onError={(e) => { e.target.src = "images/Yunpei_Hero.png"; }}
             />
           </div>
         </div>

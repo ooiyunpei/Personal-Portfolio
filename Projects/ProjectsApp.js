@@ -1,7 +1,7 @@
 // Projects/ProjectsApp.js
 const { useState, useEffect } = React;
 
-const COMING_SOON_SQUARE_IMG = "images/Projects/cards_bg/Coming%20Soon-Transparent.webp";
+const COMING_SOON_SQUARE_IMG = "images/cards_bg/Coming%20Soon-Transparent.webp";
 
 // V2 风格 60fps 零延迟自定义鼠标圆点：平时为半透明深灰圆点，移入按钮放大，移入项目图变形为 View / 白底深灰字 Deploying Soon
 function ProjectsCustomCursor({ cursorMode }) {

@@ -4,10 +4,10 @@
 (function () {
   var STORAGE_KEY = "yp_site_preloader_v2";
   var PHOTOS = [
-    "images/Home/ABT_SEC_D4P.jpeg",
-    "images/Home/Yunpei_Profile.JPEG",
-    "images/Home/ABT_SEC_PIC.jpeg",
-    "images/Home/ABT_SEC_TUTOR.jpeg"
+    "images/ABT_SEC_D4P.jpeg",
+    "images/Yunpei_Profile.JPEG",
+    "images/ABT_SEC_PIC.jpeg",
+    "images/ABT_SEC_TUTOR.jpeg"
   ];
   // Inner-to-outer reveal order so photos emerge outward from the center one by one:
   // [Y] [0] [1] [2] [3] [P] -> reveal 1, then 2, then 0, then 3
