@@ -94,10 +94,10 @@
 
   var STORAGE_KEY = "yp_site_preloader_v2";
   var PHOTOS = [
-    "images/ABT_SEC_D4P.jpeg",
-    "images/Yunpei_Profile.JPEG",
-    "images/ABT_SEC_PIC.jpeg",
-    "images/YP_TUTOR1.jpeg"
+    "images/SCOUT_D4P_SESSION.webp",
+    "images/YUNPEI_PRESMAT.webp",
+    "images/YUNPEI_GEORGETOWN.webp",
+    "images/ECS_JEN.webp"
   ];
   // Inner-to-outer reveal order so photos emerge outward from the center one by one:
   // [Y] [0] [1] [2] [3] [P] -> reveal 1, then 2, then 0, then 3
@@ -339,7 +339,7 @@
     pillClone.innerHTML = [
       '<span style="min-width:0;display:flex;align-items:center;gap:12px;">',
       '  <span style="width:34px;height:34px;border-radius:9999px;overflow:hidden;flex-shrink:0;background:#DCE2E6;box-shadow:0 0 0 1px rgba(255,255,255,0.25);">',
-      '    <img src="images/Favicon%20V3.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />',
+      '    <img src="images/Favicon%20V3.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />',
       "  </span>",
       '  <span style="font-size:14.5px;font-weight:700;color:#ffffff;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Yunpei\u2019s Portfolio</span>',
       "</span>",

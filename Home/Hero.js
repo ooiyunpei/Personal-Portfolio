@@ -92,12 +92,12 @@ function Hero() {
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center justify-end z-20 pointer-events-none">
         <div className="w-[360px] sm:w-[380px] md:w-[480px] lg:w-[530px] h-[56vh] sm:h-[56vh] md:h-[76vh] relative flex items-end justify-center">
           <img
-            src="images/Yunpei_Hero.png"
+            src="images/YUNPEI_PRESMAT_TRANSPARENT.webp"
             alt="Ooi Yun Pei — Software Engineer and UI/UX Designer"
             fetchPriority="high"
             decoding="async"
             className="w-full h-full object-contain object-bottom drop-shadow-2xl z-10 pointer-events-auto"
-            onError={(e) => { e.target.src = "images/Yunpei_Profile.JPEG"; }}
+            onError={(e) => { e.target.src = "images/YUNPEI_PRESMAT.webp"; }}
           />
         </div>
 

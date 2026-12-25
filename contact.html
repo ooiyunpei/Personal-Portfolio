@@ -9,8 +9,8 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#e3e3df" />
   <link rel="canonical" href="https://yunpeiooi.my/contact" />
-  <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
-  <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
+  <link rel="icon" type="image/webp" href="images/Favicon%20V3.webp" />
+  <link rel="apple-touch-icon" href="images/Favicon%20V3.webp" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -170,12 +170,37 @@
   <script type="text/babel" src="Home/TopBar.js"></script>
   <script type="text/babel" src="Home/Footer.js"></script>
   <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
     const ONGOING_WORK = [
       { name: "Heng Ee Scouts", type: "Website Revamp", progress: 80, eta: "Ships Jan 2027" },
       { name: "Anonymous Designer", type: "Personal Portfolio", progress: 20, eta: "Ships Feb 2027" }
     ];
 
     function ContactPage() {
+      const wipRef = useRef(null);
+      const [wipVisible, setWipVisible] = useState(false);
+
+      useEffect(() => {
+        const el = wipRef.current;
+        if (!el) return;
+        if (!("IntersectionObserver" in window)) {
+          setWipVisible(true);
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0] && entries[0].isIntersecting) {
+              setWipVisible(true);
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.2 }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+      }, []);
+
       return (
         <div className="relative w-full min-h-screen flex flex-col justify-between bg-[#e3e3df] text-[#0b0c0b] font-sans select-none overflow-x-hidden">
           {/* 全站共享毛玻璃悬浮菜单 */}
@@ -203,7 +228,7 @@
                 {/* 左栏：全幅个人照片 */}
                 <div className="w-full border-b md:border-b-0 md:border-r border-[#0b0c0b]/65 bg-[#d6d6d0] overflow-hidden">
                   <img
-                    src="images/COMPSCI_INTERN2.JPG"
+                    src="images/YUNPEI_INTERN1.webp"
                     alt="Ooi Yun Pei"
                     className="w-full h-full min-h-[340px] sm:min-h-[440px] md:min-h-[500px] max-h-[580px] object-cover object-center block"
                   />
@@ -348,7 +373,7 @@
                 </h2>
               </div>
 
-              <div className="fade-float-in w-full border border-[#0b0c0b]/60">
+              <div ref={wipRef} className="fade-float-in w-full border border-[#0b0c0b]/60">
                 {ONGOING_WORK.map((item, idx) => (
                   <div
                     key={item.name}
@@ -370,7 +395,10 @@
                       <div className="w-full h-[6px] rounded-full bg-[#0b0c0b]/15 overflow-hidden">
                         <div
                           className="h-full rounded-full bg-[#2B2D2B]"
-                          style={{ width: `${item.progress}%` }}
+                          style={{
+                            width: wipVisible ? `${item.progress}%` : "0%",
+                            transition: `width 1.15s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 160}ms`
+                          }}
                         />
                       </div>
                     </div>

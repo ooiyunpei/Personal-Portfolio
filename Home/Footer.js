@@ -184,7 +184,7 @@ function Footer() {
       {/* 第三层：最左下角 HCY_FOOTER_TRANSPARENT.png + 右侧 OOI YUN PEI 往上提并填满横向空间 */}
       <div className="w-full pt-4 sm:pt-6 flex items-end overflow-x-clip">
         <img
-          src="images/HCY_FOOTER_TRANSPARENT.png"
+          src="images/FOOTER_HCY_TRANSPARENT.webp"
           alt="Ooi Yun Pei illustrated avatar"
           loading="lazy"
           decoding="async"

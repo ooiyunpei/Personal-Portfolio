@@ -113,7 +113,7 @@ function TopBar() {
           <span className="min-w-0 flex items-center gap-3">
             <span className="w-[34px] h-[34px] rounded-full overflow-hidden shrink-0 bg-[#DCE2E6] ring-1 ring-white/25">
               <img
-                src="images/Favicon%20V3.png"
+                src="images/Favicon%20V3.webp"
                 alt="Yunpei"
                 className="w-full h-full object-cover"
               />
