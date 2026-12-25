@@ -261,7 +261,7 @@
       "images/Yunpei_Profile.JPEG",
       "images/ABT_SEC_PIC.jpeg",
       "images/ABT_SEC_D4P.jpeg",
-      "images/ABT_SEC_TUTOR.jpeg",
+      "images/YP_TUTOR1.jpeg",
       "images/Q_Yunpei.jpg"
     ];
 
@@ -270,7 +270,7 @@
       "images/cards_bg/Burger1.png",
       "images/ABT_SEC_D4P.jpeg",
       "images/Q_Yunpei.jpg",
-      "images/ABT_SEC_TUTOR.jpeg",
+      "images/YP_TUTOR1.jpeg",
       "images/COMPSCI_INTERN2.JPG",
       "images/cards_bg/StepCare.png",
       "images/cards_bg/LaserTag.png",
@@ -291,7 +291,7 @@
       "images/cards_bg/StepCare.png",
       "images/cards_bg/Burger2.png",
       "images/COMPSCI_INTERN2.JPG",
-      "images/ABT_SEC_TUTOR.jpeg",
+      "images/YP_TUTOR1.jpeg",
       "images/Q_Yunpei.png",
       "images/ABT_SEC_D4P.jpeg",
       "images/COMPSCI_INTERN2.JPG",
@@ -856,12 +856,16 @@
 
           <main className="w-full flex-1">
             {/* =========================================================
-                SECTION 2A: 3-TAB INTERACTIVE ABOUT CARD（与下方 WHAT I DO 左右对齐）
+                SECTION 2A: 独立居中切换栏 + 下方双栏内容框（与下方 WHAT I DO 左右对齐）
                ========================================================= */}
             <section className="w-full px-6 sm:px-12 md:px-16 pt-12 sm:pt-16 pb-10 sm:pb-14">
-              <div className="scroll-reveal w-full border border-[#0b0c0b]/65 bg-[#e3e3df] overflow-hidden">
-                {/* 顶部 3 个切换 Tab（第 1 列与下方左图垂直线完美对齐） */}
-                <div role="tablist" aria-label="About categories" className="grid grid-cols-3 border-b border-[#0b0c0b]/65">
+              {/* 上方独立居中的三栏切换盒（与 Projects 页 Filter 风格统一） */}
+              <div className="scroll-reveal w-full flex justify-center mb-6 sm:mb-8">
+                <div
+                  role="tablist"
+                  aria-label="About categories"
+                  className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 border border-[#0b0c0b]/65 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-[#e3e3df]"
+                >
                   {[
                     { id: "about", label: "ABOUT ME" },
                     { id: "scouting", label: "SCOUTING" },
@@ -875,10 +879,10 @@
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveTab(t.id)}
-                        className={`py-4 sm:py-5 px-3 text-center font-sans text-xs sm:text-[13.5px] font-bold uppercase tracking-[0.18em] border-r border-[#0b0c0b]/65 last:border-r-0 transition-colors duration-200 cursor-pointer ${
+                        className={`h-[38px] sm:h-[42px] min-w-[98px] sm:min-w-[132px] px-4 sm:px-6 text-center font-sans text-xs sm:text-[13px] uppercase tracking-[0.14em] transition-all duration-200 cursor-pointer ${
                           isActive
-                            ? "bg-[#2B2D2B] text-white"
-                            : "bg-transparent text-[#0b0c0b]/80 hover:bg-[#2B2D2B]/10 hover:text-[#0b0c0b]"
+                            ? "bg-[#232523] text-white border border-[#232523] font-semibold"
+                            : "bg-transparent text-[#0b0c0b] border border-[#0b0c0b]/55 hover:bg-[#232523] hover:text-white hover:border-[#232523] font-medium"
                         }`}
                       >
                         {t.label}
@@ -886,19 +890,22 @@
                     );
                   })}
                 </div>
+              </div>
 
-                {/* Tab 1: ABOUT ME / I AM YUNPEI.（左图自适应右栏高度，绝不溢出底框） */}
+              {/* 下方独立完整四边内容框 */}
+              <div className="scroll-reveal w-full border border-[#0b0c0b]/65 bg-[#e3e3df] overflow-hidden">
+                {/* Tab 1: ABOUT ME / I AM YUNPEI. */}
                 {activeTab === "about" && (
-                  <div key="tab-about" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px]">
-                    <div className="relative lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
+                  <div key="tab-about" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[490px]">
+                    <div className="relative lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
                       <img
-                        src="images/Yunpei_Profile.JPEG"
+                        src="images/COMPSCI_INTERN2.JPG"
                         alt="Ooi Yun Pei portrait"
-                        className="absolute inset-0 w-full h-full object-cover object-[53%_25%]"
+                        className="absolute inset-0 w-full h-full object-cover object-center"
                       />
                     </div>
 
-                    <div className="lg:col-span-8 p-7 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-between gap-7">
+                    <div className="lg:col-span-7 p-7 sm:p-10 lg:px-14 lg:py-12 flex flex-col justify-center gap-7">
                       <div>
                         <h2 className="font-anton text-5xl sm:text-6xl md:text-[70px] xl:text-[76px] uppercase tracking-tight leading-none text-[#0b0c0b]">
                           I AM YUNPEI<span className="text-[#F48434]">.</span>
@@ -924,6 +931,13 @@
                             <img src={edu.logo} alt={edu.institution} className="h-8 xl:h-9 w-auto max-w-[180px] object-contain" />
                           </div>
                         ))}
+                        <a
+                          href="/certifications"
+                          className="group h-[64px] px-6 rounded-none border border-[#0b0c0b]/55 bg-transparent flex items-center justify-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white hover:border-[#2B2D2B] transition-all duration-200"
+                        >
+                          <span>Certifications</span>
+                          <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                        </a>
                       </div>
 
                       {/* 手机与平板端 (<1024px)：2 列学校学历表格 */}
@@ -951,22 +965,29 @@
                           </div>
                         ))}
                       </div>
+                      <a
+                        href="/certifications"
+                        className="lg:hidden group mt-3 w-full h-12 border border-[#0b0c0b]/55 flex items-center justify-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-[#0b0c0b] hover:bg-[#2B2D2B] hover:text-white transition-all duration-200"
+                      >
+                        <span>Certifications</span>
+                        <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                      </a>
                     </div>
                   </div>
                 )}
 
                 {/* Tab 2: SCOUTING / A ROVER SCOUT.（左图自适应右栏高度，徽章完整收在底框内） */}
                 {activeTab === "scouting" && (
-                  <div key="tab-scouting" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px]">
-                    <div className="relative lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
+                  <div key="tab-scouting" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[490px]">
+                    <div className="relative lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
                       <img
-                        src="images/SCOUT_PBIM.jpg"
+                        src="images/PBIM26.webp"
                         alt="Ooi Yun Pei as a Rover Scout"
                         className="absolute inset-0 w-full h-full object-cover object-[50%_68%]"
                       />
                     </div>
 
-                    <div className="lg:col-span-8 p-7 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-between gap-7">
+                    <div className="lg:col-span-7 p-7 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-between gap-7">
                       <div>
                         <h2 className="font-anton text-5xl sm:text-6xl md:text-[70px] xl:text-[76px] uppercase tracking-tight leading-none text-[#0b0c0b]">
                           A ROVER SCOUT<span className="text-[#F48434]">.</span>
@@ -1033,16 +1054,16 @@
 
                 {/* Tab 3: TUTORING / A TUTOR. */}
                 {activeTab === "tutoring" && (
-                  <div key="tab-tutoring" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px] overflow-hidden">
-                    <div className="relative lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
+                  <div key="tab-tutoring" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[490px] overflow-hidden">
+                    <div className="relative lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
                       <img
-                        src="images/ABT_SEC_TUTOR.jpeg"
+                        src="images/YP_TUTOR1.jpeg"
                         alt="Ooi Yun Pei tutoring students"
                         className="absolute inset-0 w-full h-full object-cover object-center"
                       />
                     </div>
 
-                    <div className="lg:col-span-8 px-7 sm:px-10 lg:px-14 pt-7 sm:pt-10 pb-6 md:pb-0 flex flex-col justify-between gap-6 overflow-hidden">
+                    <div className="lg:col-span-7 px-7 sm:px-10 lg:px-14 pt-7 sm:pt-10 pb-6 md:pb-0 flex flex-col justify-between gap-6 overflow-hidden">
                       <div>
                         <h2 className="font-anton text-5xl sm:text-6xl md:text-[70px] xl:text-[76px] uppercase tracking-tight leading-none text-[#0b0c0b]">
                           A TUTOR<span className="text-[#F48434]">.</span>

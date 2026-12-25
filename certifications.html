@@ -46,10 +46,11 @@
     }
   </script>
 
-  <!-- React 18 (Production) & Babel CDN -->
+  <!-- React 18 (Production), Babel & PDF.js (用于无工具栏高清渲染 PDF 证书首页) -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     .wipe-mask {
@@ -116,103 +117,199 @@
   <script type="text/babel" src="Home/TopBar.js"></script>
   <script type="text/babel" src="Home/Footer.js"></script>
   <script type="text/babel">
-    const { useState, useEffect } = React;
+    const { useState, useEffect, useRef } = React;
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // PDF 证书首页高清无工具栏 Canvas 预览组件
+    function PdfCertPreview({ src, title }) {
+      const canvasRef = useRef(null);
+      const [failed, setFailed] = useState(false);
+
+      useEffect(() => {
+        let cancelled = false;
+        if (!window.pdfjsLib || !src) {
+          setFailed(true);
+          return;
+        }
+        window.pdfjsLib
+          .getDocument(src)
+          .promise.then((pdf) => pdf.getPage(1))
+          .then((page) => {
+            if (cancelled || !canvasRef.current) return;
+            const viewport = page.getViewport({ scale: 1.8 });
+            const canvas = canvasRef.current;
+            const ctx = canvas.getContext("2d");
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            return page.render({ canvasContext: ctx, viewport }).promise;
+          })
+          .catch(() => {
+            if (!cancelled) setFailed(true);
+          });
+        return () => {
+          cancelled = true;
+        };
+      }, [src]);
+
+      if (failed) {
+        return (
+          <iframe
+            src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+            title={title}
+            className="w-full h-full border-0 bg-white"
+          />
+        );
+      }
+
+      return (
+        <canvas
+          ref={canvasRef}
+          aria-label={title}
+          className="max-w-full max-h-full w-auto h-auto object-contain shadow-sm bg-white"
+        />
+      );
+    }
 
     const CERT_FILTERS = [
       { id: "all", label: "All." },
-      { id: "education", label: "Education" },
-      { id: "technical", label: "Technical" },
-      { id: "leadership", label: "Leadership" }
+      { id: "web-ux", label: "Web & UI/UX" },
+      { id: "ai-cyber", label: "AI & Cybersecurity" },
+      { id: "education", label: "Education" }
     ];
+
+    // 颁发机构 Logo 组件（位于机构名称下方展示，针对不同比例与透明留白做光学高度对齐）
+    function IssuerBadge({ code, logoSrc, alt }) {
+      if (!logoSrc) return null;
+      if (code === "INTEL") {
+        // intel.webp 为 4096x4096 正方形含上下透明留白，用紧凑视窗裁掉多余留白使字高与其他 Logo 一致
+        return (
+          <span className="inline-flex w-[58px] h-[22px] overflow-hidden items-center justify-start shrink-0">
+            <img
+              src={logoSrc}
+              alt={alt || "Intel"}
+              loading="lazy"
+              decoding="async"
+              className="w-[74px] max-w-none h-auto object-contain -ml-1.5"
+            />
+          </span>
+        );
+      }
+      const heightClass =
+        code === "UNESCO"
+          ? "h-[24px] sm:h-[26px]"
+          : code === "IBM"
+          ? "h-[19px] sm:h-[21px]"
+          : "h-[21px] sm:h-[23px]";
+      return (
+        <img
+          src={logoSrc}
+          alt={alt || code}
+          loading="lazy"
+          decoding="async"
+          className={`${heightClass} w-auto max-w-[115px] object-contain shrink-0`}
+        />
+      );
+    }
 
     const CERTIFICATIONS_DATA = [
       {
-        id: "diploma-cs",
+        id: "inti-diploma-cs",
         title: "Diploma in Computer Science",
-        description: "Completed foundational and applied computer science coursework covering full-stack web development, databases, and software engineering principles.",
+        description: "Graduated with a comprehensive foundation in full-stack web development, object-oriented programming, database systems, and software engineering.",
         type: "Education",
         category: "education",
         obtained: "2025",
         issuedBy: "INTI International College Penang",
-        image: null,
+        issuers: [{ code: "INTI", logoSrc: "images/INTI_Logo.png", alt: "INTI International College Penang" }],
+        image: "images/cards_bg/IICP.jpg.jpg",
+        imageCover: true,
+        pdfSrc: null,
         credentialUrl: null
       },
       {
-        id: "bsc-se",
-        title: "BSc (Hons) in Software Engineering",
-        description: "Dual-award honours degree programme focused on scalable frontend architecture, software design, and human-centered UI/UX systems.",
+        id: "ibm-ux-fundamentals",
+        title: "IBM SkillsBuild — User Experience Design Fundamentals",
+        description: "Verified foundation in user-centered design research, wireframing, usability testing, and interactive UI/UX prototyping workflows.",
+        type: "UI/UX Design",
+        category: "web-ux",
+        obtained: "2025",
+        issuedBy: "IBM SkillsBuild",
+        issuers: [{ code: "IBM", logoSrc: "images/Certifications/IBM.webp", alt: "IBM" }],
+        image: null,
+        pdfSrc: "images/Certifications/IBMDesign20261225-21-2kg4fm.pdf",
+        credentialUrl: "https://www.credly.com/badges/cf48054c-c4e4-410e-bcce-324ef24ab2c7"
+      },
+      {
+        id: "inti-lgms-cybersecurity",
+        title: "INTI-LGMS Joint Certificate Program in Cybersecurity",
+        description: "Joint industry-academic cybersecurity programme covering security fundamentals, threat awareness, and practical defensive practices.",
+        type: "Cybersecurity",
+        category: "ai-cyber",
+        obtained: "July 2025",
+        issuedBy: "INTI International College Penang · LGMS Berhad",
+        issuers: [
+          { code: "INTI", logoSrc: "images/INTI_Logo.png", alt: "INTI International College Penang" },
+          { code: "LGMS", logoSrc: "images/Certifications/LGMS.webp", alt: "LGMS" }
+        ],
+        image: "images/Certifications/INTI-LGMS%20Joint%20Certificate%20program%20in%20Cybersecurity.webp",
+        pdfSrc: null,
+        credentialUrl: null
+      },
+      {
+        id: "ibm-web-dev-fundamentals",
+        title: "IBM SkillsBuild — Web Development Fundamentals",
+        description: "Core web engineering credential covering semantic HTML, modern CSS, JavaScript interactivity, responsive design, and deployment.",
+        type: "Web Development",
+        category: "web-ux",
+        obtained: "2025",
+        issuedBy: "IBM SkillsBuild",
+        issuers: [{ code: "IBM", logoSrc: "images/Certifications/IBM.webp", alt: "IBM" }],
+        image: "images/Certifications/IBMSkillsBuild-Web%20%20Developement%20Fundamentals.webp",
+        pdfSrc: null,
+        credentialUrl: "https://www.credly.com/earner/earned/badge/b449b83b-8aed-45e9-977a-30a1be249287"
+      },
+      {
+        id: "unesco-rapid-teacher-training",
+        title: "Rapid Teacher Training Programme on Distance, Open and Online Learning",
+        description: "Completed UNESCO's educator training programme on designing accessible, engaging distance and digital learning experiences.",
         type: "Education",
         category: "education",
-        obtained: "2025 – Present",
-        issuedBy: "INTI International College Penang · Coventry University",
-        image: null,
-        credentialUrl: null
-      },
-      {
-        id: "compsci-internship",
-        title: "Computer Science Industrial Training",
-        description: "Hands-on software and web revamp internship delivering responsive WordPress and custom front-end solutions for live business clients.",
-        type: "Technical",
-        category: "technical",
         obtained: "2025",
-        issuedBy: "Genesis Tech Solution",
+        issuedBy: "UNESCO",
+        issuers: [{ code: "UNESCO", logoSrc: "images/Certifications/UNESCO.webp", alt: "UNESCO" }],
         image: null,
-        credentialUrl: null
+        pdfSrc: "images/Certifications/education-2030%20UNESCO-05%20Certificate%20_%20UNESCO%20Open%20Learning.pdf",
+        credentialUrl: "https://openlearning.unesco.org/certificates/7df33da49bda48afb7d39771a34b387a"
       },
       {
-        id: "rover-scout-leader",
-        title: "Assistant Scout Master Warrant",
-        description: "Recognized youth leadership and programme management credential supporting troop operations, event branding, and community initiatives.",
-        type: "Leadership",
-        category: "leadership",
-        obtained: "2024",
-        issuedBy: "Persekutuan Pengakap Malaysia (21GTS)",
-        image: null,
-        credentialUrl: null
-      },
-      {
-        id: "tzu-chi-tutor",
-        title: "Community Education Appreciation",
-        description: "Awarded for dedicated volunteer tutoring and academic mentorship in community education programmes.",
-        type: "Leadership",
-        category: "leadership",
+        id: "ai-aware-aiur",
+        title: "AI Aware Badge — AI Untuk Rakyat",
+        description: "National AI literacy credential demonstrating foundational understanding of artificial intelligence concepts and everyday applications.",
+        type: "Artificial Intelligence",
+        category: "ai-cyber",
         obtained: "2025",
-        issuedBy: "Tzu Chi Education Community Service",
-        image: "images/TEACHING_AWARD2.JPG",
-        credentialUrl: null
+        issuedBy: "Intel · AI Untuk Rakyat",
+        issuers: [{ code: "INTEL", logoSrc: "images/Certifications/intel.webp", alt: "Intel" }],
+        image: "images/Certifications/AI%20AWARE.webp",
+        pdfSrc: null,
+        credentialUrl: "https://aiur.ai.gov.my/#/badge?id=U2FsdGVkX19QAIRiYbNxs1L2a3S4hr1hzFtB91dlcXuVp1L2u3SCyW1Vge1Q2u3A4l"
       },
       {
-        id: "web-uiux",
-        title: "Responsive Web & UI/UX Foundations",
-        description: "Practical certification in modern responsive layouts, semantic HTML/CSS, JavaScript interactivity, and Figma prototyping workflows.",
-        type: "Technical",
-        category: "technical",
-        obtained: "2024",
-        issuedBy: "Self-Directed & Coursework",
-        image: null,
-        credentialUrl: null
-      },
-      {
-        id: "nrc-committee",
-        title: "National Rover Conference Media & Outreach",
-        description: "Contributed visual identity, event banners, and official publication design for national-level Rover Scout conference.",
-        type: "Leadership",
-        category: "leadership",
-        obtained: "2026",
-        issuedBy: "National Rover Scout Secretariat",
-        image: null,
-        credentialUrl: null
-      },
-      {
-        id: "bp-fellowship",
-        title: "77th World Baden-Powell Fellowship Event",
-        description: "Designed official cultural pamphlets and recipe cards showcasing Malaysian heritage for international delegates.",
-        type: "Leadership",
-        category: "leadership",
-        obtained: "2026",
-        issuedBy: "World Scout Foundation · Malaysia",
-        image: null,
-        credentialUrl: null
+        id: "ai-appreciate-aiur",
+        title: "AI Appreciate Badge — AI Untuk Rakyat",
+        description: "Applied AI literacy badge covering responsible AI ethics, domain use cases, and practical impact across industries.",
+        type: "Artificial Intelligence",
+        category: "ai-cyber",
+        obtained: "2025",
+        issuedBy: "Intel · AI Untuk Rakyat",
+        issuers: [{ code: "INTEL", logoSrc: "images/Certifications/intel.webp", alt: "Intel" }],
+        image: "images/Certifications/AI%20APPRECIATE.webp",
+        pdfSrc: null,
+        credentialUrl: "https://aiur.ai.gov.my/#/badge?id=U2FsdGVkX19VAMzfwUvKIOgp1L2u3SPHK0hKuCa9BJoHKPPGke1Q2u3A4l"
       }
     ];
 
@@ -267,13 +364,13 @@
               </div>
             </section>
 
-            {/* Filter 独立外框 */}
-            <div className="fade-up-in w-full max-w-[1160px] mx-auto px-6 sm:px-10 pb-8 sm:pb-10" style={{ animationDelay: "120ms" }}>
-              <div className="w-full border border-[#0b0c0b]/65 px-5 sm:px-8 py-4 flex flex-wrap items-center gap-3 sm:gap-5 bg-[#e3e3df]">
-                <span className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/85 mr-1 sm:mr-2">
+            {/* Filter 独立居中外框（与 Projects 页 Filter 风格统一） */}
+            <div className="fade-up-in w-full px-6 sm:px-10 pb-8 sm:pb-10 flex justify-center" style={{ animationDelay: "120ms" }}>
+              <div className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 border border-[#0b0c0b]/65 px-4 sm:px-6 py-3 sm:py-3.5 bg-[#e3e3df]">
+                <span className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0b0c0b]/85 px-1.5 sm:px-2">
                   FILTER
                 </span>
-                <div role="tablist" aria-label="Filter certifications" className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                <div role="tablist" aria-label="Filter certifications" className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                   {CERT_FILTERS.map((tab) => {
                     const isActive = activeFilter === tab.id;
                     return (
@@ -309,16 +406,22 @@
                     className="scroll-reveal grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 md:gap-12 items-center"
                     style={{ transitionDelay: `${idx * 70}ms` }}
                   >
-                    {/* 左侧证书预览框 */}
+                    {/* 左侧证书预览框（支持图片完整展示与 PDF 首页无工具栏高清渲染） */}
                     <div className="md:col-span-6">
-                      <div className="w-full aspect-[4/3] border border-[#0b0c0b]/55 bg-[#dcdcd6]/55 overflow-hidden flex items-center justify-center">
-                        {cert.image ? (
+                      <div
+                        className={`w-full aspect-[4/3] border border-[#0b0c0b]/55 bg-[#eaeae5] overflow-hidden flex items-center justify-center ${
+                          cert.imageCover ? "p-0" : "p-3 sm:p-4"
+                        }`}
+                      >
+                        {cert.pdfSrc ? (
+                          <PdfCertPreview src={cert.pdfSrc} title={cert.title} />
+                        ) : cert.image ? (
                           <img
                             src={cert.image}
                             alt={cert.title}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover"
+                            className={`w-full h-full ${cert.imageCover ? "object-cover" : "object-contain"}`}
                           />
                         ) : (
                           <div className="px-6 text-center">
@@ -361,17 +464,24 @@
                           </span>
                         </div>
                         <div className="grid grid-cols-[105px_1fr]">
-                          <span className="px-3 py-2 font-medium text-[#0b0c0b]/80 border-r border-[#0b0c0b]/65">
+                          <span className="px-3 py-2.5 font-medium text-[#0b0c0b]/80 border-r border-[#0b0c0b]/65">
                             Issued by:
                           </span>
-                          <span className="px-3 py-2 text-[#0b0c0b]">
-                            {cert.issuedBy}
-                          </span>
+                          <div className="px-3 py-2.5 text-[#0b0c0b] flex flex-col items-start gap-2">
+                            <span>{cert.issuedBy}</span>
+                            {cert.issuers && cert.issuers.length > 0 && (
+                              <div className="flex flex-wrap items-center gap-3">
+                                {cert.issuers.map((iss, iIdx) => (
+                                  <IssuerBadge key={iIdx} code={iss.code} logoSrc={iss.logoSrc} alt={iss.alt} />
+                                ))}
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
 
-                      {/* View Credentials 按钮 */}
-                      {cert.credentialUrl ? (
+                      {/* View Credentials 按钮（仅在有证书验证链接时显示） */}
+                      {cert.credentialUrl && (
                         <a
                           href={cert.credentialUrl}
                           target="_blank"
@@ -381,13 +491,6 @@
                           <span>View Credentials</span>
                           <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                         </a>
-                      ) : (
-                        <span
-                          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 border border-[#0b0c0b]/45 font-sans text-xs sm:text-[13px] font-medium text-[#0b0c0b]/70"
-                        >
-                          <span>View Credentials</span>
-                          <span>→</span>
-                        </span>
                       )}
                     </div>
                   </article>

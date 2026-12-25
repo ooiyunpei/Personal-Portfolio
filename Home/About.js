@@ -38,7 +38,7 @@ function About({ aboutRef, aboutScrollOffset }) {
             style={{ transform: `translateY(${aboutScrollOffset * 0.6}px)` }}
           >
             <img
-              src="images/ABT_SEC_TUTOR.jpeg"
+              src="images/YP_TUTOR1.jpeg"
               alt="Ooi Yun Pei volunteering as a student tutor"
               loading="lazy"
               className="w-full h-full object-cover object-[center_60%] hover:scale-105 transition-transform duration-700 ease-out"
