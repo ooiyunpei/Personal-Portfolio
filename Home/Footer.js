@@ -89,10 +89,10 @@ function Footer() {
 
           <nav aria-label="Footer navigation" className="w-full lg:max-w-[500px] lg:ml-auto">
             {[
-              { label: "Home", href: "index.html" },
-              { label: "About Me", href: "about.html" },
-              { label: "Projects", href: "projects.html" },
-              { label: "Contact", href: "contact.html" }
+              { label: "Home", href: "/" },
+              { label: "About Me", href: "/about" },
+              { label: "Projects", href: "/projects" },
+              { label: "Contact", href: "/contact" }
             ].map((item, idx) => (
               <a
                 key={item.label}

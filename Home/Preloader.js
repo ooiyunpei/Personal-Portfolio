@@ -2,6 +2,37 @@
 // Site-wide "Y [4 photos] P" expanding preloader with 0% -> 100% counter that shrinks & morphs directly into the Top Menu.
 // Triggers once per browser session across the site (pass ?preloader=1 in URL anytime to force-preview).
 (function () {
+  // Local dev server shim (VS Code Live Server 127.0.0.1 / localhost):
+  // GitHub Pages natively serves extensionless URLs (/about -> about.html), whereas VS Code Live Server
+  // does not rewrite /contact -> /contact.html and treats /projects as the Windows case-insensitive Projects/ folder.
+  // Intercept internal extensionless clicks ONLY on localhost/127.0.0.1 so both local preview and production SEO work seamlessly.
+  if (
+    typeof window !== "undefined" &&
+    !window.__ypLocalLinkShimInstalled &&
+    (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+  ) {
+    window.__ypLocalLinkShimInstalled = true;
+    document.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
+        var rawHref = a.getAttribute("href") || "";
+        var m = rawHref.match(/^\/(about|projects|certifications|contact|volunteering|coming-soon)([#?].*)?$/i);
+        if (m) {
+          e.preventDefault();
+          window.location.href = "/" + m[1].toLowerCase() + ".html" + (m[2] || "");
+        } else if (rawHref === "/" || /^\/([#?].+)$/.test(rawHref)) {
+          e.preventDefault();
+          var suffix = rawHref === "/" ? "" : rawHref.slice(1);
+          window.location.href = "/index.html" + suffix;
+        }
+      },
+      true
+    );
+  }
+
   // Site-wide custom scrollbar: smooth RGB fade between light (#e3e3df) and dark (#161816) sections, thumb stays brand orange (#F48434)
   if (typeof document !== "undefined" && !document.getElementById("yp-scrollbar-style")) {
     var sbStyle = document.createElement("style");

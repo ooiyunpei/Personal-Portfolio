@@ -10,7 +10,7 @@
   <meta name="author" content="Ooi Yun Pei" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b0c0b" />
-  <link rel="canonical" href="https://yunpeiooi.my/about.html" />
+  <link rel="canonical" href="https://yunpeiooi.my/about" />
   <link rel="icon" type="image/png" href="images/Favicon%20V3.png" />
   <link rel="apple-touch-icon" href="images/Favicon%20V3.png" />
 
@@ -18,7 +18,7 @@
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Ooi Yun Pei Portfolio" />
   <meta property="og:locale" content="en_MY" />
-  <meta property="og:url" content="https://yunpeiooi.my/about.html" />
+  <meta property="og:url" content="https://yunpeiooi.my/about" />
   <meta property="og:title" content="About Me | Ooi Yun Pei" />
   <meta property="og:description"
     content="Software Engineering student, web developer, UI/UX designer, and active Rover Scout leader based in Penang, Malaysia." />
@@ -40,8 +40,8 @@
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": "https://yunpeiooi.my/about.html#webpage",
-        "url": "https://yunpeiooi.my/about.html",
+        "@id": "https://yunpeiooi.my/about#webpage",
+        "url": "https://yunpeiooi.my/about",
         "name": "About Me | Ooi Yun Pei",
         "description": "Background, creative problem-solving, tools, and community leadership of Ooi Yun Pei.",
         "isPartOf": { "@id": "https://yunpeiooi.my/#website" },
@@ -51,7 +51,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yunpeiooi.my/" },
-          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://yunpeiooi.my/about.html" }
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://yunpeiooi.my/about" }
         ]
       }
     ]
@@ -208,6 +208,28 @@
         cursor: none !important;
       }
     }
+
+    /* Scout Badge 悬停轻微摇晃动效 */
+    @keyframes badgeWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-9deg) scale(1.06); }
+      45% { transform: rotate(8deg) scale(1.06); }
+      70% { transform: rotate(-5deg) scale(1.04); }
+      85% { transform: rotate(3deg) scale(1.02); }
+    }
+
+    .scout-badge:hover .scout-badge-img {
+      animation: badgeWiggle 0.55s ease-in-out;
+    }
+
+    @keyframes tabPanelFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel-in {
+      animation: tabPanelFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 
@@ -220,10 +242,10 @@
       <p>Software Engineering student at INTI International College Penang (Coventry University), idea-driven solutions
         finder, web developer, UI/UX designer, and Rover Scout leader based in Penang, Malaysia.</p>
       <nav aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/contact">Contact</a>
       </nav>
     </main>
   </div>
@@ -294,7 +316,7 @@
       { year: "2025", title: "CHEEZBURG", src: "images/cards_bg/Burger1.png" }
     ];
 
-    // WHO AM I 学历徽章（悬停时由跟随鼠标的圆角卡片显示学校、学历与年份）
+    // Tab 1 学历与工作/社团经历卡片（桌面端 Hover 卡片显示；手机/平板端双列表格显示）
     const EDUCATION_BADGES = [
       {
         id: "inti",
@@ -310,6 +332,68 @@
         degree: "BSc (Hons) in Software Engineering",
         year: "2025 – Present"
       }
+    ];
+
+    const MINI_WORK_BADGES = [
+      {
+        id: "umobile",
+        institution: "U Mobile",
+        logo: "images/Employer%20Logo/U%20Mobile.jpg",
+        degree: "Outdoor Promoter",
+        year: "Aug 2024 – Dec 2024",
+        fullBleed: true
+      },
+      {
+        id: "itworld",
+        institution: "ITWorld",
+        logo: "images/Employer%20Logo/ITWorld.jpg",
+        degree: "Sales Personnel",
+        year: "Aug 2025 – Nov 2025",
+        fullBleed: false
+      },
+      {
+        id: "genesis",
+        institution: "Genesis Tech Solution",
+        logo: "images/Employer%20Logo/Genesis%20Tech%20Solution.jpg",
+        degree: "Comp Sci Intern & Part-time Technician",
+        year: "Jan 2025 – Jul 2025",
+        fullBleed: false
+      },
+      {
+        id: "ppm",
+        institution: "Persekutuan Pengakap Malaysia (21GTS)",
+        logo: "images/Employer%20Logo/PPM.png",
+        degree: "Assistant Scout Master",
+        year: "Jan 2024 – Present",
+        fullBleed: true,
+        zoomImg: true
+      }
+    ];
+
+    // Tab 2 童军徽章（MOP 微向左倾，D4P 微向右倾并略微下移一点点）
+    const SCOUT_BADGES = [
+      {
+        id: "mop",
+        name: "Messengers of Peace (MOP)",
+        obtained: "Obtained 2019",
+        logo: "images/MOP_BADGE.png",
+        tiltClass: "-rotate-[6deg]"
+      },
+      {
+        id: "d4p",
+        name: "Dialogue for Peace (D4P)",
+        obtained: "Obtained 2025",
+        logo: "images/D4P_BADGE.png",
+        tiltClass: "rotate-[6deg] translate-y-1.5 sm:translate-y-2"
+      }
+    ];
+
+    // Tab 3 教学课本（点击弹起）
+    const TUTOR_TEXTBOOKS = [
+      { id: "f1math", label: "Form 1 Math", src: "images/F1MATH_TB.jpg" },
+      { id: "f2sci", label: "Form 2 Science", src: "images/F2SCI_TB.jpg" },
+      { id: "f3chi", label: "Form 3 Chinese", src: "images/F3CHI_TB.jpg" },
+      { id: "f4che", label: "Form 4 Chemistry", src: "images/F4CHE_TB.jpg" }
     ];
 
     // WHAT I DO.（与首页 Home 的 What I Do 保持一致）
@@ -471,13 +555,18 @@
       const [isHeroPhotoOpen, setIsHeroPhotoOpen] = useState(true);
       const [isDark, setIsDark] = useState(false);
       const [hoveredEdu, setHoveredEdu] = useState(null);
-      const [morphState, setMorphState] = useState("hero"); // "hero" | "flying" | "target"
+      const [activeTab, setActiveTab] = useState("about"); // "about" | "scouting" | "tutoring"
+      const [hoveredTextbook, setHoveredTextbook] = useState(null);
+      const [isHeroExpanding, setIsHeroExpanding] = useState(false);
+      const [heroOnPhoto, setHeroOnPhoto] = useState(false);
 
-      const heroSectionRef = useRef(null);
+      const heroWrapRef = useRef(null);
+      const heroFrameRef = useRef(null);
       const heroPhotoSlotRef = useRef(null);
-      const whoPhotoTargetRef = useRef(null);
-      const flyingPhotoRef = useRef(null);
-      const morphStateRef = useRef("hero");
+      const heroExpandBoxRef = useRef(null);
+      const heroScrimRef = useRef(null);
+      const isHeroExpandingRef = useRef(false);
+      const heroOnPhotoRef = useRef(false);
       const eduCursorRef = useRef(null);
 
       const handleEduMouseMove = (e) => {
@@ -529,71 +618,85 @@
         };
       }, []);
 
-      // 滚动联动：Hero 中间照片平滑飞落并放大成为 WHO AM I 左侧人像，向上滚动又飞回 ABOUT 与 ME 中间
+      // 滚动联动：Hero 中间照片随向下滚动平滑放大并 100% 填满整个框，ABOUT ME 文字始终在最前方清晰可见
       useEffect(() => {
         let rafId = null;
 
-        const updateMorph = () => {
+        const updateHeroExpand = () => {
           rafId = null;
-          const heroEl = heroSectionRef.current;
+          const wrapEl = heroWrapRef.current;
+          const frameEl = heroFrameRef.current;
           const slotEl = heroPhotoSlotRef.current;
-          const targetEl = whoPhotoTargetRef.current;
-          const flyEl = flyingPhotoRef.current;
-          if (!heroEl || !slotEl || !targetEl || !flyEl) return;
+          const expandEl = heroExpandBoxRef.current;
+          const scrimEl = heroScrimRef.current;
+          if (!wrapEl || !frameEl || !slotEl || !expandEl) return;
 
-          const scrollY = window.scrollY || window.pageYOffset || 0;
-          const heroRect = heroEl.getBoundingClientRect();
-          const slotRect = slotEl.getBoundingClientRect();
-          const targetRect = targetEl.getBoundingClientRect();
+          const wrapRect = wrapEl.getBoundingClientRect();
+          const maxScroll = Math.max(1, wrapRect.height - window.innerHeight);
+          const scrolled = Math.max(0, Math.min(maxScroll, -wrapRect.top));
+          const t = scrolled / maxScroll;
 
-          const startY = 12;
-          const endY = Math.max(260, heroRect.height * 0.88);
-          const rawT = (scrollY - startY) / (endY - startY);
-          const t = Math.max(0, Math.min(1, rawT));
-
-          if (t <= 0.001) {
-            flyEl.style.opacity = "0";
-            if (morphStateRef.current !== "hero") {
-              morphStateRef.current = "hero";
-              setMorphState("hero");
+          if (t <= 0.01) {
+            expandEl.style.opacity = "0";
+            if (scrimEl) scrimEl.style.opacity = "0";
+            if (isHeroExpandingRef.current) {
+              isHeroExpandingRef.current = false;
+              setIsHeroExpanding(false);
+            }
+            if (heroOnPhotoRef.current) {
+              heroOnPhotoRef.current = false;
+              setHeroOnPhoto(false);
             }
             return;
           }
 
-          if (t >= 0.999) {
-            flyEl.style.opacity = "0";
-            if (morphStateRef.current !== "target") {
-              morphStateRef.current = "target";
-              setMorphState("target");
-            }
-            return;
-          }
-
-          // Smoothstep 缓动让飞行轨迹自然柔和
           const ease = t * t * (3 - 2 * t);
-          const left = slotRect.left + (targetRect.left - slotRect.left) * ease;
-          const top = slotRect.top + (targetRect.top - slotRect.top) * ease;
-          const width = slotRect.width + (targetRect.width - slotRect.width) * ease;
-          const height = slotRect.height + (targetRect.height - slotRect.height) * ease;
+          const frameRect = frameEl.getBoundingClientRect();
+          const slotRect = slotEl.getBoundingClientRect();
 
-          flyEl.style.opacity = "1";
-          flyEl.style.transform = `translate3d(${left.toFixed(2)}px, ${top.toFixed(2)}px, 0)`;
-          flyEl.style.width = `${width.toFixed(2)}px`;
-          flyEl.style.height = `${height.toFixed(2)}px`;
+          const startL = slotRect.left - frameRect.left;
+          const startT = slotRect.top - frameRect.top;
+          const startW = slotRect.width;
+          const startH = slotRect.height;
 
-          if (morphStateRef.current !== "flying") {
-            morphStateRef.current = "flying";
-            setMorphState("flying");
+          // 终点 100% 贴合填满整个 Hero 外框（0 留白）
+          const endL = 0;
+          const endT = 0;
+          const endW = frameRect.width;
+          const endH = frameRect.height;
+
+          const curL = startL + (endL - startL) * ease;
+          const curT = startT + (endT - startT) * ease;
+          const curW = startW + (endW - startW) * ease;
+          const curH = startH + (endH - startH) * ease;
+
+          expandEl.style.opacity = "1";
+          expandEl.style.left = `${curL.toFixed(1)}px`;
+          expandEl.style.top = `${curT.toFixed(1)}px`;
+          expandEl.style.width = `${curW.toFixed(1)}px`;
+          expandEl.style.height = `${curH.toFixed(1)}px`;
+
+          if (scrimEl) {
+            scrimEl.style.opacity = (ease * 0.42).toFixed(3);
+          }
+
+          if (!isHeroExpandingRef.current) {
+            isHeroExpandingRef.current = true;
+            setIsHeroExpanding(true);
+          }
+
+          const shouldWhiteText = ease > 0.36;
+          if (heroOnPhotoRef.current !== shouldWhiteText) {
+            heroOnPhotoRef.current = shouldWhiteText;
+            setHeroOnPhoto(shouldWhiteText);
           }
         };
 
         const onScrollOrResize = () => {
-          if (rafId === null) {
-            rafId = requestAnimationFrame(updateMorph);
-          }
+          if (rafId === null) rafId = requestAnimationFrame(updateHeroExpand);
         };
 
-        updateMorph();
+        updateHeroExpand();
         window.addEventListener("scroll", onScrollOrResize, { passive: true });
         window.addEventListener("resize", onScrollOrResize);
         return () => {
@@ -648,147 +751,359 @@
           {/* 共享悬浮顶部菜单 */}
           {window.TopBar ? <window.TopBar /> : null}
 
-          {/* 学校徽章专属跟随鼠标圆角信息卡片 */}
+          {/* 学校与徽章专属跟随鼠标圆角白底黑字信息卡 */}
           <div
             ref={eduCursorRef}
             aria-hidden="true"
-            className={`hidden md:block fixed top-0 left-0 z-[9998] pointer-events-none rounded-[14px] bg-[#161816]/95 text-white border border-white/15 px-4 py-3 shadow-[0_16px_36px_rgba(0,0,0,0.3)] backdrop-blur-md transition-opacity duration-200 max-w-[270px] ${
+            className={`hidden md:block fixed top-0 left-0 z-[9998] pointer-events-none rounded-[16px] bg-white text-[#0b0c0b] border border-[#0b0c0b]/20 px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.18)] transition-opacity duration-200 max-w-[270px] ${
               hoveredEdu ? "opacity-100" : "opacity-0"
             }`}
             style={{ willChange: "transform, opacity" }}
           >
             {hoveredEdu && (
               <div>
-                <p className="font-sans text-[13px] font-bold leading-snug text-white">
+                <p className="font-sans text-[13px] font-bold leading-snug text-[#0b0c0b]">
                   {hoveredEdu.institution}
                 </p>
-                <p className="mt-1 font-sans text-[12px] leading-snug text-white/85">
+                <p className="mt-1 font-sans text-[12px] leading-snug text-[#0b0c0b]/80">
                   {hoveredEdu.degree}
                 </p>
-                <p className="mt-1 font-mono text-[11px] tracking-wide text-[#F48434]">
+                <p className="mt-1 font-mono text-[11px] font-medium tracking-wide text-[#0b0c0b]/60">
                   {hoveredEdu.year}
                 </p>
               </div>
             )}
           </div>
 
-          {/* 滚动联动飞行照片（在 Hero 中间与 WHO AM I 左侧框之间无缝过渡） */}
-          <div
-            ref={flyingPhotoRef}
-            aria-hidden="true"
-            className="fixed top-0 left-0 z-30 pointer-events-none overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.18)]"
-            style={{ opacity: 0, willChange: "transform, width, height, opacity" }}
-          >
-            <img
-              src="images/Yunpei_Profile.JPEG"
-              alt=""
-              className="w-full h-full object-cover object-[53%_25%] block"
-            />
-          </div>
-
           {/* =========================================================
-              SECTION 1: HERO — 极简线框画布 + ABOUT [动态伸缩照片] ME.
+              SECTION 1: STICKY SCROLL-EXPAND HERO — ABOUT [动态展开照片] ME.
              ========================================================= */}
-          <section
-            ref={heroSectionRef}
-            className="w-full p-3 sm:p-5 md:p-6 bg-[#e3e3df]"
-          >
-            <div className="relative w-full h-[calc(100vh-24px)] sm:h-[calc(100vh-40px)] md:h-[calc(100vh-48px)] min-h-[580px] max-h-[980px] border border-[#0b0c0b]/60 bg-[#e3e3df] text-[#0b0c0b] overflow-hidden flex items-center justify-center">
-              {/* 前景居中标题：ABOUT [照片往中间收合 & 从中间生出] ME. */}
-              <div className="relative z-20 px-6 text-center flex flex-col items-center">
-                <h1 className="font-anton text-[58px] sm:text-[88px] md:text-[118px] lg:text-[138px] uppercase tracking-tight leading-none text-[#0b0c0b] flex items-center justify-center whitespace-nowrap">
-                  <span>ABOUT</span>
-                  <span
-                    aria-hidden="true"
-                    className={`about-gap-slot ${morphState === "hero" ? (isHeroPhotoOpen ? "is-open" : "is-closed") : "is-open"}`}
-                  >
-                    <span
-                      ref={heroPhotoSlotRef}
-                      className="about-center-photo shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
-                      style={{ opacity: morphState === "hero" ? undefined : 0 }}
-                    >
-                      <img
-                        src={HERO_CENTER_PHOTOS[heroPhotoIdx]}
-                        alt="Ooi Yun Pei"
-                        className="w-full h-full object-cover object-[53%_25%] block"
-                      />
-                    </span>
-                  </span>
-                  <span>ME<span className="text-[#F48434]">.</span></span>
-                </h1>
+          <section ref={heroWrapRef} className="relative w-full h-[185vh] bg-[#e3e3df]">
+            <div className="sticky top-0 w-full h-screen p-3 sm:p-5 md:p-6 bg-[#e3e3df]">
+              <div
+                ref={heroFrameRef}
+                className="relative w-full h-full border border-[#0b0c0b]/60 bg-[#e3e3df] text-[#0b0c0b] overflow-hidden flex items-center justify-center"
+              >
+                {/* 随滚动 100% 填满整个框的动态照片（多图叠层平滑 Crossfade，置于文字后方 z-10） */}
+                <div
+                  ref={heroExpandBoxRef}
+                  aria-hidden="true"
+                  className="absolute z-10 pointer-events-none overflow-hidden bg-[#161816]"
+                  style={{ opacity: 0, willChange: "left, top, width, height, opacity" }}
+                >
+                  {HERO_CENTER_PHOTOS.map((photoSrc, pIdx) => (
+                    <img
+                      key={photoSrc}
+                      src={photoSrc}
+                      alt=""
+                      className={`absolute inset-0 w-full h-full object-cover object-[53%_25%] block transition-opacity duration-700 ease-in-out ${
+                        pIdx === heroPhotoIdx ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  ))}
+                  <div
+                    ref={heroScrimRef}
+                    className="absolute inset-0 bg-black"
+                    style={{ opacity: 0 }}
+                  />
+                </div>
 
-                <p className="mt-5 sm:mt-6 font-sans text-[10.5px] sm:text-xs md:text-[13.5px] font-bold uppercase tracking-[0.22em] text-[#0b0c0b]/90">
-                  SOFTWARE ENGINEERING - DESIGNER - GAME DEVELOPER - STUDENT
-                </p>
+                {/* 前景居中标题（始终置于照片上方 z-20，照片铺满后自动切白字保持清晰） */}
+                <div className="relative z-20 px-6 text-center flex flex-col items-center pointer-events-none">
+                  <span
+                    className={`block font-sans text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.24em] mb-3 transition-colors duration-300 ${
+                      heroOnPhoto ? "text-white/90 drop-shadow-sm" : "text-[#0b0c0b]/75"
+                    }`}
+                  >
+                    GET TO KNOW ME
+                  </span>
+                  <h1
+                    className={`font-anton text-[58px] sm:text-[88px] md:text-[118px] lg:text-[138px] uppercase tracking-tight leading-none flex items-center justify-center whitespace-nowrap transition-colors duration-300 ${
+                      heroOnPhoto ? "text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.35)]" : "text-[#0b0c0b]"
+                    }`}
+                  >
+                    <span>ABOUT</span>
+                    <span
+                      aria-hidden="true"
+                      className={`about-gap-slot ${!isHeroExpanding ? (isHeroPhotoOpen ? "is-open" : "is-closed") : "is-closed"}`}
+                    >
+                      <span
+                        ref={heroPhotoSlotRef}
+                        className="about-center-photo shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
+                        style={{ opacity: isHeroExpanding ? 0 : undefined }}
+                      >
+                        <img
+                          src={HERO_CENTER_PHOTOS[heroPhotoIdx]}
+                          alt="Ooi Yun Pei"
+                          className="w-full h-full object-cover object-[53%_25%] block"
+                        />
+                      </span>
+                    </span>
+                    <span>ME<span className="text-[#F48434]">.</span></span>
+                  </h1>
+
+                  <p
+                    className={`mt-5 sm:mt-6 font-sans text-[10.5px] sm:text-xs md:text-[13.5px] font-bold uppercase tracking-[0.22em] transition-colors duration-300 ${
+                      heroOnPhoto ? "text-white/90 drop-shadow-sm" : "text-[#0b0c0b]/90"
+                    }`}
+                  >
+                    SOFTWARE ENGINEERING - DESIGNER - GAME DEVELOPER - STUDENT
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
-                    <main className="w-full flex-1">
+          <main className="w-full flex-1">
             {/* =========================================================
-                SECTION 2A: WHO AM I.（左竖版人像 + 右简介 + 两个学校卡片）
+                SECTION 2A: 3-TAB INTERACTIVE ABOUT CARD（与下方 WHAT I DO 左右对齐）
                ========================================================= */}
-            <section className="w-full px-6 sm:px-12 md:px-16 pt-20 sm:pt-28 md:pt-32 pb-12 sm:pb-16">
-              <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
-                {/* 左侧竖版人像框（滚动落位前完全透明，不显示等待的灰格子） */}
-                <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                  <div
-                    ref={whoPhotoTargetRef}
-                    className={`w-full max-w-[430px] aspect-[3/3.65] overflow-hidden ${
-                      morphState === "target" ? "border border-[#0b0c0b]/55 bg-[#d8d8d2]" : "border border-transparent bg-transparent"
-                    }`}
-                  >
-                    <img
-                      src="images/Yunpei_Profile.JPEG"
-                      alt="Ooi Yun Pei portrait"
-                      loading="eager"
-                      decoding="async"
-                      className={`w-full h-full object-cover object-[53%_25%] transition-transform duration-700 ease-out hover:scale-[1.03] ${
-                        morphState === "target" ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                {/* 右侧 WHO AM I. 文案与学校卡片 */}
-                <div className="lg:col-span-7">
-                  <div className="scroll-reveal">
-                    <h2 className={`font-anton text-5xl sm:text-6xl md:text-[78px] lg:text-[86px] uppercase tracking-tight leading-none ${inkMain}`}>
-                      WHO AM I<span className="text-[#F48434]">.</span>
-                    </h2>
-                  </div>
-
-                  <p
-                    className={`scroll-reveal mt-9 sm:mt-11 max-w-[650px] font-sans text-base sm:text-lg md:text-[19px] ${inkSub}`}
-                    style={{ lineHeight: 2.15 }}
-                  >
-                    I’m Ooi Yun Pei, a Software Engineering undergraduate based in Penang, Malaysia, passionate about bridging clean code with thoughtful visual design. From revamping corporate websites and crafting minimalist UI/UX prototypes to building full-stack web applications, I enjoy turning complex ideas into fast, intuitive digital experiences. Beyond the screen, active leadership in Scouting and community tutoring has shaped how I collaborate, communicate, and solve real-world problems with purpose.
-                  </p>
-
-                  {/* 两个圆角学校卡片（紧凑贴合 Logo，Hover 时隐藏原生光标并由圆角信息卡替代） */}
-                  <div className="scroll-reveal mt-6 sm:mt-8 inline-flex flex-wrap items-center gap-3 sm:gap-3.5">
-                    {EDUCATION_BADGES.map((edu) => (
-                      <div
-                        key={edu.id}
-                        onMouseEnter={(e) => {
-                          setHoveredEdu(edu);
-                          handleEduMouseMove(e);
-                        }}
-                        onMouseMove={handleEduMouseMove}
-                        onMouseLeave={() => setHoveredEdu(null)}
-                        className="edu-cursor-zone h-[46px] sm:h-[50px] px-4 sm:px-5 rounded-[11px] flex items-center justify-center border border-[#0b0c0b]/55 bg-transparent"
+            <section className="w-full px-6 sm:px-12 md:px-16 pt-12 sm:pt-16 pb-10 sm:pb-14">
+              <div className="scroll-reveal w-full border border-[#0b0c0b]/65 bg-[#e3e3df] overflow-hidden">
+                {/* 顶部 3 个切换 Tab（第 1 列与下方左图垂直线完美对齐） */}
+                <div role="tablist" aria-label="About categories" className="grid grid-cols-3 border-b border-[#0b0c0b]/65">
+                  {[
+                    { id: "about", label: "ABOUT ME" },
+                    { id: "scouting", label: "SCOUTING" },
+                    { id: "tutoring", label: "TUTORING" }
+                  ].map((t) => {
+                    const isActive = activeTab === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveTab(t.id)}
+                        className={`py-4 sm:py-5 px-3 text-center font-sans text-xs sm:text-[13.5px] font-bold uppercase tracking-[0.18em] border-r border-[#0b0c0b]/65 last:border-r-0 transition-colors duration-200 cursor-pointer ${
+                          isActive
+                            ? "bg-[#2B2D2B] text-white"
+                            : "bg-transparent text-[#0b0c0b]/80 hover:bg-[#2B2D2B]/10 hover:text-[#0b0c0b]"
+                        }`}
                       >
-                        <img
-                          src={edu.logo}
-                          alt={edu.institution}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-5 sm:h-[26px] w-auto max-w-[150px] object-contain"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                        {t.label}
+                      </button>
+                    );
+                  })}
                 </div>
+
+                {/* Tab 1: ABOUT ME / I AM YUNPEI.（左图自适应右栏高度，绝不溢出底框） */}
+                {activeTab === "about" && (
+                  <div key="tab-about" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px]">
+                    <div className="relative lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
+                      <img
+                        src="images/Yunpei_Profile.JPEG"
+                        alt="Ooi Yun Pei portrait"
+                        className="absolute inset-0 w-full h-full object-cover object-[53%_25%]"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-8 p-7 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-between gap-7">
+                      <div>
+                        <h2 className="font-anton text-5xl sm:text-6xl md:text-[70px] xl:text-[76px] uppercase tracking-tight leading-none text-[#0b0c0b]">
+                          I AM YUNPEI<span className="text-[#F48434]">.</span>
+                        </h2>
+                        <p
+                          className="mt-6 sm:mt-7 font-sans text-base sm:text-lg md:text-[18.5px] xl:text-[19.5px] text-[#0b0c0b]/85 max-w-[840px]"
+                          style={{ lineHeight: 2.0 }}
+                        >
+                          I’m Ooi Yun Pei, a Software Engineering undergraduate based in Penang, Malaysia, passionate about bridging clean code with thoughtful visual design. From revamping corporate websites and crafting minimalist UI/UX prototypes to building full-stack web applications, I enjoy turning complex ideas into fast, intuitive digital experiences.
+                        </p>
+                      </div>
+
+                      {/* 桌面端 (>=1024px)：仅保留两所学校直角卡片（border-radius: 0） */}
+                      <div className="hidden lg:flex flex-wrap items-center gap-4">
+                        {EDUCATION_BADGES.map((edu) => (
+                          <div
+                            key={edu.id}
+                            onMouseEnter={(e) => { setHoveredEdu(edu); handleEduMouseMove(e); }}
+                            onMouseMove={handleEduMouseMove}
+                            onMouseLeave={() => setHoveredEdu(null)}
+                            className="edu-cursor-zone h-[64px] px-6 rounded-none border border-[#0b0c0b]/55 bg-transparent flex items-center justify-center"
+                          >
+                            <img src={edu.logo} alt={edu.institution} className="h-8 xl:h-9 w-auto max-w-[180px] object-contain" />
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* 手机与平板端 (<1024px)：2 列学校学历表格 */}
+                      <div className="lg:hidden w-full border border-[#0b0c0b]/55">
+                        {EDUCATION_BADGES.map((row, idx) => (
+                          <div
+                            key={row.id}
+                            className={`grid grid-cols-[110px_1fr] items-center ${idx > 0 ? "border-t border-[#0b0c0b]/35" : ""}`}
+                          >
+                            <div className="h-14 px-3 border-r border-[#0b0c0b]/35 bg-white/60 flex items-center justify-center overflow-hidden">
+                              <img
+                                src={row.logo}
+                                alt={row.institution}
+                                className="max-h-8 max-w-[88px] object-contain"
+                              />
+                            </div>
+                            <div className="px-3.5 py-2.5 min-w-0">
+                              <p className="font-sans text-sm font-bold text-[#0b0c0b] leading-snug">
+                                {row.degree}
+                              </p>
+                              <p className="font-sans text-xs text-[#0b0c0b]/70 mt-0.5">
+                                {row.institution} · {row.year}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Tab 2: SCOUTING / A ROVER SCOUT.（左图自适应右栏高度，徽章完整收在底框内） */}
+                {activeTab === "scouting" && (
+                  <div key="tab-scouting" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px]">
+                    <div className="relative lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
+                      <img
+                        src="images/SCOUT_PBIM.jpg"
+                        alt="Ooi Yun Pei as a Rover Scout"
+                        className="absolute inset-0 w-full h-full object-cover object-[50%_68%]"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-8 p-7 sm:p-10 lg:px-14 lg:py-10 flex flex-col justify-between gap-7">
+                      <div>
+                        <h2 className="font-anton text-5xl sm:text-6xl md:text-[70px] xl:text-[76px] uppercase tracking-tight leading-none text-[#0b0c0b]">
+                          A ROVER SCOUT<span className="text-[#F48434]">.</span>
+                        </h2>
+                        <p
+                          className="mt-6 sm:mt-7 font-sans text-base sm:text-lg md:text-[18.5px] xl:text-[19.5px] text-[#0b0c0b]/85 max-w-[840px]"
+                          style={{ lineHeight: 2.0 }}
+                        >
+                          Scouting has been a defining chapter of my growth — from serving as Assistant Scout Master at 21GTS to contributing media and outreach design for the National Rover Scout Secretariat. Through peace initiatives, camps, and community leadership, I learned how to lead teams, communicate clearly, and create impact beyond the screen.
+                        </p>
+                      </div>
+
+                      {/* 徽章展示区 */}
+                      <div className="flex flex-wrap items-center gap-7 sm:gap-10 pb-2">
+                        {SCOUT_BADGES.map((badge) => (
+                          <div
+                            key={badge.id}
+                            onMouseEnter={(e) => {
+                              setHoveredEdu({
+                                institution: badge.name,
+                                degree: "World Organization of the Scout Movement",
+                                year: badge.obtained
+                              });
+                              handleEduMouseMove(e);
+                            }}
+                            onMouseMove={handleEduMouseMove}
+                            onMouseLeave={() => setHoveredEdu(null)}
+                            className="scout-badge edu-cursor-zone relative flex flex-col items-center"
+                          >
+                            <div className={`w-[144px] h-[144px] sm:w-[162px] sm:h-[162px] xl:w-[172px] xl:h-[172px] flex items-center justify-center ${badge.tiltClass}`}>
+                              <img
+                                src={badge.logo}
+                                alt={badge.name}
+                                className="scout-badge-img w-full h-full object-contain drop-shadow-sm"
+                              />
+                            </div>
+                            <span className="md:hidden mt-1.5 font-mono text-[11px] text-[#0b0c0b]/75 text-center">
+                              {badge.name} ({badge.obtained.replace("Obtained ", "")})
+                            </span>
+                          </div>
+                        ))}
+
+                        <div className="relative w-[114px] h-[114px] sm:w-[126px] sm:h-[126px] xl:w-[134px] xl:h-[134px] flex items-center justify-center p-4 text-center">
+                          <svg aria-hidden="true" viewBox="0 0 180 180" className="absolute inset-0 w-full h-full pointer-events-none">
+                            <circle
+                              cx="90"
+                              cy="90"
+                              r="86"
+                              fill="none"
+                              stroke="rgba(11, 12, 11, 0.45)"
+                              strokeWidth="1.7"
+                              strokeDasharray="17 20"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                          <span className="relative z-10 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#0b0c0b]/65 leading-relaxed">
+                            MORE BADGES ON THE WAY ...
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Tab 3: TUTORING / A TUTOR. */}
+                {activeTab === "tutoring" && (
+                  <div key="tab-tutoring" className="tab-panel-in grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px] overflow-hidden">
+                    <div className="relative lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#0b0c0b]/65 bg-[#d8d8d2] overflow-hidden h-[320px] sm:h-[380px] lg:h-auto">
+                      <img
+                        src="images/ABT_SEC_TUTOR.jpeg"
+                        alt="Ooi Yun Pei tutoring students"
+                        className="absolute inset-0 w-full h-full object-cover object-center"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-8 px-7 sm:px-10 lg:px-14 pt-7 sm:pt-10 pb-6 md:pb-0 flex flex-col justify-between gap-6 overflow-hidden">
+                      <div>
+                        <h2 className="font-anton text-5xl sm:text-6xl md:text-[70px] xl:text-[76px] uppercase tracking-tight leading-none text-[#0b0c0b]">
+                          A TUTOR<span className="text-[#F48434]">.</span>
+                        </h2>
+                        <p
+                          className="mt-6 sm:mt-7 font-sans text-base sm:text-lg md:text-[18.5px] xl:text-[19.5px] text-[#0b0c0b]/85 max-w-[840px]"
+                          style={{ lineHeight: 2.0 }}
+                        >
+                          Since September 2024, I have volunteered as a Tuition Teacher with Tzu Chi Education Community Service. Breaking down tricky concepts into simple, patient explanations has sharpened my communication skills and reminded me how rewarding it is to help students build confidence one step at a time.
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0b0c0b]/80 mb-2">
+                          I usually teach:
+                        </p>
+
+                        <div
+                          onMouseLeave={() => setHoveredTextbook(null)}
+                          className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-end max-w-[700px]"
+                        >
+                          {TUTOR_TEXTBOOKS.map((tb) => {
+                            const activeDesktopId = hoveredTextbook || "f2sci";
+                            const isRaisedDesktop = activeDesktopId === tb.id;
+                            return (
+                              <div
+                                key={tb.id}
+                                onMouseEnter={() => setHoveredTextbook(tb.id)}
+                                className="flex flex-col items-center text-center cursor-pointer select-none"
+                              >
+                                <span
+                                  className={`mb-2 font-sans text-xs sm:text-[12.5px] font-bold tracking-tight text-[#0b0c0b] transition-all duration-300 ease-out opacity-100 translate-y-0 ${
+                                    isRaisedDesktop
+                                      ? "md:opacity-100 md:translate-y-0"
+                                      : "md:opacity-0 md:translate-y-2.5"
+                                  }`}
+                                >
+                                  {tb.label}
+                                </span>
+                                <div
+                                  className={`w-full max-w-[156px] aspect-[3/3.85] border border-[#0b0c0b]/55 md:border-b-0 overflow-hidden bg-white shadow-md transition-transform duration-300 ease-out translate-y-0 ${
+                                    isRaisedDesktop
+                                      ? "md:translate-y-0 md:shadow-xl"
+                                      : "md:translate-y-[18%]"
+                                  }`}
+                                >
+                                  <img
+                                    src={tb.src}
+                                    alt={tb.label}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover object-top"
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </section>
 
@@ -1209,7 +1524,7 @@
                 />
                 {/* 左卡：Work I've Done -> projects.html */}
                 <a
-                  href="projects.html"
+                  href="/projects"
                   className={`scroll-reveal group block border-b md:border-b-0 ${lineStrong} overflow-hidden`}
                 >
                   <div className={`px-6 sm:px-10 md:px-14 py-6 sm:py-7 border-b ${lineMid} flex items-center justify-between`}>
@@ -1243,7 +1558,7 @@
 
                 {/* 右卡：Connect with Me -> contact.html */}
                 <a
-                  href="contact.html"
+                  href="/contact"
                   className="group block overflow-hidden"
                 >
                   <div className={`px-6 sm:px-10 md:px-14 py-6 sm:py-7 border-b ${lineMid} flex items-center justify-between`}>

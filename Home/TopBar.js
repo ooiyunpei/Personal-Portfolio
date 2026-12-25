@@ -2,31 +2,44 @@
 // Shared floating dark frosted-glass top navigation pill + backdrop overlay across all pages.
 function TopBar() {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [showBackTop, setShowBackTop] = React.useState(false);
   const menuRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      setShowBackTop(y > 320);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const navItems = [
     {
       label: "Home",
       hint: "Where it starts",
-      href: "index.html",
+      href: "/",
       type: "home"
     },
     {
       label: "About",
       hint: "Something 'bout me",
-      href: "about.html",
+      href: "/about",
       type: "about"
     },
     {
       label: "Projects",
       hint: "Work I've built",
-      href: "projects.html",
+      href: "/projects",
       type: "projects"
     },
     {
       label: "Contact",
       hint: "Let's say hello",
-      href: "contact.html",
+      href: "/contact",
       type: "contact"
     }
   ];
@@ -217,7 +230,7 @@ function TopBar() {
             {/* Bottom Full-Width Contact CTA Button with Top-Right Diagonal Arrow */}
             <div className="border-t border-white/15 px-4 py-3.5">
               <a
-                href="contact.html"
+                href="/contact"
                 onClick={() => setIsOpen(false)}
                 className="w-full h-[42px] px-4 rounded-[9px] bg-[#E5E5E0] hover:bg-white text-[#161816] text-[13.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-all duration-200 shadow-sm group/cta"
               >
@@ -240,9 +253,58 @@ function TopBar() {
           </div>
         </div>
       </header>
+
+      {/* 全站右下角 Back to Top 橙色小球 + 白色向上箭头 */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+        className={`fixed right-5 md:right-7 bottom-20 md:bottom-7 z-[85] w-12 h-12 rounded-full bg-[#F48434] hover:bg-[#e06f20] text-white shadow-[0_10px_26px_rgba(244,132,52,0.4)] flex items-center justify-center transition-all duration-300 cursor-pointer ${
+          showBackTop
+            ? "opacity-100 translate-y-0 pointer-events-auto hover:-translate-y-1"
+            : "opacity-0 translate-y-4 pointer-events-none"
+        }`}
+      >
+        <svg
+          aria-hidden="true"
+          className="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <line x1="12" y1="19" x2="12" y2="5" />
+          <polyline points="5 12 12 5 19 12" />
+        </svg>
+      </button>
     </React.Fragment>
   );
 }
 
 window.TopBar = TopBar;
 window.SiteMenu = TopBar;
+
+if (
+  typeof window !== "undefined" &&
+  !window.__ypLocalLinkShimInstalled &&
+  (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+) {
+  window.__ypLocalLinkShimInstalled = true;
+  document.addEventListener(
+    "click",
+    function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
+      var rawHref = a.getAttribute("href") || "";
+      var m = rawHref.match(/^\/(about|projects|certifications|contact|volunteering|coming-soon)([#?].*)?$/i);
+      if (m) {
+        e.preventDefault();
+        window.location.href = "/" + m[1].toLowerCase() + ".html" + (m[2] || "");
+      }
+    },
+    true
+  );
+}

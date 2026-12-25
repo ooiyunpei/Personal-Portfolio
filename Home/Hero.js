@@ -112,7 +112,7 @@ function Hero() {
             View Resume
           </a>
           <a
-            href="contact.html"
+            href="/contact"
             className="w-[150px] h-[56px] px-0 py-0 md:w-auto md:h-auto md:px-8 md:py-1 bg-[#C9CEC7] text-portfolio-dark border-[1.5px] border-portfolio-dark text-[28px] md:text-3xl font-jomhuria font-normal tracking-normal md:tracking-wider normal-case md:uppercase hover:bg-portfolio-dark hover:text-white hover:border-[#C9CEC7] transition-all duration-200 rounded-none flex items-center justify-center leading-none"
           >
             Contact Me
